@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GETMODDEVICE — Md Jubair (@techjubair) এর অফিসিয়াল পোর্টফোলিও। Android ও AI ডেভেলপমেন্ট, অ্যাপ ডাউনলোড এবং সোশ্যাল আপডেট।">
+  <meta name="theme-color" content="#060b14">
+  <meta property="og:title" content="GETMODDEVICE — Md Jubair (@techjubair)">
+  <meta property="og:description" content="Android ও AI ডেভেলপমেন্ট পোর্টফোলিও, অ্যাপ স্টোর এবং সোশ্যাল মিডিয়া হাব।">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.getmoddevice.tech">
+  <title>GETMODDEVICE — Md Jubair (@techjubair)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#060b14;
+      --bg2:#0a1120;
+      --bg3:#0f1830;
+      --card:rgba(14,22,42,.72);
+      --card-solid:#0d1528;
+      --border:rgba(0,210,255,.14);
+      --border-strong:rgba(0,210,255,.35);
+      --text:#eaf2ff;
+      --muted:#8ea3c0;
+      --cyan:#00d2ff;
+      --blue:#0072ff;
+      --grad:linear-gradient(135deg,#00d2ff 0%,#0072ff 100%);
+      --grad-soft:linear-gradient(135deg,rgba(0,210,255,.16),rgba(0,114,255,.10));
+      --danger:#ff5b7a;
+      --success:#2dd4a8;
+      --shadow:0 10px 40px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Hind Siliguri',system-ui,-apple-system,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    .bg-orb{
+      position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; opacity:.55;
+    }
+    .orb1{width:420px;height:420px;left:-120px;top:-80px;background:rgba(0,114,255,.28)}
+    .orb2{width:360px;height:360px;right:-100px;top:35%;background:rgba(0,210,255,.18)}
+    .orb3{width:320px;height:320px;left:20%;bottom:-100px;background:rgba(0,114,255,.18)}
+    .grid-bg{
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(0,210,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,210,255,.025) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:radial-gradient(ellipse 70% 60% at 50% 20%, #000 30%, transparent 100%);
+    }
+    .container{width:min(1180px, calc(100% - 40px)); margin:0 auto; position:relative; z-index:1}
+    /* Nav */
+    .nav{
+      position:sticky; top:0; z-index:100;
+      backdrop-filter:blur(16px) saturate(140%);
+      -webkit-backdrop-filter:blur(16px) saturate(140%);
+      background:rgba(6,11,20,.72);
+      border-bottom:1px solid rgba(0,210,255,.1);
+    }
+    .nav-inner{
+      width:min(1180px, calc(100% - 40px)); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      min-height:72px; padding:10px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:0}
+    .brand-mark{
+      width:42px; height:42px; border-radius:14px; flex:0 0 42px;
+      background:var(--grad); display:grid; place-items:center;
+      box-shadow:0 8px 24px rgba(0,114,255,.35);
+      color:#041018; font-weight:800; font-size:18px;
+    }
+    .brand-name{font-weight:700; font-size:1.15rem; letter-spacing:.2px; line-height:1.1}
+    .brand-name span{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .brand-sub{font-size:.78rem; color:var(--muted); margin-top:2px}
+    .nav-links{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a, .nav-links button{
+      padding:9px 14px; border-radius:12px; font-size:.9rem; font-weight:500;
+      color:var(--muted); background:transparent; border:1px solid transparent;
+      transition:.2s ease;
+    }
+    .nav-links a:hover, .nav-links button:hover{color:var(--text); background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.06)}
+    .btn-admin{
+      background:rgba(0,210,255,.08) !important; border:1px solid rgba(0,210,255,.22) !important;
+      color:#9beaff !important;
+    }
+    .btn-admin:hover{background:rgba(0,210,255,.14) !important; border-color:rgba(0,210,255,.4) !important}
+    .hamburger{display:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.03); align-items:center; justify-content:center; flex-direction:column; gap:4px}
+    .hamburger span{width:18px;height:2px;background:var(--text);border-radius:2px;transition:.2s}
+    .mobile-menu{display:none; padding:8px 0 16px; border-top:1px solid rgba(255,255,255,.06)}
+    .mobile-menu.open{display:block}
+    .mobile-menu a,.mobile-menu button{
+      display:block; width:100%; text-align:left; padding:12px 14px; border-radius:12px;
+      color:var(--muted); background:transparent; border:0; font-size:.95rem;
+    }
+    .mobile-menu a:hover,.mobile-menu button:hover{background:rgba(255,255,255,.04); color:var(--text)}
+
+    /* Hero */
+    .hero{padding:56px 0 28px}
+    .hero-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:28px; align-items:stretch}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+      background:rgba(0,210,255,.08); border:1px solid rgba(0,210,255,.2); color:#8fe9ff;
+      font-size:.86rem; font-weight:500; margin-bottom:20px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:#2dd4a8;box-shadow:0 0 0 5px rgba(45,212,168,.12); animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,168,.35)}70%{box-shadow:0 0 0 8px rgba(45,212,168,0)}100%{box-shadow:0 0 0 0 rgba(45,212,168,0)}}
+    .hero h1{
+      margin:0; font-size:clamp(2rem, 5.5vw, 3.7rem); line-height:1.15; font-weight:700;
+      letter-spacing:-.3px;
+    }
+    .hero h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero-desc{margin:20px 0 0; font-size:1.06rem; color:var(--muted); max-width:700px; line-height:1.9}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:14px;
+      font-weight:600; font-size:.95rem; border:1px solid transparent; transition:.22s ease;
+      white-space:nowrap;
+    }
+    .btn-primary{background:var(--grad); color:#04131f; box-shadow:0 10px 28px rgba(0,114,255,.28)}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 34px rgba(0,114,255,.36)}
+    .btn-outline{background:rgba(255,255,255,.03); border-color:rgba(0,210,255,.25); color:#cfefff}
+    .btn-outline:hover{background:rgba(0,210,255,.08); border-color:rgba(0,210,255,.45); transform:translateY(-1px)}
+    .btn-ghost{background:transparent; border-color:rgba(255,255,255,.12); color:var(--muted)}
+    .btn-ghost:hover{color:var(--text); border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.03)}
+    .btn-sm{padding:9px 14px; font-size:.84rem; border-radius:11px}
+    .btn-danger{background:rgba(255,91,122,.1); border-color:rgba(255,91,122,.28); color:#ff9fb2}
+    .btn-danger:hover{background:rgba(255,91,122,.16)}
+    .hero-stats{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px}
+    .stat{
+      padding:14px 18px; border-radius:16px; background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.07); min-width:120px;
+    }
+    .stat-num{font-size:1.55rem; font-weight:700; color:#7ee8ff; line-height:1.1}
+    .stat-label{font-size:.8rem; color:var(--muted); margin-top:5px}
+    .profile-card{
+      background:linear-gradient(180deg, rgba(16,28,52,.9), rgba(10,17,32,.92));
+      border:1px solid var(--border); border-radius:28px; padding:28px;
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .profile-card::before{
+      content:""; position:absolute; top:-60px; right:-60px; width:180px; height:180px;
+      background:radial-gradient(circle, rgba(0,210,255,.35), transparent 68%); pointer-events:none;
+    }
+    .avatar-wrap{display:flex; align-items:center; gap:16px; margin-bottom:22px}
+    .avatar{
+      width:74px; height:74px; border-radius:24px; background:var(--grad);
+      display:grid; place-items:center; font-size:1.8rem; font-weight:700; color:#04131f;
+      box-shadow:0 10px 28px rgba(0,114,255,.3); flex:0 0 74px;
+    }
+    .profile-name{font-size:1.35rem; font-weight:700; margin:0}
+    .profile-handle{color:#7ee8ff; font-size:.95rem; margin-top:4px}
+    .profile-role{color:var(--muted); font-size:.9rem; margin-top:10px; line-height:1.8}
+    .profile-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+    .tag{
+      padding:7px 12px; border-radius:999px; font-size:.78rem; font-weight:500;
+      background:rgba(0,210,255,.08); border:1px solid rgba(0,210,255,.18); color:#aeefff;
+    }
+    .contact-mini{margin-top:22px; display:flex; flex-direction:column; gap:10px}
+    .contact-row{
+      display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:12px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); color:var(--muted); font-size:.86rem;
+    }
+    .contact-row svg{width:18px;height:18px;flex:0 0 18px;color:#7ee8ff}
+    .contact-row a{color:#d9efff; word-break:break-word}
+    .contact-row a:hover{color:var(--cyan)}
+    /* Sections */
+    .section{padding:34px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+      margin-bottom:22px; flex-wrap:wrap;
+    }
+    .section-kicker{color:#7ee8ff; font-size:.84rem; font-weight:600; margin-bottom:8px; letter-spacing:.2px}
+    .section-title{margin:0; font-size:clamp(1.5rem, 3.5vw, 2.2rem); line-height:1.25}
+    .section-desc{margin:10px 0 0; color:var(--muted); max-width:720px; line-height:1.85}
+    .panel{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    /* Toolbar */
+    .toolbar{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:18px}
+    .search-wrap{position:relative; flex:1 1 260px}
+    .search-wrap svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:#7d93af}
+    .input{
+      width:100%; padding:13px 14px 13px 42px; border-radius:14px;
+      background:rgba(3,8,18,.55); border:1px solid rgba(255,255,255,.1); color:var(--text);
+      outline:none; transition:.2s;
+    }
+    .input:focus{border-color:rgba(0,210,255,.55); box-shadow:0 0 0 4px rgba(0,210,255,.08)}
+    .input::placeholder{color:#7084a0}
+    .select{
+      padding:13px 14px; border-radius:14px; background:rgba(3,8,18,.55);
+      border:1px solid rgba(255,255,255,.1); color:var(--text); outline:none; min-width:180px;
+    }
+    .select:focus{border-color:rgba(0,210,255,.55)}
+    .select option{background:#0a1120; color:var(--text)}
+    .filter-pills{display:flex; gap:8px; flex-wrap:wrap}
+    .pill{
+      padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.03); color:var(--muted); font-size:.84rem; font-weight:500;
+      transition:.2s;
+    }
+    .pill:hover{color:var(--text); border-color:rgba(0,210,255,.25)}
+    .pill.active{background:var(--grad-soft); border-color:rgba(0,210,255,.42); color:#9eeeff}
+    /* App cards */
+    .apps-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+    .app-card{
+      background:linear-gradient(180deg, rgba(16,25,46,.88), rgba(10,17,32,.94));
+      border:1px solid var(--border); border-radius:22px; padding:20px;
+      transition:.25s ease; display:flex; flex-direction:column; min-width:0;
+      position:relative; overflow:hidden;
+    }
+    .app-card:hover{transform:translateY(-4px); border-color:rgba(0,210,255,.34); box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .app-top{display:flex; gap:14px; align-items:flex-start; margin-bottom:14px}
+    .app-icon{
+      width:56px; height:56px; border-radius:18px; flex:0 0 56px;
+      background:linear-gradient(145deg, rgba(0,210,255,.28), rgba(0,114,255,.18));
+      border:1px solid rgba(0,210,255,.25);
+      display:grid; place-items:center; font-size:1.4rem; overflow:hidden;
+    }
+    .app-icon img{width:100%;height:100%;object-fit:cover}
+    .app-name{margin:0; font-size:1.1rem; font-weight:700; line-height:1.35}
+    .app-cat{display:inline-flex; margin-top:6px; padding:4px 10px; border-radius:999px; font-size:.72rem; font-weight:600;
+      background:rgba(0,210,255,.1); color:#8eeaff; border:1px solid rgba(0,210,255,.16)}
+    .app-desc{color:var(--muted); font-size:.9rem; line-height:1.8; margin:0 0 16px; flex:1;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+    .meta-row{display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:16px; color:#9ab0ca; font-size:.8rem}
+    .meta-row span{display:inline-flex; align-items:center; gap:6px}
+    .meta-row svg{width:14px;height:14px;color:#6fdfff}
+    .card-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:auto}
+    .card-actions .btn{flex:1 1 auto; justify-content:center}
+    /* Posts */
+    .posts-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+    .post-card{
+      background:linear-gradient(180deg, rgba(16,25,46,.88), rgba(10,17,32,.94));
+      border:1px solid var(--border); border-radius:22px; overflow:hidden;
+      transition:.25s ease; display:flex; flex-direction:column;
+    }
+    .post-card:hover{transform:translateY(-3px); border-color:rgba(0,210,255,.3)}
+    .post-media{
+      aspect-ratio:16/9; background:linear-gradient(135deg, rgba(0,210,255,.12), rgba(0,114,255,.16));
+      border-bottom:1px solid rgba(255,255,255,.06); display:grid; place-items:center; overflow:hidden;
+    }
+    .post-media img{width:100%;height:100%;object-fit:cover}
+    .post-media .media-placeholder{color:#6f8fb2; font-size:.9rem; padding:20px; text-align:center}
+    .post-body{padding:18px; display:flex; flex-direction:column; gap:12px; flex:1}
+    .post-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .platform-badge{
+      display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border-radius:999px;
+      font-size:.74rem; font-weight:700; border:1px solid transparent;
+    }
+    .plat-telegram{background:rgba(42,171,238,.12); color:#7fd3ff; border-color:rgba(42,171,238,.25)}
+    .plat-facebook{background:rgba(24,119,242,.12); color:#8bb8ff; border-color:rgba(24,119,242,.25)}
+    .plat-youtube{background:rgba(255,0,0,.10); color:#ff9a9a; border-color:rgba(255,0,0,.22)}
+    .plat-github{background:rgba(255,255,255,.08); color:#e2e8f0; border-color:rgba(255,255,255,.18)}
+    .plat-other{background:rgba(0,210,255,.10); color:#8eeaff; border-color:rgba(0,210,255,.2)}
+    .post-date{font-size:.76rem; color:#7f93ad}
+    .post-title{margin:0; font-size:1.05rem; line-height:1.45; font-weight:700}
+    .post-text{margin:0; color:var(--muted); font-size:.88rem; line-height:1.85; white-space:pre-wrap}
+    .post-footer{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:4px}
+    .icon-btn{
+      display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border-radius:11px;
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); color:#cfe0f5;
+      font-size:.8rem; font-weight:500; transition:.2s;
+    }
+    .icon-btn:hover{background:rgba(0,210,255,.08); border-color:rgba(0,210,255,.28); color:#fff}
+    .icon-btn.liked{background:rgba(255,91,122,.12); border-color:rgba(255,91,122,.3); color:#ffb0c0}
+    .icon-btn svg{width:16px;height:16px;flex:0 0 16px}
+    .empty-state{
+      padding:40px 24px; text-align:center; border:1px dashed rgba(0,210,255,.22);
+      border-radius:20px; background:rgba(255,255,255,.02); color:var(--muted);
+      grid-column:1/-1;
+    }
+    .empty-state h3{margin:0 0 8px; color:var(--text); font-size:1.1rem}
+    .empty-state p{margin:0; line-height:1.8}
+    /* Contact / Footer */
+    .contact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+    .contact-card{
+      padding:20px; border-radius:18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+      transition:.2s; display:block;
+    }
+    .contact-card:hover{transform:translateY(-3px); border-color:rgba(0,210,255,.28); background:rgba(0,210,255,.05)}
+    .contact-card .c-icon{
+      width:44px;height:44px;border-radius:14px; display:grid; place-items:center;
+      background:rgba(0,210,255,.1); color:#7ee8ff; margin-bottom:14px;
+    }
+    .contact-card h3{margin:0;font-size:1rem}
+    .contact-card p{margin:6px 0 0; color:var(--muted); font-size:.84rem; word-break:break-word; line-height:1.7}
+    .footer{
+      margin-top:28px; padding:28px 0 40px; border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted); font-size:.86rem; position:relative; z-index:1;
+    }
+    .footer-inner{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
+    .footer a{color:#9edfff}
+    .footer a:hover{text-decoration:underline}
+    /* Modal */
+    .modal{
+      position:fixed; inset:0; background:rgba(2,6,14,.72); z-index:200;
+      display:none; align-items:center; justify-content:center; padding:20px;
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    }
+    .modal.show{display:flex}
+    .modal-card{
+      width:min(760px, 100%); max-height:calc(100vh - 40px); overflow:auto;
+      background:#0c1528; border:1px solid rgba(0,210,255,.2); border-radius:24px;
+      box-shadow:0 24px 80px rgba(0,0,0,.5);
+    }
+    .modal-head{
+      padding:18px 22px; border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      position:sticky; top:0; background:rgba(12,21,40,.96); backdrop-filter:blur(8px); z-index:2;
+    }
+    .modal-head h3{margin:0; font-size:1.2rem}
+    .close-btn{
+      width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04); color:var(--text); font-size:1.2rem; display:grid; place-items:center;
+    }
+    .close-btn:hover{background:rgba(255,255,255,.08)}
+    .modal-body{padding:22px}
+    .detail-grid{display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:start}
+    .detail-icon{
+      width:120px;height:120px;border-radius:28px; background:linear-gradient(145deg, rgba(0,210,255,.25), rgba(0,114,255,.16));
+      border:1px solid rgba(0,210,255,.22); display:grid; place-items:center; font-size:3rem; overflow:hidden;
+    }
+    .detail-icon img{width:100%;height:100%;object-fit:cover}
+    .detail-name{margin:0;font-size:1.7rem; line-height:1.2}
+    .detail-meta{display:flex; flex-wrap:wrap; gap:8px 16px; margin:14px 0; color:#a8bdd4; font-size:.88rem}
+    .detail-desc{color:#cfddf0; line-height:1.95; white-space:pre-wrap; margin:0}
+    .detail-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+    /* Admin */
+    .admin-wrap{display:flex; flex-direction:column; gap:20px}
+    .admin-login{
+      max-width:480px; margin:10px auto; padding:28px; border-radius:22px;
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+    }
+    .admin-login h4{margin:0 0 8px; font-size:1.2rem}
+    .admin-login p{margin:0 0 18px; color:var(--muted); line-height:1.8; font-size:.9rem}
+    .field{display:flex; flex-direction:column; gap:8px; margin-bottom:14px}
+    .field label{font-size:.86rem; font-weight:600; color:#d7e7f8}
+    .field input,.field select,.field textarea{
+      width:100%; padding:13px 14px; border-radius:13px; background:rgba(3,8,18,.6);
+      border:1px solid rgba(255,255,255,.1); color:var(--text); outline:none; transition:.2s;
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:rgba(0,210,255,.55); box-shadow:0 0 0 4px rgba(0,210,255,.08);
+    }
+    .field textarea{min-height:110px; resize:vertical; line-height:1.7}
+    .field-hint{font-size:.76rem; color:#7f93ad; line-height:1.7}
+    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .form-grid .full{grid-column:1/-1}
+    .admin-bar{
+      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      padding:16px 18px; border-radius:16px; background:rgba(45,212,168,.08);
+      border:1px solid rgba(45,212,168,.2);
+    }
+    .admin-bar strong{color:#9af0d7}
+    .admin-sections{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+    .admin-panel{
+      padding:22px; border-radius:20px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.08);
+    }
+    .admin-panel h4{margin:0 0 6px; font-size:1.15rem}
+    .admin-panel > p{margin:0 0 18px; color:var(--muted); font-size:.86rem; line-height:1.8}
+    .admin-list{margin-top:20px; display:flex; flex-direction:column; gap:10px; max-height:320px; overflow:auto; padding-right:4px}
+    .admin-item{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);
+    }
+    .admin-item-title{font-weight:600; font-size:.9rem; margin:0; line-height:1.4}
+    .admin-item-sub{font-size:.75rem; color:var(--muted); margin-top:4px}
+    .status-msg{
+      margin-top:12px; padding:12px 14px; border-radius:12px; font-size:.86rem; line-height:1.7; display:none;
+    }
+    .status-msg.show{display:block}
+    .status-ok{background:rgba(45,212,168,.1); border:1px solid rgba(45,212,168,.25); color:#a5f3dc}
+    .status-err{background:rgba(255,91,122,.1); border:1px solid rgba(255,91,122,.25); color:#ffb8c8}
+    .status-info{background:rgba(0,210,255,.08); border:1px solid rgba(0,210,255,.2); color:#aeefff}
+    /* Toast */
+    .toast-wrap{position:fixed; bottom:20px; right:20px; z-index:400; display:flex; flex-direction:column; gap:10px; pointer-events:none}
+    .toast{
+      pointer-events:auto; padding:13px 16px; border-radius:14px; background:#12203a; color:#eef6ff;
+      border:1px solid rgba(0,210,255,.25); box-shadow:0 12px 30px rgba(0,0,0,.35);
+      font-size:.88rem; max-width:min(360px, calc(100vw - 40px)); animation:toastIn .2s ease;
+    }
+    @keyframes toastIn{from{transform:translateY(10px); opacity:0}to{transform:translateY(0); opacity:1}}
+    .notice{
+      margin-top:14px; padding:12px 14px; border-radius:14px; background:rgba(255,196,87,.08);
+      border:1px solid rgba(255,196,87,.2); color:#ffe3a3; font-size:.84rem; line-height:1.8;
+    }
+    .hidden{display:none !important}
+
+    /* Responsive */
+    @media (max-width: 1020px){
+      .hero-grid{grid-template-columns:1fr;}
+      .apps-grid,.posts-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:repeat(2,1fr)}
+      .admin-sections{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .container,.nav-inner{width:min(1180px, calc(100% - 28px))}
+      .nav-links{display:none}
+      .hamburger{display:inline-flex}
+      .hero{padding:36px 0 18px}
+      .hero-desc{font-size:.98rem}
+      .profile-card{padding:22px}
+      .apps-grid,.posts-grid,.contact-grid,.form-grid{grid-template-columns:1fr}
+      .detail-grid{grid-template-columns:1fr}
+      .detail-icon{width:96px;height:96px}
+      .section-head{margin-bottom:18px}
+      .panel{padding:16px}
+      .modal-body,.modal-head{padding-left:16px;padding-right:16px}
+      .admin-bar{align-items:flex-start}
+      .btn{width:100%; justify-content:center}
+      .hero-actions .btn{width:auto}
+      .card-actions{flex-direction:column}
+      .post-footer .icon-btn{flex:1; justify-content:center}
+    }
+    @media (max-width: 420px){
+      .hero-actions .btn{width:100%}
+      .stat{min-width:calc(50% - 8px); flex:1}
+      .brand-sub{display:none}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="grid-bg"></div>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="GETMODDEVICE হোম">
+        <div class="brand-mark">G</div>
+        <div style="min-width:0">
+          <div class="brand-name"><span>GETMOD</span>DEVICE</div>
+          <div class="brand-sub">Md Jubair (@techjubair)</div>
+        </div>
+      </a>
+      <div class="nav-links" aria-label="প্রধান নেভিগেশন">
+        <a href="#apps">অ্যাপস</a>
+        <a href="#posts">সোশ্যাল পোস্ট</a>
+        <a href="#contact">যোগাযোগ</a>
+        <button class="btn-admin" id="adminNavBtn" onclick="openAdmin()">অ্যাডমিন প্যানেল</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="container mobile-menu" id="mobileMenu">
+      <a href="#apps" onclick="closeMobileMenu()">অ্যাপস</a>
+      <a href="#posts" onclick="closeMobileMenu()">সোশ্যাল পোস্ট</a>
+      <a href="#contact" onclick="closeMobileMenu()">যোগাযোগ</a>
+      <button class="btn-admin" onclick="closeMobileMenu(); openAdmin();">অ্যাডমিন প্যানেল</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Android & AI Developer • Bangladesh</div>
+        <h1>
+          হ্যালো, আমি <span class="grad">Md Jubair</span><br>
+          আমি বানাই স্মার্ট Android ও AI সল্যুশন।
+        </h1>
+        <p class="hero-desc">
+          <strong>GETMODDEVICE</strong> হলো আমার অফিসিয়াল ডেভেলপার স্পেস। এখানে আমি আমার তৈরি অ্যাপ, টুলস,
+          প্রজেক্ট আপডেট এবং সোশ্যাল মিডিয়া পোস্ট শেয়ার করি। Kotlin, Jetpack Compose এবং AI টেকনোলজি দিয়ে
+          আমি এমন প্রোডাক্ট বানাতে চাই যা দ্রুত, কাজের এবং ব্যবহার করা সহজ।
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apps">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            অ্যাপস দেখুন
+          </a>
+          <a class="btn btn-outline" href="#contact">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
+            যোগাযোগ করুন
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" id="statApps">0</div>
+            <div class="stat-label">লাইভ অ্যাপ</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statPosts">0</div>
+            <div class="stat-label">সোশ্যাল আপডেট</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">কমিউনিটি সাপোর্ট</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="প্রোফাইল কার্ড">
+        <div class="avatar-wrap">
+          <div class="avatar">MJ</div>
+          <div>
+            <p class="profile-name">Md Jubair</p>
+            <div class="profile-handle">@techjubair</div>
+          </div>
+        </div>
+        <div class="profile-role">
+          Android & AI Developer • GETMODDEVICE-এর প্রতিষ্ঠাতা।<br>
+          আমি ইউজার-ফ্রেন্ডলি, পারফরম্যান্স-ফোকাসড এবং আধুনিক ডিজাইনের অ্যাপ তৈরি করি।
+        </div>
+        <div class="profile-tags">
+          <span class="tag">Android</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">AI Tools</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="contact-mini">
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z" opacity=".2"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+            <a href="mailto:getmoddeviceofficial@gmail.com">getmoddeviceofficial@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>বাংলাদেশ • Worldwide Digital</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- APPS -->
+  <section class="section" id="apps">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">অ্যাপ শোকেস</div>
+          <h2 class="section-title">আমার তৈরি অ্যাপস</h2>
+          <p class="section-desc">GETMODDEVICE থেকে প্রকাশিত অ্যাপগুলো এখান থেকে খুঁজুন, বিস্তারিত দেখুন এবং সরাসরি APK ডাউনলোড করুন।</p>
+        </div>
+        <div id="appsCountLabel" style="color:var(--muted); font-size:.9rem"></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="appSearch" class="input" type="search" placeholder="অ্যাপ খুঁজুন (নাম বা বিবরণ)..." aria-label="অ্যাপ খুঁজুন">
+          </div>
+          <select id="appCategory" class="select" aria-label="ক্যাটাগরি ফিল্টার">
+            <option value="all">সব ক্যাটাগরি</option>
+            <option value="ai">এআই টুলস</option>
+            <option value="utility">ইউটিলিটি</option>
+            <option value="productivity">প্রোডাক্টিভিটি</option>
+          </select>
+        </div>
+        <div class="filter-pills" id="appPills" aria-label="দ্রুত ফিল্টার">
+          <button class="pill active" data-filter="all">সবগুলো</button>
+          <button class="pill" data-filter="ai">এআই টুলস</button>
+          <button class="pill" data-filter="utility">ইউটিলিটি</button>
+          <button class="pill" data-filter="productivity">প্রোডাক্টিভিটি</button>
+        </div>
+
+        <div style="height:18px"></div>
+        <div class="apps-grid" id="appsGrid">
+          <div class="empty-state" id="appsLoading">
+            <h3>অ্যাপ লোড হচ্ছে...</h3>
+            <p>অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTS -->
+  <section class="section" id="posts">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">সোশ্যাল মিডিয়া হাব</div>
+          <h2 class="section-title">সোশ্যাল মিডিয়া পোস্ট ও আপডেট</h2>
+          <p class="section-desc">Telegram, Facebook, YouTube এবং GitHub থেকে আমার সর্বশেষ আপডেট, রিলিজ নোট ও পোস্ট এখানে পাবেন।</p>
+        </div>
+        <div id="postsCountLabel" style="color:var(--muted); font-size:.9rem"></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="postSearch" class="input" type="search" placeholder="পোস্ট খুঁজুন..." aria-label="পোস্ট খুঁজুন">
+          </div>
+          <select id="postPlatform" class="select" aria-label="প্ল্যাটফর্ম ফিল্টার">
+            <option value="all">সব প্ল্যাটফর্ম</option>
+            <option value="telegram">Telegram</option>
+            <option value="facebook">Facebook</option>
+            <option value="youtube">YouTube</option>
+            <option value="github">GitHub</option>
+          </select>
+        </div>
+        <div class="filter-pills" id="postPills" aria-label="প্ল্যাটফর্ম দ্রুত ফিল্টার">
+          <button class="pill active" data-post-filter="all">সবগুলো</button>
+          <button class="pill" data-post-filter="telegram">Telegram</button>
+          <button class="pill" data-post-filter="facebook">Facebook</button>
+          <button class="pill" data-post-filter="youtube">YouTube</button>
+          <button class="pill" data-post-filter="github">GitHub</button>
+        </div>
+
+        <div style="height:18px"></div>
+        <div class="posts-grid" id="postsGrid">
+          <div class="empty-state" id="postsLoading">
+            <h3>পোস্ট লোড হচ্ছে...</h3>
+            <p>অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">যোগাযোগ ও কমিউনিটি</div>
+          <h2 class="section-title">আমার সাথে যুক্ত থাকুন</h2>
+          <p class="section-desc">নতুন অ্যাপ রিলিজ, আপডেট, সোর্স কোড এবং টেক কনটেন্ট পেতে নিচের প্ল্যাটফর্মগুলোতে ফলো করুন।</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card" href="https://t.me/techjubair" target="_blank" rel="noopener noreferrer">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
+          </div>
+          <h3>Telegram</h3>
+          <p>@techjubair<br>দ্রুত আপডেট ও রিলিজ নোট</p>
+        </a>
+        <a class="contact-card" href="https://www.facebook.com/techjubair" target="_blank" rel="noopener noreferrer">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+          </div>
+          <h3>Facebook</h3>
+          <p>Tech Jubair<br>কমিউনিটি পোস্ট ও খবর</p>
+        </a>
+        <a class="contact-card" href="https://www.youtube.com/@techjubair" target="_blank" rel="noopener noreferrer">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.13C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.39.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .61 5.8 3 3 0 0 0 2.11 2.13c1.84.51 9.39.51 9.39.51s7.55 0 9.39-.51a3 3 0 0 0 2.11-2.13A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+          </div>
+          <h3>YouTube</h3>
+          <p>@techjubair<br>ভিডিও গাইড ও ডেমো</p>
+        </a>
+        <a class="contact-card" href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.55.12-3.23 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.68.24 2.92.12 3.23.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          </div>
+          <h3>GitHub</h3>
+          <p>github.com/techjubair<br>প্রজেক্ট ও সোর্স কোড</p>
+        </a>
+      </div>
+
+      <div style="margin-top:18px" class="contact-grid">
+        <a class="contact-card" href="mailto:getmoddeviceofficial@gmail.com" style="grid-column: span 2;">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z" opacity=".15"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          </div>
+          <h3>অফিসিয়াল ইমেইল</h3>
+          <p>getmoddeviceofficial@gmail.com<br>বিজনেস, সাপোর্ট বা কোলাবোরেশনের জন্য যোগাযোগ করুন।</p>
+        </a>
+        <div class="contact-card" style="grid-column: span 2;">
+          <div class="c-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </div>
+          <h3>GETMODDEVICE ব্র্যান্ড</h3>
+          <p>Android অ্যাপ, AI টুলস, ইউটিলিটি এবং ডিজিটাল প্রোডাক্ট — সবকিছু এক জায়গায়।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> GETMODDEVICE • Md Jubair (@techjubair). সর্বস্বত্ব সংরক্ষিত।</div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap">
+        <a href="#home">উপরে যান</a>
+        <a href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল</a>
+      </div>
+    </div>
+  </footer>
+  <!-- APP DETAIL MODAL -->
+  <div class="modal" id="appModal" aria-hidden="true" role="dialog" aria-label="অ্যাপের বিস্তারিত">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>অ্যাপের বিস্তারিত</h3>
+        <button class="close-btn" onclick="closeAppModal()" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal" id="adminModal" aria-hidden="true" role="dialog" aria-label="অ্যাডমিন প্যানেল">
+    <div class="modal-card" style="width:min(1080px,100%)">
+      <div class="modal-head">
+        <h3>অ্যাডমিন প্যানেল</h3>
+        <button class="close-btn" onclick="closeAdmin()" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="adminLoginView" class="admin-login">
+          <h4>অ্যাডমিন লগইন</h4>
+          <p>শুধুমাত্র Md Jubair (GETMODDEVICE) এই প্যানেল থেকে অ্যাপ ও সোশ্যাল পোস্ট প্রকাশ/মুছতে পারবেন।</p>
+          <div class="field">
+            <label for="adminPassword">অ্যাডমিন পাসওয়ার্ড</label>
+            <input id="adminPassword" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary" onclick="adminLogin()" style="width:100%; justify-content:center">লগইন করুন</button>
+          <div class="status-msg" id="adminLoginStatus"></div>
+          <div class="notice">
+            <strong>নোট:</strong> এটি একটি স্ট্যাটিক সাইটের ক্লায়েন্ট-সাইড অ্যাডমিন গেট। পাবলিক কন্টেন্ট cloud store-এ সংরক্ষিত হয়।
+          </div>
+        </div>
+
+        <div id="adminPanelView" class="admin-wrap hidden">
+          <div class="admin-bar">
+            <div>
+              <strong>লগইন সফল</strong>
+              <div style="color:#bdeee0; font-size:.84rem; margin-top:4px">আপনি এখন অ্যাপ ও সোশ্যাল পোস্ট ম্যানেজ করতে পারবেন।</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" onclick="refreshData(true)">রিফ্রেশ ডেটা</button>
+              <button class="btn btn-danger btn-sm" onclick="adminLogout()">লগআউট</button>
+            </div>
+          </div>
+
+          <div class="admin-sections">
+            <!-- APP FORM -->
+            <div class="admin-panel">
+              <h4>নতুন অ্যাপ যোগ করুন</h4>
+              <p>অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="appName">অ্যাপের নাম *</label>
+                  <input id="appName" type="text" placeholder="যেমন: Bondhu AI">
+                </div>
+                <div class="field">
+                  <label for="appCategoryInput">ক্যাটাগরি *</label>
+                  <select id="appCategoryInput">
+                    <option value="ai">এআই টুলস</option>
+                    <option value="utility">ইউটিলিটি</option>
+                    <option value="productivity">প্রোডাক্টিভিটি</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="appVersion">ভার্সন</label>
+                  <input id="appVersion" type="text" placeholder="যেমন: v1.0.0">
+                </div>
+                <div class="field">
+                  <label for="appSize">ফাইল সাইজ</label>
+                  <input id="appSize" type="text" placeholder="যেমন: 12 MB">
+                </div>
+                <div class="field full">
+                  <label for="appIcon">আইকন/ইমেজ URL (ঐচ্ছিক)</label>
+                  <input id="appIcon" type="url" placeholder="https://...">
+                </div>
+                <div class="field full">
+                  <label for="appDownload">APK ডাউনলোড লিংক *</label>
+                  <input id="appDownload" type="url" placeholder="https://... (APK বা ডাউনলোড লিংক)">
+                </div>
+                <div class="field full">
+                  <label for="appDesc">অ্যাপের বিবরণ *</label>
+                  <textarea id="appDesc" placeholder="অ্যাপটি কী করে, মূল ফিচার কী কী..."></textarea>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="publishApp()" style="width:100%; justify-content:center">অ্যাপ প্রকাশ করুন</button>
+              <div class="status-msg" id="appFormStatus"></div>
+
+              <div style="margin-top:22px">
+                <h4 style="margin:0 0 10px;font-size:1rem">পাবলিশ করা অ্যাপস</h4>
+                <div class="admin-list" id="adminAppsList"></div>
+              </div>
+            </div>
+
+            <!-- POST FORM -->
+            <div class="admin-panel">
+              <h4>নতুন সোশ্যাল পোস্ট যোগ করুন</h4>
+              <p>আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="postPlatformInput">প্ল্যাটফর্ম *</label>
+                  <select id="postPlatformInput">
+                    <option value="telegram">Telegram</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="github">GitHub</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="postDate">তারিখ</label>
+                  <input id="postDate" type="date">
+                </div>
+                <div class="field full">
+                  <label for="postTitle">পোস্ট টাইটেল *</label>
+                  <input id="postTitle" type="text" placeholder="পোস্টের শিরোনাম">
+                </div>
+                <div class="field full">
+                  <label for="postContent">পোস্ট কনটেন্ট *</label>
+                  <textarea id="postContent" placeholder="পোস্টের বিবরণ/ক্যাপশন..."></textarea>
+                </div>
+                <div class="field full">
+                  <label for="postImage">প্রিভিউ ইমেজ URL (ঐচ্ছিক)</label>
+                  <input id="postImage" type="url" placeholder="https://...">
+                </div>
+                <div class="field full">
+                  <label for="postLink">মূল পোস্ট লিংক *</label>
+                  <input id="postLink" type="url" placeholder="https://...">
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="publishPost()" style="width:100%; justify-content:center">পোস্ট প্রকাশ করুন</button>
+              <div class="status-msg" id="postFormStatus"></div>
+
+              <div style="margin-top:22px">
+                <h4 style="margin:0 0 10px;font-size:1rem">পাবলিশ করা পোস্ট</h4>
+                <div class="admin-list" id="adminPostsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+  <script>
+  (function () {
+    'use strict';
+
+    // ==========================
+    // CONFIG
+    // ==========================
+    const STORE_BIN_ID = 'd4f48e16d7a3847e53a3';
+    const STORE_URL = 'https://api.npoint.io/' + STORE_BIN_ID;
+    const ADMIN_HASH = 'c56dc903b395372c413b0f05d06c98b90c91e7057f2336d861688bb82cf48652'; // sha256 of admin pass
+    const ADMIN_SESSION_KEY = 'gmd_admin_session_v1';
+    const LIKE_KEY = 'gmd_likes_v1';
+
+    // ==========================
+    // DEFAULT SEED (shown if cloud is empty/unavailable)
+    // ==========================
+    const DEFAULT_DATA = {
+      apps: [
+        {
+          id: 'seed-app-1',
+          name: 'Bondhu AI',
+          category: 'ai',
+          version: 'v2.5',
+          size: '8 MB',
+          icon: '',
+          download: 'https://bondhu-chatbot-jubair-us.onrender.com/',
+          desc: 'বাংলাদেশি AI চ্যাটবট — বাংলা, English ও Banglish বুঝে। Gemini ও OpenRouter সাপোর্ট, ভয়েস, ছবি/PDF বিশ্লেষণ এবং স্মার্ট টুলস সহ একটি হালকা ও দ্রুত AI সহকারী।',
+          createdAt: '2026-12-01T00:00:00.000Z'
+        },
+        {
+          id: 'seed-app-2',
+          name: 'DevForge',
+          category: 'productivity',
+          version: 'v1.0',
+          size: '15 MB',
+          icon: '',
+          download: 'https://github.com/getmoddevice/DevForge',
+          desc: 'Offline-first Android Developer Super-App। 26+ নেটিভ টুলস, Agentic MCP AI, Unix ToolPipe, Community Plugin Hub এবং PC Web-Bridge সহ ডেভেলপারদের জন্য শক্তিশালী একটি অ্যাপ।',
+          createdAt: '2026-12-05T00:00:00.000Z'
+        },
+        {
+          id: 'seed-app-3',
+          name: 'OmniTranslate',
+          category: 'utility',
+          version: 'v1.0',
+          size: '6 MB',
+          icon: '',
+          download: 'https://github.com/getmoddevice',
+          desc: 'দ্রুত ও সহজ অনুবাদ টুল। একাধিক ভাষায় টেক্সট অনুবাদ, কপি ও শেয়ার করার সুবিধা সহ হালকা ইউটিলিটি অ্যাপ।',
+          createdAt: '2026-11-20T00:00:00.000Z'
+        }
+      ],
+      posts: [
+        {
+          id: 'seed-post-1',
+          platform: 'telegram',
+          title: 'GETMODDEVICE অফিশিয়াল চ্যানেলে যুক্ত হন',
+          content: 'নতুন অ্যাপ রিলিজ, আপডেট, টিপস এবং এক্সক্লুসিভ এনাউন্সমেন্ট সবার আগে পেতে আমাদের Telegram চ্যানেলে যুক্ত থাকুন।',
+          image: '',
+          link: 'https://t.me/techjubair',
+          date: '2026-12-10',
+          likes: 12,
+          createdAt: '2026-12-10T00:00:00.000Z'
+        },
+        {
+          id: 'seed-post-2',
+          platform: 'github',
+          title: 'DevForge — Android Developer Super-App',
+          content: 'DevForge এখন GitHub-এ। Offline-first Android Developer Super-App যেখানে 26+ নেটিভ টুলস, Agentic MCP AI এবং আরও অনেক কিছু আছে। স্টার দিতে ভুলবেন না!',
+          image: '',
+          link: 'https://github.com/getmoddevice/DevForge',
+          date: '2026-12-09',
+          likes: 8,
+          createdAt: '2026-12-09T00:00:00.000Z'
+        },
+        {
+          id: 'seed-post-3',
+          platform: 'youtube',
+          title: 'Tech Jubair YouTube চ্যানেল',
+          content: 'Android ডেভেলপমেন্ট, AI টুলস, অ্যাপ রিভিউ এবং টিউটোরিয়াল দেখতে YouTube চ্যানেলটি সাবস্ক্রাইব করুন।',
+          image: '',
+          link: 'https://www.youtube.com/@techjubair',
+          date: '2026-11-15',
+          likes: 5,
+          createdAt: '2026-11-15T00:00:00.000Z'
+        }
+      ],
+      meta: { owner: 'techjubair', updatedAt: '' }
+    };
+
+    // ==========================
+    // STATE
+    // ==========================
+    let store = { apps: [], posts: [], meta: { owner: 'techjubair', updatedAt: '' } };
+    let isAdmin = false;
+    let usingFallback = false;
+    let activeAppFilter = 'all';
+    let activePostFilter = 'all';
+
+    // ==========================
+    // UTILITIES
+    // ==========================
+    function uid(prefix) {
+      return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    }
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function safeUrl(url) {
+      const v = String(url || '').trim();
+      if (!v) return '';
+      try {
+        const u = new URL(v, window.location.origin);
+        if (u.protocol === 'http:' || u.protocol === 'https:' || u.protocol === 'mailto:') return u.href;
+      } catch (e) {}
+      return '';
+    }
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return esc(dateStr);
+      return d.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    function categoryLabel(cat) {
+      const map = { ai: 'এআই টুলস', utility: 'ইউটিলিটি', productivity: 'প্রোডাক্টিভিটি' };
+      return map[cat] || 'অন্যান্য';
+    }
+    function platformLabel(p) {
+      const map = { telegram: 'Telegram', facebook: 'Facebook', youtube: 'YouTube', github: 'GitHub' };
+      return map[p] || p || 'Other';
+    }
+    function platformClass(p) {
+      const map = { telegram: 'plat-telegram', facebook: 'plat-facebook', youtube: 'plat-youtube', github: 'plat-github' };
+      return map[p] || 'plat-other';
+    }
+    function platformIcon(p) {
+      const icons = {
+        telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.13C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.39.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .61 5.8 3 3 0 0 0 2.11 2.13c1.84.51 9.39.51 9.39.51s7.55 0 9.39-.51a3 3 0 0 0 2.11-2.13A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>',
+        github: '<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.55.12-3.23 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.68.24 2.92.12 3.23.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>'
+      };
+      return icons[p] || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="9"/></svg>';
+    }
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; }, 2400);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+    function setStatus(id, msg, type) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'status-msg show ' + (type === 'ok' ? 'status-ok' : type === 'err' ? 'status-err' : 'status-info');
+      el.textContent = msg;
+    }
+    function clearStatus(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'status-msg';
+      el.textContent = '';
+    }
+    function getLikesMap() {
+      try { return JSON.parse(localStorage.getItem(LIKE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function saveLikesMap(map) {
+      try { localStorage.setItem(LIKE_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function isLiked(postId) {
+      return !!getLikesMap()[postId];
+    }
+    function toggleLikeLocal(postId) {
+      const map = getLikesMap();
+      const liked = !map[postId];
+      if (liked) map[postId] = true; else delete map[postId];
+      saveLikesMap(map);
+      return liked;
+    }
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function normalizeStore(data) {
+      const d = data && typeof data === 'object' ? data : {};
+      return {
+        apps: Array.isArray(d.apps) ? d.apps : [],
+        posts: Array.isArray(d.posts) ? d.posts : [],
+        meta: (d.meta && typeof d.meta === 'object') ? d.meta : { owner: 'techjubair', updatedAt: '' }
+      };
+    }
+    function mergedData(remote) {
+      const r = normalizeStore(remote);
+      // If remote has data, use it. If remote is empty, seed defaults.
+      if (r.apps.length === 0 && r.posts.length === 0) {
+        return normalizeStore(DEFAULT_DATA);
+      }
+      return r;
+    }
+    // ==========================
+    // DATA LAYER
+    // ==========================
+    function cacheSave(data) {
+      try { localStorage.setItem('gmd_store_cache_v1', JSON.stringify(data)); } catch (e) {}
+    }
+    function cacheLoad() {
+      try {
+        const raw = localStorage.getItem('gmd_store_cache_v1');
+        if (!raw) return null;
+        return normalizeStore(JSON.parse(raw));
+      } catch (e) { return null; }
+    }
+
+    async function loadStore() {
+      try {
+        const res = await fetch(STORE_URL + '?_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = normalizeStore(await res.json());
+        // npoint can return {"apps":[],"posts":[]} (empty) - merge with defaults for first-run experience
+        store = mergedData(data);
+        usingFallback = (data.apps.length === 0 && data.posts.length === 0);
+        cacheSave(store);
+        return true;
+      } catch (err) {
+        console.warn('Store load failed, using cache/default:', err);
+        const cached = cacheLoad();
+        store = cached && (cached.apps.length || cached.posts.length) ? cached : normalizeStore(DEFAULT_DATA);
+        usingFallback = true;
+        return false;
+      }
+    }
+
+    async function saveStore() {
+      store.meta = store.meta || {};
+      store.meta.owner = 'techjubair';
+      store.meta.updatedAt = new Date().toISOString();
+      const payload = JSON.stringify(store);
+      // Try npoint POST
+      const res = await fetch(STORE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => '');
+        throw new Error('সেভ করা যায়নি (HTTP ' + res.status + ') ' + text.slice(0, 80));
+      }
+      cacheSave(store);
+      usingFallback = false;
+      return true;
+    }
+
+    // ==========================
+    // RENDERING
+    // ==========================
+    function renderStats() {
+      document.getElementById('statApps').textContent = String(store.apps.length);
+      document.getElementById('statPosts').textContent = String(store.posts.length);
+    }
+
+    function getFilteredApps() {
+      const q = (document.getElementById('appSearch').value || '').trim().toLowerCase();
+      const cat = activeAppFilter || 'all';
+      return store.apps.filter(app => {
+        const matchCat = cat === 'all' || app.category === cat;
+        const hay = ((app.name || '') + ' ' + (app.desc || '') + ' ' + (app.category || '')).toLowerCase();
+        const matchQ = !q || hay.indexOf(q) !== -1;
+        return matchCat && matchQ;
+      }).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('appsGrid');
+      const items = getFilteredApps();
+      document.getElementById('appsCountLabel').textContent = items.length + 'টি অ্যাপ দেখানো হচ্ছে';
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>কোনো অ্যাপ পাওয়া যায়নি</h3><p>সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p></div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(app => {
+        const icon = safeUrl(app.icon);
+        const iconHtml = icon
+          ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' icon" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
+          : '📱';
+        const download = safeUrl(app.download);
+        return '<article class="app-card">' +
+          '<div class="app-top">' +
+            '<div class="app-icon">' + iconHtml + '</div>' +
+            '<div style="min-width:0">' +
+              '<h3 class="app-name">' + esc(app.name || 'নামহীন অ্যাপ') + '</h3>' +
+              '<span class="app-cat">' + esc(categoryLabel(app.category)) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="app-desc">' + esc(app.desc || 'কোনো বিবরণ নেই।') + '</p>' +
+          '<div class="meta-row">' +
+            '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>' + esc(app.version || 'v1.0') + '</span>' +
+            '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' + esc(app.size || 'N/A') + '</span>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<button class="btn btn-outline btn-sm" onclick="openAppDetail(\'' + esc(app.id) + '\')">বিস্তারিত দেখুন</button>' +
+            (download
+              ? '<a class="btn btn-primary btn-sm" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>ডাউনলোড APK</a>'
+              : '<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function getFilteredPosts() {
+      const q = (document.getElementById('postSearch').value || '').trim().toLowerCase();
+      const plat = activePostFilter || 'all';
+      return store.posts.filter(post => {
+        const matchPlat = plat === 'all' || post.platform === plat;
+        const hay = ((post.title || '') + ' ' + (post.content || '') + ' ' + (post.platform || '')).toLowerCase();
+        const matchQ = !q || hay.indexOf(q) !== -1;
+        return matchPlat && matchQ;
+      }).sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const items = getFilteredPosts();
+      document.getElementById('postsCountLabel').textContent = items.length + 'টি পোস্ট দেখানো হচ্ছে';
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>কোনো পোস্ট পাওয়া যায়নি</h3><p>সার্চ বা প্ল্যাটফর্ম ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p></div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(post => {
+        const img = safeUrl(post.image);
+        const link = safeUrl(post.link);
+        const liked = isLiked(post.id);
+        const likeCount = Number(post.likes || 0);
+        const media = img
+          ? '<img src="' + esc(img) + '" alt="' + esc(post.title || 'পোস্ট ইমেজ') + '" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\'media-placeholder\\\'>প্রিভিউ ইমেজ লোড হয়নি</div>\'">'
+          : '<div class="media-placeholder">' + platformIcon(post.platform) + '<div style="margin-top:8px">' + esc(platformLabel(post.platform)) + ' আপডেট</div></div>';
+        return '<article class="post-card">' +
+          '<div class="post-media">' + media + '</div>' +
+          '<div class="post-body">' +
+            '<div class="post-top">' +
+              '<span class="platform-badge ' + platformClass(post.platform) + '">' + platformIcon(post.platform) + ' ' + esc(platformLabel(post.platform)) + '</span>' +
+              '<span class="post-date">' + esc(formatDate(post.date || post.createdAt)) + '</span>' +
+            '</div>' +
+            '<h3 class="post-title">' + esc(post.title || 'শিরোনাম নেই') + '</h3>' +
+            '<p class="post-text">' + esc(post.content || '') + '</p>' +
+            '<div class="post-footer">' +
+              '<button class="icon-btn ' + (liked ? 'liked' : '') + '" onclick="handleLike(\'' + esc(post.id) + '\')" aria-label="লাইক">' +
+                '<svg viewBox="0 0 24 24" fill="' + (liked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>' +
+                '<span>' + likeCount + '</span>' +
+              '</button>' +
+              '<button class="icon-btn" onclick="sharePost(\'' + esc(post.id) + '\')" aria-label="শেয়ার">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>' +
+                '<span>শেয়ার</span>' +
+              '</button>' +
+              (link
+                ? '<a class="icon-btn" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>' +
+                    '<span>মূল পোস্ট দেখুন</span>' +
+                  '</a>'
+                : '') +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function renderAll() {
+      renderStats();
+      renderApps();
+      renderPosts();
+      renderAdminLists();
+    }
+    // ==========================
+    // APP DETAIL MODAL
+    // ==========================
+    window.openAppDetail = function (appId) {
+      const app = store.apps.find(a => a.id === appId);
+      if (!app) return;
+      const icon = safeUrl(app.icon);
+      const download = safeUrl(app.download);
+      const iconHtml = icon
+        ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' icon" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
+        : '📱';
+      document.getElementById('appModalBody').innerHTML =
+        '<div class="detail-grid">' +
+          '<div class="detail-icon">' + iconHtml + '</div>' +
+          '<div>' +
+            '<h2 class="detail-name">' + esc(app.name || 'নামহীন অ্যাপ') + '</h2>' +
+            '<div class="detail-meta">' +
+              '<span class="app-cat">' + esc(categoryLabel(app.category)) + '</span>' +
+              '<span>ভার্সন: <strong>' + esc(app.version || 'v1.0') + '</strong></span>' +
+              '<span>সাইজ: <strong>' + esc(app.size || 'N/A') + '</strong></span>' +
+            '</div>' +
+            '<p class="detail-desc">' + esc(app.desc || 'কোনো বিবরণ নেই।') + '</p>' +
+            '<div class="detail-actions">' +
+              (download
+                ? '<a class="btn btn-primary" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>' +
+                    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
+                    'ডাউনলোড APK</a>'
+                : '<button class="btn btn-primary" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
+              '<button class="btn btn-ghost" onclick="shareApp(\'' + esc(app.id) + '\')">শেয়ার করুন</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      openModal('appModal');
+    };
+
+    window.closeAppModal = function () { closeModal('appModal'); };
+
+    window.shareApp = async function (appId) {
+      const app = store.apps.find(a => a.id === appId);
+      if (!app) return;
+      const url = safeUrl(app.download) || (window.location.origin + window.location.pathname + '#apps');
+      const text = app.name + ' — GETMODDEVICE থেকে ডাউনলোড করুন।';
+      await shareOrCopy(text, url, 'অ্যাপ লিংক কপি হয়েছে!');
+    };
+
+    // ==========================
+    // POST ACTIONS
+    // ==========================
+    window.handleLike = async function (postId) {
+      const post = store.posts.find(p => p.id === postId);
+      if (!post) return;
+      const liked = toggleLikeLocal(postId);
+      post.likes = Math.max(0, Number(post.likes || 0) + (liked ? 1 : -1));
+      renderPosts();
+      renderAdminLists();
+      // Best-effort persist (likes) - don't block UI
+      try { await saveStore(); } catch (e) { /* local cache already updated */ }
+    };
+
+    window.sharePost = async function (postId) {
+      const post = store.posts.find(p => p.id === postId);
+      if (!post) return;
+      const url = safeUrl(post.link) || (window.location.origin + window.location.pathname + '#posts');
+      const text = (post.title || 'GETMODDEVICE পোস্ট') + ' — ' + platformLabel(post.platform);
+      await shareOrCopy(text, url, 'পোস্ট লিংক কপি হয়েছে!');
+    };
+
+    async function shareOrCopy(text, url, successMsg) {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'GETMODDEVICE', text: text, url: url });
+          return;
+        }
+      } catch (e) { /* user cancelled or unsupported */ }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(successMsg);
+      } catch (e) {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); }
+        catch (err) { showToast('লিংক কপি করা যায়নি।'); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    // ==========================
+    // ADMIN
+    // ==========================
+    window.openAdmin = function () {
+      openModal('adminModal');
+      syncAdminView();
+    };
+    window.closeAdmin = function () { closeModal('adminModal'); };
+
+    function syncAdminView() {
+      const logged = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+      isAdmin = logged;
+      document.getElementById('adminLoginView').classList.toggle('hidden', logged);
+      document.getElementById('adminPanelView').classList.toggle('hidden', !logged);
+      if (logged) renderAdminLists();
+    }
+
+    window.adminLogin = async function () {
+      clearStatus('adminLoginStatus');
+      const pass = (document.getElementById('adminPassword').value || '').trim();
+      if (!pass) { setStatus('adminLoginStatus', 'পাসওয়ার্ড দিন।', 'err'); return; }
+      try {
+        const hash = await sha256Hex(pass);
+        if (hash === ADMIN_HASH) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+          document.getElementById('adminPassword').value = '';
+          syncAdminView();
+          showToast('অ্যাডমিন লগইন সফল হয়েছে।');
+        } else {
+          setStatus('adminLoginStatus', 'ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।', 'err');
+        }
+      } catch (e) {
+        setStatus('adminLoginStatus', 'লগইন করা যায়নি: ' + (e.message || 'Unknown error'), 'err');
+      }
+    };
+
+    window.adminLogout = function () {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      isAdmin = false;
+      syncAdminView();
+      showToast('লগআউট করা হয়েছে।');
+    };
+
+    function ensureAdmin() {
+      if (sessionStorage.getItem(ADMIN_SESSION_KEY) !== '1') {
+        showToast('প্রথমে অ্যাডমিন লগইন করুন।');
+        syncAdminView();
+        return false;
+      }
+      return true;
+    }
+
+    window.publishApp = async function () {
+      if (!ensureAdmin()) return;
+      clearStatus('appFormStatus');
+      const name = (document.getElementById('appName').value || '').trim();
+      const category = document.getElementById('appCategoryInput').value;
+      const version = (document.getElementById('appVersion').value || '').trim() || 'v1.0';
+      const size = (document.getElementById('appSize').value || '').trim() || 'N/A';
+      const icon = (document.getElementById('appIcon').value || '').trim();
+      const download = (document.getElementById('appDownload').value || '').trim();
+      const desc = (document.getElementById('appDesc').value || '').trim();
+
+      if (!name || !desc || !download) {
+        setStatus('appFormStatus', 'অ্যাপের নাম, বিবরণ এবং ডাউনলোড লিংক আবশ্যক।', 'err'); return;
+      }
+      if (!safeUrl(download)) { setStatus('appFormStatus', 'সঠিক ডাউনলোড URL দিন (https://...)।', 'err'); return; }
+      if (icon && !safeUrl(icon)) { setStatus('appFormStatus', 'সঠিক আইকন URL দিন।', 'err'); return; }
+
+      const app = { id: uid('app'), name, category, version, size, icon: safeUrl(icon), download: safeUrl(download), desc, createdAt: new Date().toISOString() };
+      store.apps.push(app);
+      renderAll();
+      setStatus('appFormStatus', 'অ্যাপ সেভ হচ্ছে...', 'info');
+      try {
+        await saveStore();
+        setStatus('appFormStatus', 'অ্যাপ সফলভাবে প্রকাশ হয়েছে!', 'ok');
+        ['appName','appVersion','appSize','appIcon','appDownload','appDesc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('appCategoryInput').value = 'ai';
+        showToast('নতুন অ্যাপ প্রকাশ হয়েছে।');
+      } catch (e) {
+        // Keep local state but warn
+        cacheSave(store);
+        setStatus('appFormStatus', 'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ' + (e.message || 'Error') + '। ইন্টারনেট/CORS/chrome চেক করে আবার "রিফ্রেশ ডেটা" চাপুন।', 'err');
+      }
+    };
+
+    window.publishPost = async function () {
+      if (!ensureAdmin()) return;
+      clearStatus('postFormStatus');
+      const platform = document.getElementById('postPlatformInput').value;
+      const title = (document.getElementById('postTitle').value || '').trim();
+      const content = (document.getElementById('postContent').value || '').trim();
+      const image = (document.getElementById('postImage').value || '').trim();
+      const link = (document.getElementById('postLink').value || '').trim();
+      const dateInput = document.getElementById('postDate').value;
+      const date = dateInput || new Date().toISOString().slice(0, 10);
+
+      if (!title || !content || !link) {
+        setStatus('postFormStatus', 'টাইটেল, কনটেন্ট এবং মূল পোস্ট লিংক আবশ্যক।', 'err'); return;
+      }
+      if (!safeUrl(link)) { setStatus('postFormStatus', 'সঠিক পোস্ট URL দিন (https://...)।', 'err'); return; }
+      if (image && !safeUrl(image)) { setStatus('postFormStatus', 'সঠিক ইমেজ URL দিন।', 'err'); return; }
+
+      const post = { id: uid('post'), platform, title, content, image: safeUrl(image), link: safeUrl(link), date, likes: 0, createdAt: new Date().toISOString() };
+      store.posts.push(post);
+      renderAll();
+      setStatus('postFormStatus', 'পোস্ট সেভ হচ্ছে...', 'info');
+      try {
+        await saveStore();
+        setStatus('postFormStatus', 'পোস্ট সফলভাবে প্রকাশ হয়েছে!', 'ok');
+        ['postTitle','postContent','postImage','postLink','postDate'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('postPlatformInput').value = 'telegram';
+        showToast('নতুন সোশ্যাল পোস্ট প্রকাশ হয়েছে।');
+      } catch (e) {
+        cacheSave(store);
+        setStatus('postFormStatus', 'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ' + (e.message || 'Error') + '।', 'err');
+      }
+    };
+
+    window.deleteApp = async function (appId) {
+      if (!ensureAdmin()) return;
+      const app = store.apps.find(a => a.id === appId);
+      if (!app) return;
+      if (!confirm('"' + (app.name || 'এই অ্যাপ') + '" মুছে ফেলবেন?')) return;
+      store.apps = store.apps.filter(a => a.id !== appId);
+      renderAll();
+      try { await saveStore(); showToast('অ্যাপ মুছে ফেলা হয়েছে।'); }
+      catch (e) { cacheSave(store); showToast('লোকালি মুছেছে, cloud সেভ হয়নি: ' + (e.message || '')); }
+    };
+
+    window.deletePost = async function (postId) {
+      if (!ensureAdmin()) return;
+      const post = store.posts.find(p => p.id === postId);
+      if (!post) return;
+      if (!confirm('"' + (post.title || 'এই পোস্ট') + '" মুছে ফেলবেন?')) return;
+      store.posts = store.posts.filter(p => p.id !== postId);
+      renderAll();
+      try { await saveStore(); showToast('পোস্ট মুছে ফেলা হয়েছে।'); }
+      catch (e) { cacheSave(store); showToast('লোকালি মুছেছে, cloud সেভ হয়নি: ' + (e.message || '')); }
+    };
+
+    function renderAdminLists() {
+      const appsList = document.getElementById('adminAppsList');
+      const postsList = document.getElementById('adminPostsList');
+      if (!appsList || !postsList) return;
+
+      if (!store.apps.length) {
+        appsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>কোনো অ্যাপ নেই।</p></div>';
+      } else {
+        appsList.innerHTML = store.apps.slice().sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).map(app =>
+          '<div class="admin-item">' +
+            '<div style="min-width:0">' +
+              '<p class="admin-item-title">' + esc(app.name) + '</p>' +
+              '<div class="admin-item-sub">' + esc(categoryLabel(app.category)) + ' • ' + esc(app.version || '') + '</div>' +
+            '</div>' +
+            '<button class="btn btn-danger btn-sm" onclick="deleteApp(\'' + esc(app.id) + '\')">মুছুন</button>' +
+          '</div>'
+        ).join('');
+      }
+
+      if (!store.posts.length) {
+        postsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>কোনো পোস্ট নেই।</p></div>';
+      } else {
+        postsList.innerHTML = store.posts.slice().sort((a,b)=>new Date(b.date||b.createdAt||0)-new Date(a.date||a.createdAt||0)).map(post =>
+          '<div class="admin-item">' +
+            '<div style="min-width:0">' +
+              '<p class="admin-item-title">' + esc(post.title) + '</p>' +
+              '<div class="admin-item-sub">' + esc(platformLabel(post.platform)) + ' • ' + esc(formatDate(post.date || post.createdAt)) + ' • ❤️ ' + Number(post.likes||0) + '</div>' +
+            '</div>' +
+            '<button class="btn btn-danger btn-sm" onclick="deletePost(\'' + esc(post.id) + '\')">মুছুন</button>' +
+          '</div>'
+        ).join('');
+      }
+    }
+    // ==========================
+    // MODAL HELPERS
+    // ==========================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('show');
+      el.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('show');
+      el.setAttribute('aria-hidden', 'true');
+      // only unlock if no other modal open
+      if (!document.querySelector('.modal.show')) document.body.style.overflow = '';
+    }
+    // close on backdrop click
+    document.addEventListener('click', function (e) {
+      if (e.target.classList && e.target.classList.contains('modal')) {
+        e.target.classList.remove('show');
+        e.target.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal.show')) document.body.style.overflow = '';
+      }
+    });
+    // close on ESC
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.show').forEach(m => { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); });
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ==========================
+    // FILTERS / UI
+    // ==========================
+    function setAppFilter(filter) {
+      activeAppFilter = filter;
+      document.getElementById('appCategory').value = filter;
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+      });
+      renderApps();
+    }
+    function setPostFilter(filter) {
+      activePostFilter = filter;
+      document.getElementById('postPlatform').value = filter;
+      document.querySelectorAll('[data-post-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-post-filter') === filter);
+      });
+      renderPosts();
+    }
+
+    function bindFilters() {
+      document.getElementById('appSearch').addEventListener('input', renderApps);
+      document.getElementById('appCategory').addEventListener('change', function (e) { setAppFilter(e.target.value); });
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', function () { setAppFilter(btn.getAttribute('data-filter')); });
+      });
+
+      document.getElementById('postSearch').addEventListener('input', renderPosts);
+      document.getElementById('postPlatform').addEventListener('change', function (e) { setPostFilter(e.target.value); });
+      document.querySelectorAll('[data-post-filter]').forEach(btn => {
+        btn.addEventListener('click', function () { setPostFilter(btn.getAttribute('data-post-filter')); });
+      });
+    }
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', function () {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    window.closeMobileMenu = function () {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    };
+
+    // ==========================
+    // REFRESH
+    // ==========================
+    window.refreshData = async function (manual) {
+      if (manual) showToast('ডেটা রিফ্রেশ হচ্ছে...');
+      const ok = await loadStore();
+      renderAll();
+      if (manual) showToast(ok ? 'ডেটা আপডেট হয়েছে।' : 'Cloud থেকে লোড হয়নি, ক্যাশ/ডিফল্ট দেখানো হচ্ছে।');
+    };
+
+    // ==========================
+    // INIT
+    // ==========================
+    async function init() {
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+      document.getElementById('postDate').value = new Date().toISOString().slice(0, 10);
+      bindFilters();
+      syncAdminView();
+
+      // Render defaults immediately for fast first paint
+      store = normalizeStore(DEFAULT_DATA);
+      renderAll();
+
+      // Then load remote
+      const ok = await loadStore();
+      renderAll();
+
+      if (usingFallback && !ok) {
+        // Quiet fallback: show small console note; UI still works
+        console.info('GETMODDEVICE: cloud store unavailable, showing cached/default content.');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  })();
+  </script>
+</body>
+</html>
