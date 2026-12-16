@@ -7,3 +7,7 @@ app/build/
 captures/
 .externalNativeBuild/
 .cxx/
+.kotlin/
+*.jks
+*.keystore
+key.properties
