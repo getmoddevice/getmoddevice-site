@@ -178,6 +178,32 @@
     .contact-row svg{width:18px;height:18px;flex:0 0 18px;color:#7ee8ff}
     .contact-row a{color:#d9efff; word-break:break-word}
     .contact-row a:hover{color:var(--cyan)}
+    /* Developer credit */
+    .dev-credit{
+      display:grid; grid-template-columns:minmax(260px, 420px) 1fr; gap:0; align-items:stretch;
+      background:linear-gradient(135deg, rgba(0,210,255,.06), rgba(6,11,20,0) 45%), linear-gradient(180deg, rgba(16,28,52,.72), rgba(10,17,32,.88));
+    }
+    .dev-credit-media{
+      position:relative; min-height:420px; background:linear-gradient(180deg, rgba(0,210,255,.10), rgba(0,114,255,.06));
+      border-right:1px solid rgba(0,210,255,.12); overflow:hidden;
+    }
+    .dev-credit-media::after{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(180deg, rgba(6,11,20,.02) 0%, rgba(6,11,20,.08) 45%, rgba(6,11,20,.55) 100%);
+    }
+    .dev-credit-media img{
+      width:100%; height:100%; min-height:420px; object-fit:cover; object-position:center 20%; display:block;
+      filter:saturate(.92) contrast(1.03) brightness(.96);
+    }
+    .dev-credit-fallback{
+      width:100%; min-height:420px; place-items:center; font-size:3rem; font-weight:700; color:#04131f;
+      background:var(--grad);
+    }
+    .dev-credit-body{padding:34px 30px; display:flex; flex-direction:column; justify-content:center;}
+    .dev-credit-name{margin:0; font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; font-weight:700;}
+    .dev-credit-handle{margin-top:8px; color:#7ee8ff; font-size:1rem; font-weight:500;}
+    .dev-credit-bio{margin:18px 0 0; color:var(--muted); line-height:1.95; max-width:720px; font-size:.98rem;}
+    .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;}
     /* Sections */
     .section{padding:34px 0}
     .section-head{
@@ -413,6 +439,9 @@
       .apps-grid,.posts-grid{grid-template-columns:repeat(2,1fr)}
       .contact-grid{grid-template-columns:repeat(2,1fr)}
       .admin-sections{grid-template-columns:1fr}
+      .dev-credit{grid-template-columns:1fr;}
+      .dev-credit-media{min-height:340px; border-right:0; border-bottom:1px solid rgba(0,210,255,.12);}
+      .dev-credit-media img,.dev-credit-fallback{min-height:340px; max-height:520px;}
     }
     @media (max-width: 720px){
       .container,.nav-inner{width:min(1180px, calc(100% - 28px))}
@@ -432,6 +461,8 @@
       .hero-actions .btn{width:auto}
       .card-actions{flex-direction:column}
       .post-footer .icon-btn{flex:1; justify-content:center}
+      .dev-credit-body{padding:22px 18px;}
+      .dev-credit-media,.dev-credit-media img,.dev-credit-fallback{min-height:300px;}
     }
     @media (max-width: 420px){
       .hero-actions .btn{width:100%}
@@ -518,7 +549,9 @@
 
       <aside class="profile-card" aria-label="প্রোফাইল কার্ড">
         <div class="avatar-wrap">
-          <div class="avatar">MJ</div>
+          <div class="avatar">
+            <img src="assets/md-jubair.png" alt="Md Jubair (@techjubair) — Developer Credit" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='MJ';" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
+          </div>
           <div>
             <p class="profile-name">Md Jubair</p>
             <div class="profile-handle">@techjubair</div>
@@ -635,6 +668,49 @@
       </div>
     </div>
   </section>
+  <!-- DEVELOPER CREDIT -->
+  <section class="section" id="developer-credit">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">ডেভেলপার ক্রেডিট</div>
+          <h2 class="section-title">যিনি এই প্ল্যাটফর্মটি তৈরি করেছেন</h2>
+          <p class="section-desc">GETMODDEVICE-এর পেছনের ডেভেলপার পরিচিতি — যিনি Android ও AI প্রযুক্তি দিয়ে ব্যবহারকারীদের জন্য কাজের টুলস ও অ্যাপ তৈরি করেন।</p>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:0; overflow:hidden;">
+        <div class="dev-credit">
+          <div class="dev-credit-media">
+            <img src="assets/md-jubair.png" alt="Md Jubair (@techjubair) — Developer Credit" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+            <div class="dev-credit-fallback" style="display:none;">MJ</div>
+          </div>
+          <div class="dev-credit-body">
+            <span class="eyebrow" style="margin-bottom:14px;"><span class="dot"></span>ডেভেলপার ক্রেডিট</span>
+            <h3 class="dev-credit-name">Md Jubair</h3>
+            <div class="dev-credit-handle">@techjubair • GETMODDEVICE</div>
+            <p class="dev-credit-bio">
+              আমি একজন Android &amp; AI Developer। Kotlin, Jetpack Compose এবং আধুনিক AI টেকনোলজি ব্যবহার করে
+              আমি স্মার্ট, দ্রুত এবং ইউজার-ফ্রেন্ডলি অ্যাপ ও ডিজিটাল প্রোডাক্ট তৈরি করি। GETMODDEVICE হলো আমার
+              অফিসিয়াল ব্র্যান্ড, যেখানে আমার তৈরি অ্যাপ, টুলস এবং নিয়মিত আপডেট প্রকাশ করা হয়।
+            </p>
+            <div class="profile-tags" style="margin-top:18px;">
+              <span class="tag">Android</span>
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">AI Tools</span>
+              <span class="tag">GETMODDEVICE</span>
+            </div>
+            <div class="hero-actions" style="margin-top:22px;">
+              <a class="btn btn-outline btn-sm" href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-ghost btn-sm" href="mailto:getmoddeviceofficial@gmail.com">ইমেইল করুন</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="container">
