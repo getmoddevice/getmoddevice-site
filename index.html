@@ -428,6 +428,7 @@
       border:1px solid rgba(45,212,168,.2);
     }
     .admin-bar strong{color:#9af0d7}
+    .admin-bar-sub{color:#bdeee0; font-size:.84rem; margin-top:4px}
     .admin-sections{display:grid; grid-template-columns:1fr 1fr; gap:20px}
     .admin-panel{
       padding:22px; border-radius:20px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.08);
@@ -474,10 +475,12 @@
       .dev-credit-media{min-height:340px; border-right:0; border-bottom:1px solid rgba(0,210,255,.12);}
       .dev-credit-media img,.dev-credit-fallback{min-height:340px; max-height:520px;}
     }
-    @media (max-width: 720px){
-      .container,.nav-inner{width:min(1180px, calc(100% - 28px))}
+    @media (max-width: 960px){
       .nav-links{display:none}
       .hamburger{display:inline-flex}
+    }
+    @media (max-width: 720px){
+      .container,.nav-inner{width:min(1180px, calc(100% - 28px))}
       .hero{padding:64px 0 28px}
       .hero-desc{font-size:.98rem}
       .profile-card{padding:22px}
@@ -496,6 +499,11 @@
       .dev-credit-body{padding:22px 18px;}
       .dev-credit-media,.dev-credit-media img,.dev-credit-fallback{min-height:300px;}
     }
+    @media (max-width: 560px){
+      .nav-inner{flex-wrap:wrap; row-gap:10px; padding:12px 0; padding-top:max(12px, env(safe-area-inset-top))}
+      .controls{order:3; width:100%; justify-content:space-between; padding-top:6px; border-top:1px solid rgba(255,255,255,.06)}
+      [data-theme="light"] .controls{border-top-color:rgba(0,90,160,.1)}
+    }
     @media (max-width: 420px){
       .hero-actions .btn{width:100%}
       .official-app-card .btn{width:100%}
@@ -505,6 +513,104 @@
     @media (prefers-reduced-motion: reduce){
       *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
     }
+
+    /* Language + theme controls */
+    .controls{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+    .lang-switch{
+      display:inline-flex; align-items:center; gap:2px; padding:3px;
+      border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.04);
+    }
+    .lang-btn,.theme-btn{
+      display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px;
+      border:1px solid transparent; background:transparent; color:var(--muted);
+      font-size:.8rem; font-weight:600; line-height:1; transition:.2s ease; white-space:nowrap;
+    }
+    .lang-btn .flag{font-size:.95rem; line-height:1}
+    .lang-btn:hover,.theme-btn:hover{color:var(--text); background:rgba(0,210,255,.08)}
+    .lang-btn.active{
+      background:var(--grad); color:#04131f; box-shadow:0 4px 14px rgba(0,114,255,.28);
+    }
+    .theme-btn{
+      border:1px solid var(--border); background:rgba(255,255,255,.04);
+      border-radius:999px; padding:8px 12px;
+    }
+    .theme-btn .theme-icon{font-size:.95rem; line-height:1}
+    /* Light palette */
+    [data-theme="light"]{
+      --bg:#f3f7fd; --bg2:#e8f1fb; --bg3:#dce9f8;
+      --card:rgba(255,255,255,.88); --card-solid:#ffffff;
+      --border:rgba(0,90,160,.15); --border-strong:rgba(0,114,255,.32);
+      --text:#0b1b2e; --muted:#4c6480;
+      --grad-soft:linear-gradient(135deg,rgba(0,170,230,.12),rgba(0,100,230,.08));
+      --shadow:0 12px 34px rgba(15,60,110,.10);
+    }
+    [data-theme="light"] body{background:var(--bg); color:var(--text)}
+    [data-theme="light"] .bg-orb{opacity:.24}
+    [data-theme="light"] .grid-bg{opacity:.5}
+    [data-theme="light"] .nav{background:rgba(255,255,255,.9); border-bottom-color:rgba(0,90,160,.12)}
+    [data-theme="light"] .btn-admin{background:rgba(0,140,210,.1) !important; border-color:rgba(0,114,255,.28) !important; color:#0a5e8f !important}
+    [data-theme="light"] .btn-admin:hover{background:rgba(0,140,210,.16) !important; border-color:rgba(0,114,255,.45) !important}
+    [data-theme="light"] .nav-links a:hover,[data-theme="light"] .nav-links button:hover,
+    [data-theme="light"] .mobile-menu a:hover,[data-theme="light"] .mobile-menu button:hover{background:rgba(0,90,160,.06); border-color:rgba(0,90,160,.1); color:var(--text)}
+    [data-theme="light"] .lang-switch,[data-theme="light"] .theme-btn,[data-theme="light"] .hamburger{background:rgba(255,255,255,.75); border-color:rgba(0,90,160,.16)}
+    [data-theme="light"] .lang-btn.active{color:#ffffff}
+    [data-theme="light"] .hamburger span{background:var(--text)}
+    [data-theme="light"] .mobile-menu{border-top-color:rgba(0,90,160,.12)}
+    [data-theme="light"] .eyebrow{background:rgba(0,140,210,.08); border-color:rgba(0,140,210,.2); color:#0a6a9c}
+    [data-theme="light"] .btn-outline{background:rgba(255,255,255,.8); border-color:rgba(0,114,255,.28); color:#0a5e8f}
+    [data-theme="light"] .btn-outline:hover{background:rgba(0,170,230,.1); border-color:rgba(0,114,255,.45)}
+    [data-theme="light"] .btn-ghost{background:rgba(255,255,255,.6); border-color:rgba(0,90,160,.16); color:var(--muted)}
+    [data-theme="light"] .btn-ghost:hover{color:var(--text); background:#fff}
+    [data-theme="light"] .btn-danger{background:rgba(220,50,85,.08); border-color:rgba(220,50,85,.26); color:#b42342}
+    [data-theme="light"] .btn-danger:hover{background:rgba(220,50,85,.14)}
+    [data-theme="light"] .stat,[data-theme="light"] .contact-card,[data-theme="light"] .contact-row,
+    [data-theme="light"] .pill,[data-theme="light"] .icon-btn,[data-theme="light"] .admin-item,
+    [data-theme="light"] .admin-login,[data-theme="light"] .admin-panel,[data-theme="light"] .empty-state{
+      background:rgba(255,255,255,.78); border-color:rgba(0,90,160,.13); color:var(--text)
+    }
+    [data-theme="light"] .pill.active{background:var(--grad-soft); border-color:rgba(0,114,255,.4); color:#0a5e8f}
+    [data-theme="light"] .stat-num{color:#0072ff}
+    [data-theme="light"] .profile-card{background:linear-gradient(180deg,#ffffff,#eef6ff)}
+    [data-theme="light"] .profile-handle,[data-theme="light"] .dev-credit-handle,[data-theme="light"] .section-kicker,[data-theme="light"] .contact-card .c-icon,[data-theme="light"] .meta-row svg{color:#0072ff}
+    [data-theme="light"] .tag{background:rgba(0,140,210,.09); border-color:rgba(0,140,210,.18); color:#0a6796}
+    [data-theme="light"] .contact-row a{color:#0a5e8f}
+    [data-theme="light"] .dev-credit{background:linear-gradient(135deg,rgba(0,170,230,.07),rgba(255,255,255,0) 45%),linear-gradient(180deg,#ffffff,#f0f7ff)}
+    [data-theme="light"] .dev-credit-media{border-right-color:rgba(0,140,210,.15)}
+    [data-theme="light"] .app-card,[data-theme="light"] .post-card{background:#fff; border-color:rgba(0,90,160,.13)}
+    [data-theme="light"] .app-cat{background:rgba(0,140,210,.09); color:#0a6796; border-color:rgba(0,140,210,.18)}
+    [data-theme="light"] .plat-telegram{background:rgba(42,171,238,.12); color:#0277bd; border-color:rgba(42,171,238,.3)}
+    [data-theme="light"] .plat-facebook{background:rgba(24,119,242,.1); color:#1558b0; border-color:rgba(24,119,242,.28)}
+    [data-theme="light"] .plat-youtube{background:rgba(220,38,38,.09); color:#b91c1c; border-color:rgba(220,38,38,.25)}
+    [data-theme="light"] .plat-github{background:rgba(15,23,42,.06); color:#1e293b; border-color:rgba(15,23,42,.18)}
+    [data-theme="light"] .plat-other{background:rgba(0,140,210,.09); color:#0a6796; border-color:rgba(0,140,210,.2)}
+    [data-theme="light"] .icon-btn.liked{background:rgba(220,50,85,.1); border-color:rgba(220,50,85,.28); color:#b42342}
+    [data-theme="light"] .meta-row,[data-theme="light"] .post-date,[data-theme="light"] .field-hint,[data-theme="light"] .admin-item-sub{color:#5b7190}
+    [data-theme="light"] .field label{color:#1b3554}
+    [data-theme="light"] .input,[data-theme="light"] .select,[data-theme="light"] .field input,
+    [data-theme="light"] .field select,[data-theme="light"] .field textarea{background:#f7fbff; border-color:rgba(0,90,160,.18); color:var(--text)}
+    [data-theme="light"] .select option{background:#fff; color:#0b1b2e}
+    [data-theme="light"] .post-media .media-placeholder{color:#5b7190}
+    [data-theme="light"] .icon-btn:hover,[data-theme="light"] .pill:hover{color:var(--text)}
+    [data-theme="light"] .empty-state{border-color:rgba(0,140,210,.28)}
+    [data-theme="light"] .footer{border-top-color:rgba(0,90,160,.12)}
+    [data-theme="light"] .footer a{color:#0a5e8f}
+    [data-theme="light"] .modal{background:rgba(8,28,56,.35)}
+    [data-theme="light"] .modal-card{background:#fff; border-color:rgba(0,90,160,.18); box-shadow:0 24px 70px rgba(10,40,80,.22)}
+    [data-theme="light"] .modal-head{background:rgba(255,255,255,.97); border-bottom-color:rgba(0,90,160,.1)}
+    [data-theme="light"] .close-btn{background:rgba(0,90,160,.05); border-color:rgba(0,90,160,.16)}
+    [data-theme="light"] .dl-info,[data-theme="light"] .dl-info div + div{border-color:rgba(0,90,160,.12)}
+    [data-theme="light"] .detail-meta{color:#5b7190}
+    [data-theme="light"] .detail-desc{color:var(--text)}
+    [data-theme="light"] .admin-bar{background:rgba(45,212,168,.1); border-color:rgba(20,160,120,.25)}
+    [data-theme="light"] .admin-bar strong{color:#0b8a68}
+    [data-theme="light"] .admin-bar-sub{color:#13664e}
+    [data-theme="light"] .status-ok{background:rgba(20,170,130,.1); border-color:rgba(20,170,130,.25); color:#0b7a5d}
+    [data-theme="light"] .status-err{background:rgba(220,50,85,.08); border-color:rgba(220,50,85,.2); color:#a32340}
+    [data-theme="light"] .status-info{background:rgba(0,140,210,.08); border-color:rgba(0,140,210,.2); color:#0a6796}
+    [data-theme="light"] .notice{background:rgba(220,160,40,.1); border-color:rgba(220,160,40,.25); color:#8a5b00}
+    [data-theme="light"] .toast{background:#fff; color:var(--text); border-color:rgba(0,114,255,.28); box-shadow:0 12px 30px rgba(10,40,80,.16)}
+    [data-theme="light"] .official-app-card{background:linear-gradient(135deg,rgba(0,170,230,.1),rgba(0,100,230,.06)),#fff; border-color:rgba(0,140,210,.24)}
+    [data-theme="light"] .dl-icon,[data-theme="light"] .detail-icon{background:rgba(0,170,230,.1)}
   </style>
   <script>
     (function () {
@@ -512,6 +618,17 @@
         var ua = navigator.userAgent || '';
         if (window.__IS_GETMODDEVICE_APK__ === true || /GetModDeviceApp/i.test(ua)) {
           document.documentElement.classList.add('in-apk');
+        }
+        var sp = new URLSearchParams(window.location.search);
+        var bLang = window.AndroidBridge && typeof window.AndroidBridge.getLang === 'function' ? window.AndroidBridge.getLang() : null;
+        var bTheme = window.AndroidBridge && typeof window.AndroidBridge.getTheme === 'function' ? window.AndroidBridge.getTheme() : null;
+        var l = sp.get('lang') || window.__GMD_NATIVE_LANG__ || bLang || localStorage.getItem('gmd_lang_v1');
+        var th = sp.get('theme') || window.__GMD_NATIVE_THEME__ || bTheme || localStorage.getItem('gmd_theme_v1');
+        if (l === 'en' || l === 'bn') document.documentElement.lang = l;
+        if (th === 'light' || th === 'dark') {
+          document.documentElement.setAttribute('data-theme', th);
+          var mc = document.querySelector('meta[name="theme-color"]');
+          if (mc) mc.setAttribute('content', th === 'light' ? '#f3f7fd' : '#060b14');
         }
       } catch (e) {}
     })();
@@ -525,28 +642,35 @@
   <!-- NAV -->
   <nav class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#home" aria-label="GETMODDEVICE হোম">
+      <a class="brand" href="#home" aria-label="GETMODDEVICE হোম" data-i18n-aria="brand_home">
         <div class="brand-mark"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো"></div>
         <div style="min-width:0">
           <div class="brand-name"><span>GETMOD</span>DEVICE</div>
           <div class="brand-sub">Md Jubair (@techjubair)</div>
         </div>
       </a>
-      <div class="nav-links" aria-label="প্রধান নেভিগেশন">
-        <a href="#apps">অ্যাপস</a>
-        <a href="#posts">সোশ্যাল পোস্ট</a>
-        <a href="#contact">যোগাযোগ</a>
-        <button class="btn-admin" id="adminNavBtn" onclick="openAdmin()">অ্যাডমিন প্যানেল</button>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+          <button class="lang-btn active" type="button" data-lang="bn" onclick="setLanguage('bn')"><span class="flag">🇧🇩</span><span class="lang-label">বাংলা</span></button>
+          <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')"><span class="flag">🇺🇸</span><span class="lang-label">English</span></button>
+        </div>
+        <button class="theme-btn" type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Switch to Light mode" title="Switch to Light mode"><span class="theme-icon" id="themeIcon">🌙</span><span class="theme-label" id="themeLabel">Dark</span></button>
       </div>
-      <button class="hamburger" id="hamburger" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mobileMenu">
+      <div class="nav-links" aria-label="প্রধান নেভিগেশন" data-i18n-aria="nav_aria">
+        <a href="#apps" data-i18n="nav_apps">অ্যাপস</a>
+        <a href="#posts" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
+        <a href="#contact" data-i18n="nav_contact">যোগাযোগ</a>
+        <button class="btn-admin" id="adminNavBtn" onclick="openAdmin()" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="মেনু খুলুন" data-i18n-aria="nav_menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
     <div class="container mobile-menu" id="mobileMenu">
-      <a href="#apps" onclick="closeMobileMenu()">অ্যাপস</a>
-      <a href="#posts" onclick="closeMobileMenu()">সোশ্যাল পোস্ট</a>
-      <a href="#contact" onclick="closeMobileMenu()">যোগাযোগ</a>
-      <button class="btn-admin" onclick="closeMobileMenu(); openAdmin();">অ্যাডমিন প্যানেল</button>
+      <a href="#apps" onclick="closeMobileMenu()" data-i18n="nav_apps">অ্যাপস</a>
+      <a href="#posts" onclick="closeMobileMenu()" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
+      <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">যোগাযোগ</a>
+      <button class="btn-admin" onclick="closeMobileMenu(); openAdmin();" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
     </div>
   </nav>
 
@@ -554,12 +678,12 @@
   <header class="hero" id="home">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span>Android & AI Developer • Bangladesh</div>
+        <div class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">Android & AI Developer • Bangladesh</span></div>
         <h1>
-          হ্যালো, আমি <span class="grad">Md Jubair</span><br>
-          আমি বানাই স্মার্ট Android ও AI সল্যুশন।
+          <span data-i18n="hero_hi">হ্যালো, আমি </span><span class="grad">Md Jubair</span><br>
+          <span data-i18n="hero_line">আমি বানাই স্মার্ট Android ও AI সল্যুশন।</span>
         </h1>
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n="hero_desc">
           <strong>GETMODDEVICE</strong> হলো আমার অফিসিয়াল ডেভেলপার স্পেস। এখানে আমি আমার তৈরি অ্যাপ, টুলস,
           প্রজেক্ট আপডেট এবং সোশ্যাল মিডিয়া পোস্ট শেয়ার করি। Kotlin, Jetpack Compose এবং AI টেকনোলজি দিয়ে
           আমি এমন প্রোডাক্ট বানাতে চাই যা দ্রুত, কাজের এবং ব্যবহার করা সহজ।
@@ -567,34 +691,34 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#apps">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-            অ্যাপস দেখুন
+            <span data-i18n="hero_view_apps">অ্যাপস দেখুন</span>
           </a>
           <a class="btn btn-outline" href="#contact">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
-            যোগাযোগ করুন
+            <span data-i18n="hero_contact">যোগাযোগ করুন</span>
           </a>
           <button class="btn btn-primary" type="button" data-apk-only onclick="openDownloadPermission()" aria-label="GETMODDEVICE অফিসিয়াল অ্যাপ APK ডাউনলোড">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-            GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)
+            <span data-i18n="hero_download">GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)</span>
           </button>
         </div>
         <div class="hero-stats">
           <div class="stat">
             <div class="stat-num" id="statApps">0</div>
-            <div class="stat-label">লাইভ অ্যাপ</div>
+            <div class="stat-label" data-i18n="stat_apps">লাইভ অ্যাপ</div>
           </div>
           <div class="stat">
             <div class="stat-num" id="statPosts">0</div>
-            <div class="stat-label">সোশ্যাল আপডেট</div>
+            <div class="stat-label" data-i18n="stat_posts">সোশ্যাল আপডেট</div>
           </div>
           <div class="stat">
             <div class="stat-num">24/7</div>
-            <div class="stat-label">কমিউনিটি সাপোর্ট</div>
+            <div class="stat-label" data-i18n="stat_support">কমিউনিটি সাপোর্ট</div>
           </div>
         </div>
       </div>
 
-      <aside class="profile-card" aria-label="প্রোফাইল কার্ড">
+      <aside class="profile-card" aria-label="প্রোফাইল কার্ড" data-i18n-aria="profile_aria">
         <div class="avatar-wrap">
           <div class="avatar">
             <img src="assets/md-jubair.png" alt="Md Jubair (@techjubair) — Developer Credit" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='MJ';" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
@@ -605,8 +729,8 @@
           </div>
         </div>
         <div class="profile-role">
-          Android & AI Developer • GETMODDEVICE-এর প্রতিষ্ঠাতা।<br>
-          আমি ইউজার-ফ্রেন্ডলি, পারফরম্যান্স-ফোকাসড এবং আধুনিক ডিজাইনের অ্যাপ তৈরি করি।
+          <span data-i18n="profile_role1">Android & AI Developer • GETMODDEVICE-এর প্রতিষ্ঠাতা।</span><br>
+          <span data-i18n="profile_role2">আমি ইউজার-ফ্রেন্ডলি, পারফরম্যান্স-ফোকাসড এবং আধুনিক ডিজাইনের অ্যাপ তৈরি করি।</span>
         </div>
         <div class="profile-tags">
           <span class="tag">Android</span>
@@ -622,7 +746,7 @@
           </div>
           <div class="contact-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>বাংলাদেশ • Worldwide Digital</span>
+            <span data-i18n="profile_location">বাংলাদেশ • Worldwide Digital</span>
           </div>
         </div>
       </aside>
@@ -633,9 +757,9 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">অ্যাপ শোকেস</div>
-          <h2 class="section-title">আমার তৈরি অ্যাপস</h2>
-          <p class="section-desc">GETMODDEVICE থেকে প্রকাশিত অ্যাপগুলো এখান থেকে খুঁজুন, বিস্তারিত দেখুন এবং সরাসরি APK ডাউনলোড করুন।</p>
+          <div class="section-kicker" data-i18n="apps_kicker">অ্যাপ শোকেস</div>
+          <h2 class="section-title" data-i18n="apps_title">আমার তৈরি অ্যাপস</h2>
+          <p class="section-desc" data-i18n="apps_desc">GETMODDEVICE থেকে প্রকাশিত অ্যাপগুলো এখান থেকে খুঁজুন, বিস্তারিত দেখুন এবং সরাসরি APK ডাউনলোড করুন।</p>
         </div>
         <div id="appsCountLabel" style="color:var(--muted); font-size:.9rem"></div>
       </div>
@@ -644,13 +768,13 @@
         <div class="official-app-main">
           <div class="app-icon"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো"></div>
           <div>
-            <h3>GETMODDEVICE অফিসিয়াল অ্যাপ</h3>
-            <p>v1.0 • আনুমানিক 3.4 MB • সোর্স: GitHub Releases — সরাসরি WebView অ্যাপ হিসেবে সাইটটি ব্যবহার করুন।</p>
+            <h3 data-i18n="official_title">GETMODDEVICE অফিসিয়াল অ্যাপ</h3>
+            <p data-i18n="official_desc">v1.0 • আনুমানিক 3.4 MB • সোর্স: GitHub Releases — সরাসরি WebView অ্যাপ হিসেবে সাইটটি ব্যবহার করুন।</p>
           </div>
         </div>
         <button class="btn btn-primary btn-sm" type="button" onclick="openDownloadPermission()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-          APK ডাউনলোড
+          <span data-i18n="official_download">APK ডাউনলোড</span>
         </button>
       </div>
 
@@ -658,27 +782,27 @@
         <div class="toolbar">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="appSearch" class="input" type="search" placeholder="অ্যাপ খুঁজুন (নাম বা বিবরণ)..." aria-label="অ্যাপ খুঁজুন">
+            <input id="appSearch" class="input" type="search" placeholder="অ্যাপ খুঁজুন (নাম বা বিবরণ)..." aria-label="অ্যাপ খুঁজুন" data-i18n-placeholder="search_apps" data-i18n-aria="search_apps_aria">
           </div>
-          <select id="appCategory" class="select" aria-label="ক্যাটাগরি ফিল্টার">
-            <option value="all">সব ক্যাটাগরি</option>
-            <option value="ai">এআই টুলস</option>
-            <option value="utility">ইউটিলিটি</option>
-            <option value="productivity">প্রোডাক্টিভিটি</option>
+          <select id="appCategory" class="select" aria-label="ক্যাটাগরি ফিল্টার" data-i18n-aria="cat_aria">
+            <option value="all" data-i18n="cat_all">সব ক্যাটাগরি</option>
+            <option value="ai" data-i18n="cat_ai">এআই টুলস</option>
+            <option value="utility" data-i18n="cat_utility">ইউটিলিটি</option>
+            <option value="productivity" data-i18n="cat_productivity">প্রোডাক্টিভিটি</option>
           </select>
         </div>
-        <div class="filter-pills" id="appPills" aria-label="দ্রুত ফিল্টার">
-          <button class="pill active" data-filter="all">সবগুলো</button>
-          <button class="pill" data-filter="ai">এআই টুলস</button>
-          <button class="pill" data-filter="utility">ইউটিলিটি</button>
-          <button class="pill" data-filter="productivity">প্রোডাক্টিভিটি</button>
+        <div class="filter-pills" id="appPills" aria-label="দ্রুত ফিল্টার" data-i18n-aria="pills_aria">
+          <button class="pill active" data-filter="all" data-i18n="pill_all">সবগুলো</button>
+          <button class="pill" data-filter="ai" data-i18n="cat_ai">এআই টুলস</button>
+          <button class="pill" data-filter="utility" data-i18n="cat_utility">ইউটিলিটি</button>
+          <button class="pill" data-filter="productivity" data-i18n="cat_productivity">প্রোডাক্টিভিটি</button>
         </div>
 
         <div style="height:18px"></div>
         <div class="apps-grid" id="appsGrid">
           <div class="empty-state" id="appsLoading">
-            <h3>অ্যাপ লোড হচ্ছে...</h3>
-            <p>অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
+            <h3 data-i18n="apps_loading">অ্যাপ লোড হচ্ছে...</h3>
+            <p data-i18n="loading_desc">অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
           </div>
         </div>
       </div>
@@ -690,9 +814,9 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">সোশ্যাল মিডিয়া হাব</div>
-          <h2 class="section-title">সোশ্যাল মিডিয়া পোস্ট ও আপডেট</h2>
-          <p class="section-desc">Telegram, Facebook, YouTube এবং GitHub থেকে আমার সর্বশেষ আপডেট, রিলিজ নোট ও পোস্ট এখানে পাবেন।</p>
+          <div class="section-kicker" data-i18n="posts_kicker">সোশ্যাল মিডিয়া হাব</div>
+          <h2 class="section-title" data-i18n="posts_title">সোশ্যাল মিডিয়া পোস্ট ও আপডেট</h2>
+          <p class="section-desc" data-i18n="posts_desc">Telegram, Facebook, YouTube এবং GitHub থেকে আমার সর্বশেষ আপডেট, রিলিজ নোট ও পোস্ট এখানে পাবেন।</p>
         </div>
         <div id="postsCountLabel" style="color:var(--muted); font-size:.9rem"></div>
       </div>
@@ -701,18 +825,18 @@
         <div class="toolbar">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="postSearch" class="input" type="search" placeholder="পোস্ট খুঁজুন..." aria-label="পোস্ট খুঁজুন">
+            <input id="postSearch" class="input" type="search" placeholder="পোস্ট খুঁজুন..." aria-label="পোস্ট খুঁজুন" data-i18n-placeholder="search_posts" data-i18n-aria="search_posts_aria">
           </div>
-          <select id="postPlatform" class="select" aria-label="প্ল্যাটফর্ম ফিল্টার">
-            <option value="all">সব প্ল্যাটফর্ম</option>
+          <select id="postPlatform" class="select" aria-label="প্ল্যাটফর্ম ফিল্টার" data-i18n-aria="plat_aria">
+            <option value="all" data-i18n="plat_all">সব প্ল্যাটফর্ম</option>
             <option value="telegram">Telegram</option>
             <option value="facebook">Facebook</option>
             <option value="youtube">YouTube</option>
             <option value="github">GitHub</option>
           </select>
         </div>
-        <div class="filter-pills" id="postPills" aria-label="প্ল্যাটফর্ম দ্রুত ফিল্টার">
-          <button class="pill active" data-post-filter="all">সবগুলো</button>
+        <div class="filter-pills" id="postPills" aria-label="প্ল্যাটফর্ম দ্রুত ফিল্টার" data-i18n-aria="pills_plat_aria">
+          <button class="pill active" data-post-filter="all" data-i18n="pill_all">সবগুলো</button>
           <button class="pill" data-post-filter="telegram">Telegram</button>
           <button class="pill" data-post-filter="facebook">Facebook</button>
           <button class="pill" data-post-filter="youtube">YouTube</button>
@@ -722,8 +846,8 @@
         <div style="height:18px"></div>
         <div class="posts-grid" id="postsGrid">
           <div class="empty-state" id="postsLoading">
-            <h3>পোস্ট লোড হচ্ছে...</h3>
-            <p>অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
+            <h3 data-i18n="posts_loading">পোস্ট লোড হচ্ছে...</h3>
+            <p data-i18n="loading_desc">অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
           </div>
         </div>
       </div>
@@ -734,9 +858,9 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">ডেভেলপার ক্রেডিট</div>
-          <h2 class="section-title">যিনি এই প্ল্যাটফর্মটি তৈরি করেছেন</h2>
-          <p class="section-desc">GETMODDEVICE-এর পেছনের ডেভেলপার পরিচিতি — যিনি Android ও AI প্রযুক্তি দিয়ে ব্যবহারকারীদের জন্য কাজের টুলস ও অ্যাপ তৈরি করেন।</p>
+          <div class="section-kicker" data-i18n="dev_kicker">ডেভেলপার ক্রেডিট</div>
+          <h2 class="section-title" data-i18n="dev_title">যিনি এই প্ল্যাটফর্মটি তৈরি করেছেন</h2>
+          <p class="section-desc" data-i18n="dev_desc">GETMODDEVICE-এর পেছনের ডেভেলপার পরিচিতি — যিনি Android ও AI প্রযুক্তি দিয়ে ব্যবহারকারীদের জন্য কাজের টুলস ও অ্যাপ তৈরি করেন।</p>
         </div>
       </div>
 
@@ -747,10 +871,10 @@
             <div class="dev-credit-fallback" style="display:none;">MJ</div>
           </div>
           <div class="dev-credit-body">
-            <span class="eyebrow" style="margin-bottom:14px;"><span class="dot"></span>ডেভেলপার ক্রেডিট</span>
+            <span class="eyebrow" style="margin-bottom:14px;"><span class="dot"></span><span data-i18n="dev_kicker">ডেভেলপার ক্রেডিট</span></span>
             <h3 class="dev-credit-name">Md Jubair</h3>
             <div class="dev-credit-handle">@techjubair • GETMODDEVICE</div>
-            <p class="dev-credit-bio">
+            <p class="dev-credit-bio" data-i18n="dev_bio">
               আমি একজন Android &amp; AI Developer। Kotlin, Jetpack Compose এবং আধুনিক AI টেকনোলজি ব্যবহার করে
               আমি স্মার্ট, দ্রুত এবং ইউজার-ফ্রেন্ডলি অ্যাপ ও ডিজিটাল প্রোডাক্ট তৈরি করি। GETMODDEVICE হলো আমার
               অফিসিয়াল ব্র্যান্ড, যেখানে আমার তৈরি অ্যাপ, টুলস এবং নিয়মিত আপডেট প্রকাশ করা হয়।
@@ -764,7 +888,7 @@
             </div>
             <div class="hero-actions" style="margin-top:22px;">
               <a class="btn btn-outline btn-sm" href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="btn btn-ghost btn-sm" href="mailto:getmoddeviceofficial@gmail.com">ইমেইল করুন</a>
+              <a class="btn btn-ghost btn-sm" href="mailto:getmoddeviceofficial@gmail.com" data-i18n="email">ইমেইল করুন</a>
             </div>
           </div>
         </div>
@@ -777,9 +901,9 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">যোগাযোগ ও কমিউনিটি</div>
-          <h2 class="section-title">আমার সাথে যুক্ত থাকুন</h2>
-          <p class="section-desc">নতুন অ্যাপ রিলিজ, আপডেট, সোর্স কোড এবং টেক কনটেন্ট পেতে নিচের প্ল্যাটফর্মগুলোতে ফলো করুন।</p>
+          <div class="section-kicker" data-i18n="contact_kicker">যোগাযোগ ও কমিউনিটি</div>
+          <h2 class="section-title" data-i18n="contact_title">আমার সাথে যুক্ত থাকুন</h2>
+          <p class="section-desc" data-i18n="contact_desc">নতুন অ্যাপ রিলিজ, আপডেট, সোর্স কোড এবং টেক কনটেন্ট পেতে নিচের প্ল্যাটফর্মগুলোতে ফলো করুন।</p>
         </div>
       </div>
 
@@ -789,28 +913,28 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
           </div>
           <h3>Telegram</h3>
-          <p>@techjubair<br>দ্রুত আপডেট ও রিলিজ নোট</p>
+          <p>@techjubair<br><span data-i18n="contact_tg">দ্রুত আপডেট ও রিলিজ নোট</span></p>
         </a>
         <a class="contact-card" href="https://www.facebook.com/techjubair" target="_blank" rel="noopener noreferrer">
           <div class="c-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
           </div>
           <h3>Facebook</h3>
-          <p>Tech Jubair<br>কমিউনিটি পোস্ট ও খবর</p>
+          <p>Tech Jubair<br><span data-i18n="contact_fb">কমিউনিটি পোস্ট ও খবর</span></p>
         </a>
         <a class="contact-card" href="https://www.youtube.com/@techjubair" target="_blank" rel="noopener noreferrer">
           <div class="c-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.13C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.39.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .61 5.8 3 3 0 0 0 2.11 2.13c1.84.51 9.39.51 9.39.51s7.55 0 9.39-.51a3 3 0 0 0 2.11-2.13A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
           </div>
           <h3>YouTube</h3>
-          <p>@techjubair<br>ভিডিও গাইড ও ডেমো</p>
+          <p>@techjubair<br><span data-i18n="contact_yt">ভিডিও গাইড ও ডেমো</span></p>
         </a>
         <a class="contact-card" href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">
           <div class="c-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.12-.31-.54-1.55.12-3.23 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.68.24 2.92.12 3.23.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
           </div>
           <h3>GitHub</h3>
-          <p>github.com/techjubair<br>প্রজেক্ট ও সোর্স কোড</p>
+          <p>github.com/techjubair<br><span data-i18n="contact_gh">প্রজেক্ট ও সোর্স কোড</span></p>
         </a>
       </div>
 
@@ -819,15 +943,15 @@
           <div class="c-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z" opacity=".15"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
           </div>
-          <h3>অফিসিয়াল ইমেইল</h3>
-          <p>getmoddeviceofficial@gmail.com<br>বিজনেস, সাপোর্ট বা কোলাবোরেশনের জন্য যোগাযোগ করুন।</p>
+          <h3 data-i18n="email_title">অফিসিয়াল ইমেইল</h3>
+          <p>getmoddeviceofficial@gmail.com<br><span data-i18n="email_desc">বিজনেস, সাপোর্ট বা কোলাবোরেশনের জন্য যোগাযোগ করুন।</span></p>
         </a>
         <div class="contact-card" style="grid-column: span 2;">
           <div class="c-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
           </div>
-          <h3>GETMODDEVICE ব্র্যান্ড</h3>
-          <p>Android অ্যাপ, AI টুলস, ইউটিলিটি এবং ডিজিটাল প্রোডাক্ট — সবকিছু এক জায়গায়।</p>
+          <h3 data-i18n="brand_title">GETMODDEVICE ব্র্যান্ড</h3>
+          <p data-i18n="brand_desc">Android অ্যাপ, AI টুলস, ইউটিলিটি এবং ডিজিটাল প্রোডাক্ট — সবকিছু এক জায়গায়।</p>
         </div>
       </div>
     </div>
@@ -835,139 +959,139 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© <span id="year"></span> GETMODDEVICE • Md Jubair (@techjubair). সর্বস্বত্ব সংরক্ষিত।</div>
+      <div>© <span id="year"></span> GETMODDEVICE • Md Jubair (@techjubair). <span data-i18n="footer_rights">সর্বস্বত্ব সংরক্ষিত।</span></div>
       <div style="display:flex; gap:14px; flex-wrap:wrap">
-        <a href="#home">উপরে যান</a>
+        <a href="#home" data-i18n="footer_top">উপরে যান</a>
         <a href="https://github.com/techjubair" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:getmoddeviceofficial@gmail.com">ইমেইল</a>
+        <a href="mailto:getmoddeviceofficial@gmail.com" data-i18n="footer_email">ইমেইল</a>
       </div>
     </div>
   </footer>
   <!-- APP DETAIL MODAL -->
-  <div class="modal" id="appModal" aria-hidden="true" role="dialog" aria-label="অ্যাপের বিস্তারিত">
+  <div class="modal" id="appModal" aria-hidden="true" role="dialog" aria-label="অ্যাপের বিস্তারিত" data-i18n-aria="modal_detail_aria">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>অ্যাপের বিস্তারিত</h3>
-        <button class="close-btn" onclick="closeAppModal()" aria-label="বন্ধ করুন">×</button>
+        <h3 data-i18n="modal_detail_title">অ্যাপের বিস্তারিত</h3>
+        <button class="close-btn" onclick="closeAppModal()" aria-label="বন্ধ করুন" data-i18n-aria="modal_close">×</button>
       </div>
       <div class="modal-body" id="appModalBody"></div>
     </div>
   </div>
 
   <!-- DOWNLOAD PERMISSION MODAL -->
-  <div class="modal" id="downloadModal" aria-hidden="true" role="dialog" aria-label="ডাউনলোডের অনুমতি">
+  <div class="modal" id="downloadModal" aria-hidden="true" role="dialog" aria-label="ডাউনলোডের অনুমতি" data-i18n-aria="dl_aria">
     <div class="modal-card" style="width:min(520px,100%)">
       <div class="modal-head">
-        <h3>ডাউনলোডের অনুমতি</h3>
-        <button class="close-btn" onclick="closeDownloadPermission()" aria-label="বন্ধ করুন">×</button>
+        <h3 data-i18n="dl_title">ডাউনলোডের অনুমতি</h3>
+        <button class="close-btn" onclick="closeDownloadPermission()" aria-label="বন্ধ করুন" data-i18n-aria="modal_close">×</button>
       </div>
       <div class="modal-body">
         <div class="dl-icon"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো"></div>
         <h4 class="dl-title">GETMODDEVICE</h4>
-        <p class="dl-desc">আপনি GETMODDEVICE অফিসিয়াল অ্যাপের APK ফাইল ডাউনলোড করতে যাচ্ছেন। নিচের তথ্য যাচাই করে অনুমতি দিন।</p>
+        <p class="dl-desc" data-i18n="dl_desc">আপনি GETMODDEVICE অফিসিয়াল অ্যাপের APK ফাইল ডাউনলোড করতে যাচ্ছেন। নিচের তথ্য যাচাই করে অনুমতি দিন।</p>
         <dl class="dl-info">
-          <div><dt>অ্যাপ</dt><dd>GETMODDEVICE</dd></div>
-          <div><dt>ভার্সন</dt><dd>v1.0</dd></div>
-          <div><dt>আনুমানিক সাইজ</dt><dd>~3.4 MB</dd></div>
-          <div><dt>সোর্স</dt><dd>GitHub Releases</dd></div>
+          <div><dt data-i18n="dl_app">অ্যাপ</dt><dd>GETMODDEVICE</dd></div>
+          <div><dt data-i18n="dl_version">ভার্সন</dt><dd>v1.0</dd></div>
+          <div><dt data-i18n="dl_size">আনুমানিক সাইজ</dt><dd>~3.4 MB</dd></div>
+          <div><dt data-i18n="dl_source">সোর্স</dt><dd>GitHub Releases</dd></div>
         </dl>
         <div class="dl-actions">
-          <button class="btn btn-primary" type="button" onclick="confirmOfficialDownload()">ডাউনলোডের অনুমতি দিন (Allow &amp; Download)</button>
-          <button class="btn btn-ghost" type="button" onclick="closeDownloadPermission()">বাতিল করুন</button>
+          <button class="btn btn-primary" type="button" onclick="confirmOfficialDownload()" data-i18n="dl_allow">ডাউনলোডের অনুমতি দিন (Allow &amp; Download)</button>
+          <button class="btn btn-ghost" type="button" onclick="closeDownloadPermission()" data-i18n="dl_cancel">বাতিল করুন</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ADMIN MODAL -->
-  <div class="modal" id="adminModal" aria-hidden="true" role="dialog" aria-label="অ্যাডমিন প্যানেল">
+  <div class="modal" id="adminModal" aria-hidden="true" role="dialog" aria-label="অ্যাডমিন প্যানেল" data-i18n-aria="admin_aria">
     <div class="modal-card" style="width:min(1080px,100%)">
       <div class="modal-head">
-        <h3>অ্যাডমিন প্যানেল</h3>
-        <button class="close-btn" onclick="closeAdmin()" aria-label="বন্ধ করুন">×</button>
+        <h3 data-i18n="admin_title">অ্যাডমিন প্যানেল</h3>
+        <button class="close-btn" onclick="closeAdmin()" aria-label="বন্ধ করুন" data-i18n-aria="modal_close">×</button>
       </div>
       <div class="modal-body">
         <div id="adminLoginView" class="admin-login">
-          <h4>অ্যাডমিন লগইন</h4>
-          <p>শুধুমাত্র Md Jubair (GETMODDEVICE) এই প্যানেল থেকে অ্যাপ ও সোশ্যাল পোস্ট প্রকাশ/মুছতে পারবেন।</p>
+          <h4 data-i18n="admin_login_title">অ্যাডমিন লগইন</h4>
+          <p data-i18n="admin_login_desc">শুধুমাত্র Md Jubair (GETMODDEVICE) এই প্যানেল থেকে অ্যাপ ও সোশ্যাল পোস্ট প্রকাশ/মুছতে পারবেন।</p>
           <div class="field">
-            <label for="adminPassword">অ্যাডমিন পাসওয়ার্ড</label>
-            <input id="adminPassword" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password">
+            <label for="adminPassword" data-i18n="admin_pass">অ্যাডমিন পাসওয়ার্ড</label>
+            <input id="adminPassword" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" data-i18n-placeholder="admin_pass_ph">
           </div>
-          <button class="btn btn-primary" onclick="adminLogin()" style="width:100%; justify-content:center">লগইন করুন</button>
+          <button class="btn btn-primary" onclick="adminLogin()" style="width:100%; justify-content:center" data-i18n="admin_login_btn">লগইন করুন</button>
           <div class="status-msg" id="adminLoginStatus"></div>
           <div class="notice">
-            <strong>নোট:</strong> এটি একটি স্ট্যাটিক সাইটের ক্লায়েন্ট-সাইড অ্যাডমিন গেট। পাবলিক কন্টেন্ট cloud store-এ সংরক্ষিত হয়।
+            <strong data-i18n="admin_note">নোট:</strong> <span data-i18n="admin_note_desc">এটি একটি স্ট্যাটিক সাইটের ক্লায়েন্ট-সাইড অ্যাডমিন গেট। পাবলিক কন্টেন্ট cloud store-এ সংরক্ষিত হয়।</span>
           </div>
         </div>
 
         <div id="adminPanelView" class="admin-wrap hidden">
           <div class="admin-bar">
             <div>
-              <strong>লগইন সফল</strong>
-              <div style="color:#bdeee0; font-size:.84rem; margin-top:4px">আপনি এখন অ্যাপ ও সোশ্যাল পোস্ট ম্যানেজ করতে পারবেন।</div>
+              <strong data-i18n="admin_ok">লগইন সফল</strong>
+              <div class="admin-bar-sub" data-i18n="admin_ok_desc">আপনি এখন অ্যাপ ও সোশ্যাল পোস্ট ম্যানেজ করতে পারবেন।</div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap">
-              <button class="btn btn-ghost btn-sm" onclick="refreshData(true)">রিফ্রেশ ডেটা</button>
-              <button class="btn btn-danger btn-sm" onclick="adminLogout()">লগআউট</button>
+              <button class="btn btn-ghost btn-sm" onclick="refreshData(true)" data-i18n="admin_refresh">রিফ্রেশ ডেটা</button>
+              <button class="btn btn-danger btn-sm" onclick="adminLogout()" data-i18n="admin_logout">লগআউট</button>
             </div>
           </div>
 
           <div class="admin-sections">
             <!-- APP FORM -->
             <div class="admin-panel">
-              <h4>নতুন অ্যাপ যোগ করুন</h4>
-              <p>অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।</p>
+              <h4 data-i18n="admin_add_app">নতুন অ্যাপ যোগ করুন</h4>
+              <p data-i18n="admin_add_app_desc">অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।</p>
               <div class="form-grid">
                 <div class="field">
-                  <label for="appName">অ্যাপের নাম *</label>
-                  <input id="appName" type="text" placeholder="যেমন: Bondhu AI">
+                  <label for="appName" data-i18n="f_name">অ্যাপের নাম *</label>
+                  <input id="appName" type="text" placeholder="যেমন: Bondhu AI" data-i18n-placeholder="f_name_ph">
                 </div>
                 <div class="field">
-                  <label for="appCategoryInput">ক্যাটাগরি *</label>
+                  <label for="appCategoryInput" data-i18n="f_cat">ক্যাটাগরি *</label>
                   <select id="appCategoryInput">
-                    <option value="ai">এআই টুলস</option>
-                    <option value="utility">ইউটিলিটি</option>
-                    <option value="productivity">প্রোডাক্টিভিটি</option>
+                    <option value="ai" data-i18n="cat_ai">এআই টুলস</option>
+                    <option value="utility" data-i18n="cat_utility">ইউটিলিটি</option>
+                    <option value="productivity" data-i18n="cat_productivity">প্রোডাক্টিভিটি</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="appVersion">ভার্সন</label>
-                  <input id="appVersion" type="text" placeholder="যেমন: v1.0.0">
+                  <label for="appVersion" data-i18n="f_version">ভার্সন</label>
+                  <input id="appVersion" type="text" placeholder="যেমন: v1.0.0" data-i18n-placeholder="f_version_ph">
                 </div>
                 <div class="field">
-                  <label for="appSize">ফাইল সাইজ</label>
-                  <input id="appSize" type="text" placeholder="যেমন: 12 MB">
+                  <label for="appSize" data-i18n="f_size">ফাইল সাইজ</label>
+                  <input id="appSize" type="text" placeholder="যেমন: 12 MB" data-i18n-placeholder="f_size_ph">
                 </div>
                 <div class="field full">
-                  <label for="appIcon">আইকন/ইমেজ URL (ঐচ্ছিক)</label>
+                  <label for="appIcon" data-i18n="f_icon">আইকন/ইমেজ URL (ঐচ্ছিক)</label>
                   <input id="appIcon" type="url" placeholder="https://...">
                 </div>
                 <div class="field full">
-                  <label for="appDownload">APK ডাউনলোড লিংক *</label>
-                  <input id="appDownload" type="url" placeholder="https://... (APK বা ডাউনলোড লিংক)">
+                  <label for="appDownload" data-i18n="f_download">APK ডাউনলোড লিংক *</label>
+                  <input id="appDownload" type="url" placeholder="https://... (APK বা ডাউনলোড লিংক)" data-i18n-placeholder="f_download_ph">
                 </div>
                 <div class="field full">
-                  <label for="appDesc">অ্যাপের বিবরণ *</label>
-                  <textarea id="appDesc" placeholder="অ্যাপটি কী করে, মূল ফিচার কী কী..."></textarea>
+                  <label for="appDesc" data-i18n="f_desc">অ্যাপের বিবরণ *</label>
+                  <textarea id="appDesc" placeholder="অ্যাপটি কী করে, মূল ফিচার কী কী..." data-i18n-placeholder="f_desc_ph"></textarea>
                 </div>
               </div>
-              <button class="btn btn-primary" onclick="publishApp()" style="width:100%; justify-content:center">অ্যাপ প্রকাশ করুন</button>
+              <button class="btn btn-primary" onclick="publishApp()" style="width:100%; justify-content:center" data-i18n="f_publish_app">অ্যাপ প্রকাশ করুন</button>
               <div class="status-msg" id="appFormStatus"></div>
 
               <div style="margin-top:22px">
-                <h4 style="margin:0 0 10px;font-size:1rem">পাবলিশ করা অ্যাপস</h4>
+                <h4 style="margin:0 0 10px;font-size:1rem" data-i18n="admin_published_apps">পাবলিশ করা অ্যাপস</h4>
                 <div class="admin-list" id="adminAppsList"></div>
               </div>
             </div>
 
             <!-- POST FORM -->
             <div class="admin-panel">
-              <h4>নতুন সোশ্যাল পোস্ট যোগ করুন</h4>
-              <p>আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।</p>
+              <h4 data-i18n="admin_add_post">নতুন সোশ্যাল পোস্ট যোগ করুন</h4>
+              <p data-i18n="admin_add_post_desc">আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।</p>
               <div class="form-grid">
                 <div class="field">
-                  <label for="postPlatformInput">প্ল্যাটফর্ম *</label>
+                  <label for="postPlatformInput" data-i18n="f_platform">প্ল্যাটফর্ম *</label>
                   <select id="postPlatformInput">
                     <option value="telegram">Telegram</option>
                     <option value="facebook">Facebook</option>
@@ -976,31 +1100,31 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="postDate">তারিখ</label>
+                  <label for="postDate" data-i18n="f_date">তারিখ</label>
                   <input id="postDate" type="date">
                 </div>
                 <div class="field full">
-                  <label for="postTitle">পোস্ট টাইটেল *</label>
-                  <input id="postTitle" type="text" placeholder="পোস্টের শিরোনাম">
+                  <label for="postTitle" data-i18n="f_title">পোস্ট টাইটেল *</label>
+                  <input id="postTitle" type="text" placeholder="পোস্টের শিরোনাম" data-i18n-placeholder="f_title_ph">
                 </div>
                 <div class="field full">
-                  <label for="postContent">পোস্ট কনটেন্ট *</label>
-                  <textarea id="postContent" placeholder="পোস্টের বিবরণ/ক্যাপশন..."></textarea>
+                  <label for="postContent" data-i18n="f_content">পোস্ট কনটেন্ট *</label>
+                  <textarea id="postContent" placeholder="পোস্টের বিবরণ/ক্যাপশন..." data-i18n-placeholder="f_content_ph"></textarea>
                 </div>
                 <div class="field full">
-                  <label for="postImage">প্রিভিউ ইমেজ URL (ঐচ্ছিক)</label>
+                  <label for="postImage" data-i18n="f_image">প্রিভিউ ইমেজ URL (ঐচ্ছিক)</label>
                   <input id="postImage" type="url" placeholder="https://...">
                 </div>
                 <div class="field full">
-                  <label for="postLink">মূল পোস্ট লিংক *</label>
+                  <label for="postLink" data-i18n="f_link">মূল পোস্ট লিংক *</label>
                   <input id="postLink" type="url" placeholder="https://...">
                 </div>
               </div>
-              <button class="btn btn-primary" onclick="publishPost()" style="width:100%; justify-content:center">পোস্ট প্রকাশ করুন</button>
+              <button class="btn btn-primary" onclick="publishPost()" style="width:100%; justify-content:center" data-i18n="f_publish_post">পোস্ট প্রকাশ করুন</button>
               <div class="status-msg" id="postFormStatus"></div>
 
               <div style="margin-top:22px">
-                <h4 style="margin:0 0 10px;font-size:1rem">পাবলিশ করা পোস্ট</h4>
+                <h4 style="margin:0 0 10px;font-size:1rem" data-i18n="admin_published_posts">পাবলিশ করা পোস্ট</h4>
                 <div class="admin-list" id="adminPostsList"></div>
               </div>
             </div>
@@ -1025,6 +1149,162 @@
     const LIKE_KEY = 'gmd_likes_v1';
     const IN_APK = window.__IS_GETMODDEVICE_APK__ === true || /GetModDeviceApp/i.test(navigator.userAgent || '');
     if (IN_APK) document.documentElement.classList.add('in-apk');
+    // ==========================
+    // LANGUAGE + THEME (shared with native APK)
+    // ==========================
+    const LANG_KEY = 'gmd_lang_v1';
+    const THEME_KEY = 'gmd_theme_v1';
+    const I18N = {
+      bn: {
+        meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) এর অফিসিয়াল পোর্টফোলিও। Android ও AI ডেভেলপমেন্ট, অ্যাপ ডাউনলোড এবং সোশ্যাল আপডেট।',
+        nav_apps:'অ্যাপস', nav_posts:'সোশ্যাল পোস্ট', nav_contact:'যোগাযোগ', nav_admin:'অ্যাডমিন প্যানেল', nav_aria:'প্রধান নেভিগেশন', nav_menu:'মেনু খুলুন', brand_home:'GETMODDEVICE হোম',
+        hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'হ্যালো, আমি ', hero_line:'আমি বানাই স্মার্ট Android ও AI সল্যুশন।',
+        hero_desc:'GETMODDEVICE হলো আমার অফিসিয়াল ডেভেলপার স্পেস। এখানে আমি আমার তৈরি অ্যাপ, টুলস, প্রজেক্ট আপডেট এবং সোশ্যাল মিডিয়া পোস্ট শেয়ার করি। Kotlin, Jetpack Compose এবং AI টেকনোলজি দিয়ে আমি এমন প্রোডাক্ট বানাতে চাই যা দ্রুত, কাজের এবং ব্যবহার করা সহজ।',
+        hero_view_apps:'অ্যাপস দেখুন', hero_contact:'যোগাযোগ করুন', hero_download:'GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)',
+        stat_apps:'লাইভ অ্যাপ', stat_posts:'সোশ্যাল আপডেট', stat_support:'কমিউনিটি সাপোর্ট',
+        profile_aria:'প্রোফাইল কার্ড', profile_role1:'Android & AI Developer • GETMODDEVICE-এর প্রতিষ্ঠাতা।', profile_role2:'আমি ইউজার-ফ্রেন্ডলি, পারফরম্যান্স-ফোকাসড এবং আধুনিক ডিজাইনের অ্যাপ তৈরি করি।', profile_location:'বাংলাদেশ • Worldwide Digital',
+        apps_kicker:'অ্যাপ শোকেস', apps_title:'আমার তৈরি অ্যাপস', apps_desc:'GETMODDEVICE থেকে প্রকাশিত অ্যাপগুলো এখান থেকে খুঁজুন, বিস্তারিত দেখুন এবং সরাসরি APK ডাউনলোড করুন।',
+        official_title:'GETMODDEVICE অফিসিয়াল অ্যাপ', official_desc:'v1.0 • আনুমানিক 3.4 MB • সোর্স: GitHub Releases — সরাসরি WebView অ্যাপ হিসেবে সাইটটি ব্যবহার করুন।', official_download:'APK ডাউনলোড',
+        search_apps:'অ্যাপ খুঁজুন (নাম বা বিবরণ)...', search_apps_aria:'অ্যাপ খুঁজুন', cat_all:'সব ক্যাটাগরি', cat_ai:'এআই টুলস', cat_utility:'ইউটিলিটি', cat_productivity:'প্রোডাক্টিভিটি', cat_aria:'ক্যাটাগরি ফিল্টার', pills_aria:'দ্রুত ফিল্টার', pill_all:'সবগুলো',
+        apps_loading:'অ্যাপ লোড হচ্ছে...', loading_desc:'অনুগ্রহ করে একটু অপেক্ষা করুন।',
+        posts_kicker:'সোশ্যাল মিডিয়া হাব', posts_title:'সোশ্যাল মিডিয়া পোস্ট ও আপডেট', posts_desc:'Telegram, Facebook, YouTube এবং GitHub থেকে আমার সর্বশেষ আপডেট, রিলিজ নোট ও পোস্ট এখানে পাবেন।',
+        search_posts:'পোস্ট খুঁজুন...', search_posts_aria:'পোস্ট খুঁজুন', plat_all:'সব প্ল্যাটফর্ম', plat_aria:'প্ল্যাটফর্ম ফিল্টার', pills_plat_aria:'প্ল্যাটফর্ম দ্রুত ফিল্টার', posts_loading:'পোস্ট লোড হচ্ছে...',
+        dev_kicker:'ডেভেলপার ক্রেডিট', dev_title:'যিনি এই প্ল্যাটফর্মটি তৈরি করেছেন', dev_desc:'GETMODDEVICE-এর পেছনের ডেভেলপার পরিচিতি — যিনি Android ও AI প্রযুক্তি দিয়ে ব্যবহারকারীদের জন্য কাজের টুলস ও অ্যাপ তৈরি করেন।', dev_bio:'আমি একজন Android & AI Developer। Kotlin, Jetpack Compose এবং আধুনিক AI টেকনোলজি ব্যবহার করে আমি স্মার্ট, দ্রুত এবং ইউজার-ফ্রেন্ডলি অ্যাপ ও ডিজিটাল প্রোডাক্ট তৈরি করি। GETMODDEVICE হলো আমার অফিসিয়াল ব্র্যান্ড, যেখানে আমার তৈরি অ্যাপ, টুলস এবং নিয়মিত আপডেট প্রকাশ করা হয়।', email:'ইমেইল করুন',
+        contact_kicker:'যোগাযোগ ও কমিউনিটি', contact_title:'আমার সাথে যুক্ত থাকুন', contact_desc:'নতুন অ্যাপ রিলিজ, আপডেট, সোর্স কোড এবং টেক কনটেন্ট পেতে নিচের প্ল্যাটফর্মগুলোতে ফলো করুন।',
+        contact_tg:'দ্রুত আপডেট ও রিলিজ নোট', contact_fb:'কমিউনিটি পোস্ট ও খবর', contact_yt:'ভিডিও গাইড ও ডেমো', contact_gh:'প্রজেক্ট ও সোর্স কোড', email_title:'অফিসিয়াল ইমেইল', email_desc:'বিজনেস, সাপোর্ট বা কোলাবোরেশনের জন্য যোগাযোগ করুন।', brand_title:'GETMODDEVICE ব্র্যান্ড', brand_desc:'Android অ্যাপ, AI টুলস, ইউটিলিটি এবং ডিজিটাল প্রোডাক্ট — সবকিছু এক জায়গায়।',
+        footer_rights:'সর্বস্বত্ব সংরক্ষিত।', footer_top:'উপরে যান', footer_email:'ইমেইল',
+        modal_detail_aria:'অ্যাপের বিস্তারিত', modal_detail_title:'অ্যাপের বিস্তারিত', modal_close:'বন্ধ করুন',
+        dl_aria:'ডাউনলোডের অনুমতি', dl_title:'ডাউনলোডের অনুমতি', dl_desc:'আপনি GETMODDEVICE অফিসিয়াল অ্যাপের APK ফাইল ডাউনলোড করতে যাচ্ছেন। নিচের তথ্য যাচাই করে অনুমতি দিন।', dl_app:'অ্যাপ', dl_version:'ভার্সন', dl_size:'আনুমানিক সাইজ', dl_source:'সোর্স', dl_allow:'ডাউনলোডের অনুমতি দিন (Allow & Download)', dl_cancel:'বাতিল করুন', toast_download:'ডাউনলোড শুরু হয়েছে...',
+        admin_aria:'অ্যাডমিন প্যানেল', admin_title:'অ্যাডমিন প্যানেল', admin_login_title:'অ্যাডমিন লগইন', admin_login_desc:'শুধুমাত্র Md Jubair (GETMODDEVICE) এই প্যানেল থেকে অ্যাপ ও সোশ্যাল পোস্ট প্রকাশ/মুছতে পারবেন।', admin_pass:'অ্যাডমিন পাসওয়ার্ড', admin_pass_ph:'পাসওয়ার্ড লিখুন', admin_login_btn:'লগইন করুন', admin_note:'নোট:', admin_note_desc:'এটি একটি স্ট্যাটিক সাইটের ক্লায়েন্ট-সাইড অ্যাডমিন গেট। পাবলিক কন্টেন্ট cloud store-এ সংরক্ষিত হয়।', admin_ok:'লগইন সফল', admin_ok_desc:'আপনি এখন অ্যাপ ও সোশ্যাল পোস্ট ম্যানেজ করতে পারবেন।', admin_refresh:'রিফ্রেশ ডেটা', admin_logout:'লগআউট',
+        admin_add_app:'নতুন অ্যাপ যোগ করুন', admin_add_app_desc:'অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।', f_name:'অ্যাপের নাম *', f_name_ph:'যেমন: Bondhu AI', f_cat:'ক্যাটাগরি *', f_version:'ভার্সন', f_version_ph:'যেমন: v1.0.0', f_size:'ফাইল সাইজ', f_size_ph:'যেমন: 12 MB', f_icon:'আইকন/ইমেজ URL (ঐচ্ছিক)', f_download:'APK ডাউনলোড লিংক *', f_desc:'অ্যাপের বিবরণ *', f_desc_ph:'অ্যাপটি কী করে, মূল ফিচার কী কী...', f_publish_app:'অ্যাপ প্রকাশ করুন', admin_published_apps:'পাবলিশ করা অ্যাপস',
+        admin_add_post:'নতুন সোশ্যাল পোস্ট যোগ করুন', admin_add_post_desc:'আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।', f_platform:'প্ল্যাটফর্ম *', f_date:'তারিখ', f_title:'পোস্ট টাইটেল *', f_title_ph:'পোস্টের শিরোনাম', f_content:'পোস্ট কনটেন্ট *', f_content_ph:'পোস্টের বিবরণ/ক্যাপশন...', f_image:'প্রিভিউ ইমেজ URL (ঐচ্ছিক)', f_link:'মূল পোস্ট লিংক *', f_publish_post:'পোস্ট প্রকাশ করুন', admin_published_posts:'পাবলিশ করা পোস্ট', admin_delete:'মুছুন',
+        theme_light:'Light', theme_dark:'Dark', theme_to_light:'Light mode তে যান', theme_to_dark:'Dark mode এ যান', lang_changed:'ভাষা পরিবর্তন হয়েছে।',
+        apps_count:'{n}টি অ্যাপ দেখানো হচ্ছে', posts_count:'{n}টি পোস্ট দেখানো হচ্ছে',
+        no_apps:'কোনো অ্যাপ পাওয়া যায়নি', no_apps_desc:'সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।', no_posts:'কোনো পোস্ট পাওয়া যায়নি', no_posts_desc:'সার্চ বা প্ল্যাটফর্ম ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।',
+        detail:'বিস্তারিত দেখুন', download_apk:'ডাউনলোড APK', no_download_link:'ডাউনলোড লিংক নেই', unnamed:'নামহীন অ্যাপ', no_desc:'কোনো বিবরণ নেই।', version:'ভার্সন: ', size:'সাইজ: ', share:'শেয়ার করুন', share_app:'অ্যাপ লিংক কপি হয়েছে!', share_post:'পোস্ট লিংক কপি হয়েছে!', copy_fail:'লিংক কপি করা যায়নি।', like:'লাইক', share_btn:'শেয়ার', original_post:'মূল পোস্ট দেখুন', no_title:'শিরোনাম নেই', post_image:'পোস্ট ইমেজ', preview_fail:'প্রিভিউ ইমেজ লোড হয়নি', update_suffix:' আপডেট',
+        empty_apps_admin:'কোনো অ্যাপ নেই।', empty_posts_admin:'কোনো পোস্ট নেই।',
+        login_need_pass:'পাসওয়ার্ড দিন।', login_wrong:'ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।', login_fail:'লগইন করা যায়নি: ', login_ok:'অ্যাডমিন লগইন সফল হয়েছে।', logout_ok:'লগআউট করা হয়েছে।', admin_first:'প্রথমে অ্যাডমিন লগইন করুন।',
+        app_req:'অ্যাপের নাম, বিবরণ এবং ডাউনলোড লিংক আবশ্যক।', app_bad_url:'সঠিক ডাউনলোড URL দিন (https://...)।', app_bad_icon:'সঠিক আইকন URL দিন।', app_saving:'অ্যাপ সেভ হচ্ছে...', app_saved:'অ্যাপ সফলভাবে প্রকাশ হয়েছে!', app_new:'নতুন অ্যাপ প্রকাশ হয়েছে।', app_local_fail:'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ', post_req:'টাইটেল, কনটেন্ট এবং মূল পোস্ট লিংক আবশ্যক।', post_bad_url:'সঠিক পোস্ট URL দিন (https://...)।', post_bad_image:'সঠিক ইমেজ URL দিন।', post_saving:'পোস্ট সেভ হচ্ছে...', post_saved:'পোস্ট সফলভাবে প্রকাশ হয়েছে!', post_new:'নতুন সোশ্যাল পোস্ট প্রকাশ হয়েছে।', post_local_fail:'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ', cloud_hint:'। ইন্টারনেট/CORS/chrome চেক করে আবার "রিফ্রেশ ডেটা" চাপুন।',
+        del_app_q:' মুছে ফেলবেন?', del_app_ok:'অ্যাপ মুছে ফেলা হয়েছে।', del_post_ok:'পোস্ট মুছে ফেলা হয়েছে।', del_local:'লোকালি মুছেছে, cloud সেভ হয়নি: ', del_this_app:'এই অ্যাপ', del_this_post:'এই পোস্ট',
+        refresh:'ডেটা রিফ্রেশ হচ্ছে...', refreshed:'ডেটা আপডেট হয়েছে।', refresh_fail:'Cloud থেকে লোড হয়নি, ক্যাশ/ডিফল্ট দেখানো হচ্ছে।',
+        cat_other:'অন্যান্য', share_app_text:' — GETMODDEVICE থেকে ডাউনলোড করুন।', post_fallback:'GETMODDEVICE পোস্ট',
+        icon_alt:'আইকন', dot:'।', f_download_ph:'https://... (APK বা ডাউনলোড লিংক)', save_fail:'সেভ করা যায়নি (HTTP ',
+        official_card_desc:'GETMODDEVICE অফিসিয়াল WebView অ্যাপ — সাইটের সব ফিচার (অ্যাপ শোকেস, সোশ্যাল হাব, অ্যাডমিন প্যানেল) সরাসরি অ্যান্ড্রয়েড অ্যাপের ভেতরে। GitHub Releases থেকে সরাসরি APK।'
+      },
+      en: {
+        meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) official portfolio. Android & AI development, app downloads and social updates.',
+        nav_apps:'Apps', nav_posts:'Social Posts', nav_contact:'Contact', nav_admin:'Admin Panel', nav_aria:'Main navigation', nav_menu:'Open menu', brand_home:'GETMODDEVICE home',
+        hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'Hello, I am ', hero_line:'I build smart Android & AI solutions.',
+        hero_desc:'GETMODDEVICE is my official developer space. Here I share the apps, tools, project updates and social posts I create. I use Kotlin, Jetpack Compose and AI technologies to build products that are fast, useful and easy to use.',
+        hero_view_apps:'Explore Apps', hero_contact:'Contact Me', hero_download:'GETMODDEVICE Official App (Download APK)',
+        stat_apps:'Live Apps', stat_posts:'Social Updates', stat_support:'Community Support',
+        profile_aria:'Profile card', profile_role1:'Android & AI Developer • Founder of GETMODDEVICE.', profile_role2:'I build user-friendly, performance-focused apps with modern design.', profile_location:'Bangladesh • Worldwide Digital',
+        apps_kicker:'App Showcase', apps_title:'Apps I Built', apps_desc:'Find apps published by GETMODDEVICE, view details and download APKs directly.',
+        official_title:'GETMODDEVICE Official App', official_desc:'v1.0 • approx. 3.4 MB • Source: GitHub Releases — use the whole site inside a lightweight WebView app.', official_download:'Download APK',
+        search_apps:'Search apps (name or description)...', search_apps_aria:'Search apps', cat_all:'All categories', cat_ai:'AI Tools', cat_utility:'Utilities', cat_productivity:'Productivity', cat_aria:'Category filter', pills_aria:'Quick filters', pill_all:'All',
+        apps_loading:'Loading apps...', loading_desc:'Please wait a moment.',
+        posts_kicker:'Social Media Hub', posts_title:'Social Posts & Updates', posts_desc:'Get my latest updates, release notes and posts from Telegram, Facebook, YouTube and GitHub.',
+        search_posts:'Search posts...', search_posts_aria:'Search posts', plat_all:'All platforms', plat_aria:'Platform filter', pills_plat_aria:'Quick platform filters', posts_loading:'Loading posts...',
+        dev_kicker:'Developer Credit', dev_title:'The Developer Behind This Platform', dev_desc:'Meet the developer behind GETMODDEVICE — building useful tools and apps with Android and AI.', dev_bio:'I am an Android & AI Developer. Using Kotlin, Jetpack Compose and modern AI technologies, I build smart, fast and user-friendly apps and digital products. GETMODDEVICE is my official brand where my apps, tools and regular updates are published.', email:'Email Me',
+        contact_kicker:'Contact & Community', contact_title:'Stay Connected', contact_desc:'Follow these platforms for new app releases, updates, source code and tech content.',
+        contact_tg:'Quick updates & release notes', contact_fb:'Community posts & news', contact_yt:'Video guides & demos', contact_gh:'Projects & source code', email_title:'Official Email', email_desc:'For business, support or collaboration.', brand_title:'GETMODDEVICE Brand', brand_desc:'Android apps, AI tools, utilities and digital products — all in one place.',
+        footer_rights:'All rights reserved.', footer_top:'Back to top', footer_email:'Email',
+        modal_detail_aria:'App details', modal_detail_title:'App Details', modal_close:'Close',
+        dl_aria:'Download permission', dl_title:'Download Permission', dl_desc:'You are about to download the GETMODDEVICE official APK. Verify the details below and allow the download.', dl_app:'App', dl_version:'Version', dl_size:'Approx. size', dl_source:'Source', dl_allow:'Allow & Download', dl_cancel:'Cancel', toast_download:'Download started...',
+        admin_aria:'Admin panel', admin_title:'Admin Panel', admin_login_title:'Admin Login', admin_login_desc:'Only Md Jubair (GETMODDEVICE) can publish or delete apps and social posts from this panel.', admin_pass:'Admin password', admin_pass_ph:'Enter password', admin_login_btn:'Log In', admin_note:'Note:', admin_note_desc:'This is a client-side admin gate for a static site. Public content is stored in the cloud store.', admin_ok:'Login successful', admin_ok_desc:'You can now manage apps and social posts.', admin_refresh:'Refresh Data', admin_logout:'Log Out',
+        admin_add_app:'Add a New App', admin_add_app_desc:'App details you enter will appear in the GETMODDEVICE store.', f_name:'App name *', f_name_ph:'e.g. Bondhu AI', f_cat:'Category *', f_version:'Version', f_version_ph:'e.g. v1.0.0', f_size:'File size', f_size_ph:'e.g. 12 MB', f_icon:'Icon/image URL (optional)', f_download:'APK download link *', f_desc:'App description *', f_desc_ph:'What does the app do, key features...', f_publish_app:'Publish App', admin_published_apps:'Published Apps',
+        admin_add_post:'Add a New Social Post', admin_add_post_desc:'Enter updates from your Telegram/Facebook/YouTube/GitHub posts.', f_platform:'Platform *', f_date:'Date', f_title:'Post title *', f_title_ph:'Post title', f_content:'Post content *', f_content_ph:'Post details/caption...', f_image:'Preview image URL (optional)', f_link:'Original post link *', f_publish_post:'Publish Post', admin_published_posts:'Published Posts', admin_delete:'Delete',
+        theme_light:'Light', theme_dark:'Dark', theme_to_light:'Switch to Light mode', theme_to_dark:'Switch to Dark mode', lang_changed:'Language updated.',
+        apps_count:'Showing {n} apps', posts_count:'Showing {n} posts',
+        no_apps:'No apps found', no_apps_desc:'Try changing the search or filter.', no_posts:'No posts found', no_posts_desc:'Try changing the search or platform filter.',
+        detail:'View Details', download_apk:'Download APK', no_download_link:'No download link', unnamed:'Unnamed app', no_desc:'No description available.', version:'Version: ', size:'Size: ', share:'Share', share_app:'App link copied!', share_post:'Post link copied!', copy_fail:'Could not copy the link.', like:'Like', share_btn:'Share', original_post:'View Original Post', no_title:'Untitled', post_image:'post image', preview_fail:'Preview image failed to load', update_suffix:' update',
+        empty_apps_admin:'No apps yet.', empty_posts_admin:'No posts yet.',
+        login_need_pass:'Enter the password.', login_wrong:'Wrong password. Try again.', login_fail:'Login failed: ', login_ok:'Admin login successful.', logout_ok:'Logged out.', admin_first:'Please log in as admin first.',
+        app_req:'App name, description and download link are required.', app_bad_url:'Enter a valid download URL (https://...).', app_bad_icon:'Enter a valid icon URL.', app_saving:'Saving app...', app_saved:'App published successfully!', app_new:'New app published.', app_local_fail:'Shown locally, but cloud save failed: ', post_req:'Title, content and original post link are required.', post_bad_url:'Enter a valid post URL (https://...).', post_bad_image:'Enter a valid image URL.', post_saving:'Saving post...', post_saved:'Post published successfully!', post_new:'New social post published.', post_local_fail:'Shown locally, but cloud save failed: ', cloud_hint:'. Check internet/CORS/chrome and press "Refresh Data" again.',
+        del_app_q:' delete?', del_app_ok:'App deleted.', del_post_ok:'Post deleted.', del_local:'Deleted locally, cloud save failed: ', del_this_app:'this app', del_this_post:'this post',
+        refresh:'Refreshing data...', refreshed:'Data updated.', refresh_fail:'Could not load from cloud; showing cache/default.',
+        cat_other:'Other', share_app_text:' — download from GETMODDEVICE.', post_fallback:'GETMODDEVICE post',
+        icon_alt:'icon', dot:'.', f_download_ph:'https://... (APK or download link)', save_fail:'Save failed (HTTP ',
+        official_card_desc:'GETMODDEVICE official WebView app — access all site features (App Showcase, Social Hub, Admin Panel) natively inside Android. Direct APK from GitHub Releases.'
+      }
+    };
+
+    function qpref(name) {
+      try { return new URLSearchParams(window.location.search).get(name); } catch (e) { return null; }
+    }
+    function validLang(v) { return v === 'bn' || v === 'en'; }
+    function validTheme(v) { return v === 'dark' || v === 'light'; }
+    function storedPref(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function bridgePref(fn) {
+      try { return (window.AndroidBridge && typeof window.AndroidBridge[fn] === 'function') ? window.AndroidBridge[fn]() : null; } catch (e) { return null; }
+    }
+    let lang = validLang(qpref('lang')) ? qpref('lang')
+      : (validLang(window.__GMD_NATIVE_LANG__) ? window.__GMD_NATIVE_LANG__
+      : (validLang(bridgePref('getLang')) ? bridgePref('getLang')
+      : (validLang(storedPref(LANG_KEY)) ? storedPref(LANG_KEY) : 'bn')));
+    let theme = validTheme(qpref('theme')) ? qpref('theme')
+      : (validTheme(window.__GMD_NATIVE_THEME__) ? window.__GMD_NATIVE_THEME__
+      : (validTheme(bridgePref('getTheme')) ? bridgePref('getTheme')
+      : (validTheme(storedPref(THEME_KEY)) ? storedPref(THEME_KEY) : 'dark')));
+
+    function t(key, vars) {
+      let s = (I18N[lang] && I18N[lang][key]) || I18N.bn[key] || key;
+      if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+      return s;
+    }
+    function syncNativePrefs() {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.onPrefsChanged === 'function') {
+          window.AndroidBridge.onPrefsChanged(lang, theme);
+        }
+      } catch (e) {}
+    }
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        const title = t(theme === 'light' ? 'theme_to_dark' : 'theme_to_light');
+        btn.setAttribute('aria-label', title);
+        btn.setAttribute('title', title);
+        const ic = document.getElementById('themeIcon');
+        const lb = document.getElementById('themeLabel');
+        if (ic) ic.textContent = theme === 'light' ? '☀️' : '🌙';
+        if (lb) lb.textContent = t(theme === 'light' ? 'theme_light' : 'theme_dark');
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f7fd' : '#060b14');
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      syncNativePrefs();
+    }
+    function applyLanguage() {
+      document.documentElement.lang = lang === 'en' ? 'en' : 'bn';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = t(el.getAttribute('data-i18n'));
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = v;
+        else el.textContent = v;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', t('meta_desc'));
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyTheme();
+      if (typeof renderAll === 'function') renderAll();
+      const appModal = document.getElementById('appModal');
+      if (appModal && appModal.classList.contains('show') && window.__lastAppId) window.openAppDetail(window.__lastAppId);
+      syncNativePrefs();
+    }
+    window.setLanguage = function (v) {
+      if (!validLang(v) || v === lang) return;
+      lang = v;
+      applyLanguage();
+      showToast(t('lang_changed'));
+    };
+    window.setTheme = function (v) { if (!validTheme(v)) return; theme = v; applyTheme(); };
+    window.toggleTheme = function () { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
+    window.__gmdPrefs = function () { return { lang: lang, theme: theme, inApk: IN_APK }; };
+
     const RELEASE_APK_URL = 'https://github.com/getmoddevice/getmoddevice-site/releases/latest/download/GETMODDEVICE.apk';
     const OFFICIAL_APP = {
       id: 'getmoddevice-official',
@@ -1153,15 +1433,15 @@
       if (!dateStr) return '';
       const d = new Date(dateStr);
       if (isNaN(d.getTime())) return esc(dateStr);
-      return d.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      return d.toLocaleDateString(lang === 'en' ? 'en-US' : 'bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
     }
     function categoryLabel(cat) {
-      const map = { ai: 'এআই টুলস', utility: 'ইউটিলিটি', productivity: 'প্রোডাক্টিভিটি' };
-      return map[cat] || 'অন্যান্য';
+      const map = { ai: t('cat_ai'), utility: t('cat_utility'), productivity: t('cat_productivity') };
+      return map[cat] || t('cat_other');
     }
     function platformLabel(p) {
       const map = { telegram: 'Telegram', facebook: 'Facebook', youtube: 'YouTube', github: 'GitHub' };
-      return map[p] || p || 'Other';
+      return map[p] || p || t('cat_other');
     }
     function platformClass(p) {
       const map = { telegram: 'plat-telegram', facebook: 'plat-facebook', youtube: 'plat-youtube', github: 'plat-github' };
@@ -1284,7 +1564,7 @@
       });
       if (!res.ok) {
         const text = await res.text().catch(() => '');
-        throw new Error('সেভ করা যায়নি (HTTP ' + res.status + ') ' + text.slice(0, 80));
+        throw new Error(t('save_fail') + res.status + ') ' + text.slice(0, 80));
       }
       cacheSave(store);
       usingFallback = false;
@@ -1315,39 +1595,39 @@
     function renderApps() {
       const grid = document.getElementById('appsGrid');
       const items = getFilteredApps();
-      document.getElementById('appsCountLabel').textContent = items.length + 'টি অ্যাপ দেখানো হচ্ছে';
+      document.getElementById('appsCountLabel').textContent = t('apps_count', { n: items.length });
 
       if (!items.length) {
-        grid.innerHTML = '<div class="empty-state"><h3>কোনো অ্যাপ পাওয়া যায়নি</h3><p>সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p></div>';
+        grid.innerHTML = '<div class="empty-state"><h3>' + t('no_apps') + '</h3><p>' + t('no_apps_desc') + '</p></div>';
         return;
       }
 
       grid.innerHTML = items.map(app => {
         const icon = safeUrl(app.icon);
         const iconHtml = icon
-          ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' icon" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
+          ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' ' + t('icon_alt') + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
           : '📱';
         const download = safeUrl(app.download);
         return '<article class="app-card"' + (app.official ? ' data-apk-only' : '') + '>' +
           '<div class="app-top">' +
             '<div class="app-icon">' + iconHtml + '</div>' +
             '<div style="min-width:0">' +
-              '<h3 class="app-name">' + esc(app.name || 'নামহীন অ্যাপ') + '</h3>' +
+              '<h3 class="app-name">' + esc(app.name || t('unnamed')) + '</h3>' +
               '<span class="app-cat">' + esc(categoryLabel(app.category)) + '</span>' +
             '</div>' +
           '</div>' +
-          '<p class="app-desc">' + esc(app.desc || 'কোনো বিবরণ নেই।') + '</p>' +
+          '<p class="app-desc">' + esc(app.official ? t('official_card_desc') : (app.desc || t('no_desc'))) + '</p>' +
           '<div class="meta-row">' +
             '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>' + esc(app.version || 'v1.0') + '</span>' +
             '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' + esc(app.size || 'N/A') + '</span>' +
           '</div>' +
           '<div class="card-actions">' +
-            '<button class="btn btn-outline btn-sm" onclick="openAppDetail(\'' + esc(app.id) + '\')">বিস্তারিত দেখুন</button>' +
+            '<button class="btn btn-outline btn-sm" onclick="openAppDetail(\'' + esc(app.id) + '\')">' + t('detail') + '</button>' +
             (app.official || download === RELEASE_APK_URL
-              ? '<button class="btn btn-primary btn-sm" type="button" onclick="openDownloadPermission()">ডাউনলোড APK</button>'
+              ? '<button class="btn btn-primary btn-sm" type="button" onclick="openDownloadPermission()">' + t('download_apk') + '</button>'
               : download
-                ? '<a class="btn btn-primary btn-sm" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>ডাউনলোড APK</a>'
-                : '<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
+                ? '<a class="btn btn-primary btn-sm" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>' + t('download_apk') + '</a>'
+                : '<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">' + t('no_download_link') + '</button>') +
           '</div>' +
         '</article>';
       }).join('');
@@ -1367,10 +1647,10 @@
     function renderPosts() {
       const grid = document.getElementById('postsGrid');
       const items = getFilteredPosts();
-      document.getElementById('postsCountLabel').textContent = items.length + 'টি পোস্ট দেখানো হচ্ছে';
+      document.getElementById('postsCountLabel').textContent = t('posts_count', { n: items.length });
 
       if (!items.length) {
-        grid.innerHTML = '<div class="empty-state"><h3>কোনো পোস্ট পাওয়া যায়নি</h3><p>সার্চ বা প্ল্যাটফর্ম ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p></div>';
+        grid.innerHTML = '<div class="empty-state"><h3>' + t('no_posts') + '</h3><p>' + t('no_posts_desc') + '</p></div>';
         return;
       }
 
@@ -1379,9 +1659,10 @@
         const link = safeUrl(post.link);
         const liked = isLiked(post.id);
         const likeCount = Number(post.likes || 0);
+        const failHtml = '<div class=\'media-placeholder\'>' + t('preview_fail') + '</div>';
         const media = img
-          ? '<img src="' + esc(img) + '" alt="' + esc(post.title || 'পোস্ট ইমেজ') + '" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\'media-placeholder\\\'>প্রিভিউ ইমেজ লোড হয়নি</div>\'">'
-          : '<div class="media-placeholder">' + platformIcon(post.platform) + '<div style="margin-top:8px">' + esc(platformLabel(post.platform)) + ' আপডেট</div></div>';
+          ? '<img src="' + esc(img) + '" alt="' + esc(post.title || t('post_image')) + '" loading="lazy" onerror="this.parentElement.innerHTML=' + JSON.stringify(failHtml) + '">'
+          : '<div class="media-placeholder">' + platformIcon(post.platform) + '<div style="margin-top:8px">' + esc(platformLabel(post.platform)) + t('update_suffix') + '</div></div>';
         return '<article class="post-card">' +
           '<div class="post-media">' + media + '</div>' +
           '<div class="post-body">' +
@@ -1389,21 +1670,21 @@
               '<span class="platform-badge ' + platformClass(post.platform) + '">' + platformIcon(post.platform) + ' ' + esc(platformLabel(post.platform)) + '</span>' +
               '<span class="post-date">' + esc(formatDate(post.date || post.createdAt)) + '</span>' +
             '</div>' +
-            '<h3 class="post-title">' + esc(post.title || 'শিরোনাম নেই') + '</h3>' +
+            '<h3 class="post-title">' + esc(post.title || t('no_title')) + '</h3>' +
             '<p class="post-text">' + esc(post.content || '') + '</p>' +
             '<div class="post-footer">' +
-              '<button class="icon-btn ' + (liked ? 'liked' : '') + '" onclick="handleLike(\'' + esc(post.id) + '\')" aria-label="লাইক">' +
+              '<button class="icon-btn ' + (liked ? 'liked' : '') + '" onclick="handleLike(\'' + esc(post.id) + '\')" aria-label="' + t('like') + '">' +
                 '<svg viewBox="0 0 24 24" fill="' + (liked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>' +
                 '<span>' + likeCount + '</span>' +
               '</button>' +
-              '<button class="icon-btn" onclick="sharePost(\'' + esc(post.id) + '\')" aria-label="শেয়ার">' +
+              '<button class="icon-btn" onclick="sharePost(\'' + esc(post.id) + '\')" aria-label="' + t('share_btn') + '">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>' +
-                '<span>শেয়ার</span>' +
+                '<span>' + t('share_btn') + '</span>' +
               '</button>' +
               (link
                 ? '<a class="icon-btn" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>' +
-                    '<span>মূল পোস্ট দেখুন</span>' +
+                    '<span>' + t('original_post') + '</span>' +
                   '</a>'
                 : '') +
             '</div>' +
@@ -1424,33 +1705,34 @@
     window.openAppDetail = function (appId) {
       const app = store.apps.find(a => a.id === appId);
       if (!app) return;
+      window.__lastAppId = appId;
       const icon = safeUrl(app.icon);
       const download = safeUrl(app.download);
       const iconHtml = icon
-        ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' icon" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
+        ? '<img src="' + esc(icon) + '" alt="' + esc(app.name) + ' ' + t('icon_alt') + '" onerror="this.style.display=\'none\';this.parentElement.textContent=\'📱\'">'
         : '📱';
       document.getElementById('appModalBody').innerHTML =
         '<div class="detail-grid">' +
           '<div class="detail-icon">' + iconHtml + '</div>' +
           '<div>' +
-            '<h2 class="detail-name">' + esc(app.name || 'নামহীন অ্যাপ') + '</h2>' +
+            '<h2 class="detail-name">' + esc(app.name || t('unnamed')) + '</h2>' +
             '<div class="detail-meta">' +
               '<span class="app-cat">' + esc(categoryLabel(app.category)) + '</span>' +
-              '<span>ভার্সন: <strong>' + esc(app.version || 'v1.0') + '</strong></span>' +
-              '<span>সাইজ: <strong>' + esc(app.size || 'N/A') + '</strong></span>' +
+              '<span>' + t('version') + '<strong>' + esc(app.version || 'v1.0') + '</strong></span>' +
+              '<span>' + t('size') + '<strong>' + esc(app.size || 'N/A') + '</strong></span>' +
             '</div>' +
-            '<p class="detail-desc">' + esc(app.desc || 'কোনো বিবরণ নেই।') + '</p>' +
+            '<p class="detail-desc">' + esc(app.official ? t('official_card_desc') : (app.desc || t('no_desc'))) + '</p>' +
             '<div class="detail-actions">' +
               (app.official || download === RELEASE_APK_URL
                 ? '<button class="btn btn-primary" type="button" data-apk-only onclick="openDownloadPermission()">' +
                     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
-                    'ডাউনলোড APK</button>'
+                    t('download_apk') + '</button>'
                 : download
                   ? '<a class="btn btn-primary" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>' +
                       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
-                      'ডাউনলোড APK</a>'
-                  : '<button class="btn btn-primary" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
-              '<button class="btn btn-ghost" onclick="shareApp(\'' + esc(app.id) + '\')">শেয়ার করুন</button>' +
+                      t('download_apk') + '</a>'
+                  : '<button class="btn btn-primary" disabled style="opacity:.55;cursor:not-allowed">' + t('no_download_link') + '</button>') +
+              '<button class="btn btn-ghost" onclick="shareApp(\'' + esc(app.id) + '\')">' + t('share') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -1466,7 +1748,7 @@
     window.closeDownloadPermission = function () { closeModal('downloadModal'); };
     window.confirmOfficialDownload = function () {
       closeModal('downloadModal');
-      showToast('ডাউনলোড শুরু হয়েছে...');
+      showToast(t('toast_download'));
       try {
         const a = document.createElement('a');
         a.href = RELEASE_APK_URL;
@@ -1484,8 +1766,8 @@
       const app = store.apps.find(a => a.id === appId);
       if (!app) return;
       const url = safeUrl(app.download) || (window.location.origin + window.location.pathname + '#apps');
-      const text = app.name + ' — GETMODDEVICE থেকে ডাউনলোড করুন।';
-      await shareOrCopy(text, url, 'অ্যাপ লিংক কপি হয়েছে!');
+      const text = app.name + t('share_app_text');
+      await shareOrCopy(text, url, t('share_app'));
     };
 
     // ==========================
@@ -1506,8 +1788,8 @@
       const post = store.posts.find(p => p.id === postId);
       if (!post) return;
       const url = safeUrl(post.link) || (window.location.origin + window.location.pathname + '#posts');
-      const text = (post.title || 'GETMODDEVICE পোস্ট') + ' — ' + platformLabel(post.platform);
-      await shareOrCopy(text, url, 'পোস্ট লিংক কপি হয়েছে!');
+      const text = (post.title || t('post_fallback')) + ' — ' + platformLabel(post.platform);
+      await shareOrCopy(text, url, t('share_post'));
     };
 
     async function shareOrCopy(text, url, successMsg) {
@@ -1527,7 +1809,7 @@
         ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); showToast(successMsg); }
-        catch (err) { showToast('লিংক কপি করা যায়নি।'); }
+        catch (err) { showToast(t('copy_fail')); }
         document.body.removeChild(ta);
       }
     }
@@ -1552,19 +1834,19 @@
     window.adminLogin = async function () {
       clearStatus('adminLoginStatus');
       const pass = (document.getElementById('adminPassword').value || '').trim();
-      if (!pass) { setStatus('adminLoginStatus', 'পাসওয়ার্ড দিন।', 'err'); return; }
+      if (!pass) { setStatus('adminLoginStatus', t('login_need_pass'), 'err'); return; }
       try {
         const hash = await sha256Hex(pass);
         if (hash === ADMIN_HASH) {
           sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
           document.getElementById('adminPassword').value = '';
           syncAdminView();
-          showToast('অ্যাডমিন লগইন সফল হয়েছে।');
+          showToast(t('login_ok'));
         } else {
-          setStatus('adminLoginStatus', 'ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।', 'err');
+          setStatus('adminLoginStatus', t('login_wrong'), 'err');
         }
       } catch (e) {
-        setStatus('adminLoginStatus', 'লগইন করা যায়নি: ' + (e.message || 'Unknown error'), 'err');
+        setStatus('adminLoginStatus', t('login_fail') + (e.message || 'Unknown error'), 'err');
       }
     };
 
@@ -1572,12 +1854,12 @@
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
       isAdmin = false;
       syncAdminView();
-      showToast('লগআউট করা হয়েছে।');
+      showToast(t('logout_ok'));
     };
 
     function ensureAdmin() {
       if (sessionStorage.getItem(ADMIN_SESSION_KEY) !== '1') {
-        showToast('প্রথমে অ্যাডমিন লগইন করুন।');
+        showToast(t('admin_first'));
         syncAdminView();
         return false;
       }
@@ -1596,25 +1878,25 @@
       const desc = (document.getElementById('appDesc').value || '').trim();
 
       if (!name || !desc || !download) {
-        setStatus('appFormStatus', 'অ্যাপের নাম, বিবরণ এবং ডাউনলোড লিংক আবশ্যক।', 'err'); return;
+        setStatus('appFormStatus', t('app_req'), 'err'); return;
       }
-      if (!safeUrl(download)) { setStatus('appFormStatus', 'সঠিক ডাউনলোড URL দিন (https://...)।', 'err'); return; }
-      if (icon && !safeUrl(icon)) { setStatus('appFormStatus', 'সঠিক আইকন URL দিন।', 'err'); return; }
+      if (!safeUrl(download)) { setStatus('appFormStatus', t('app_bad_url'), 'err'); return; }
+      if (icon && !safeUrl(icon)) { setStatus('appFormStatus', t('app_bad_icon'), 'err'); return; }
 
       const app = { id: uid('app'), name, category, version, size, icon: safeUrl(icon), download: safeUrl(download), desc, createdAt: new Date().toISOString() };
       store.apps.push(app);
       renderAll();
-      setStatus('appFormStatus', 'অ্যাপ সেভ হচ্ছে...', 'info');
+      setStatus('appFormStatus', t('app_saving'), 'info');
       try {
         await saveStore();
-        setStatus('appFormStatus', 'অ্যাপ সফলভাবে প্রকাশ হয়েছে!', 'ok');
+        setStatus('appFormStatus', t('app_saved'), 'ok');
         ['appName','appVersion','appSize','appIcon','appDownload','appDesc'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('appCategoryInput').value = 'ai';
-        showToast('নতুন অ্যাপ প্রকাশ হয়েছে।');
+        showToast(t('app_new'));
       } catch (e) {
         // Keep local state but warn
         cacheSave(store);
-        setStatus('appFormStatus', 'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ' + (e.message || 'Error') + '। ইন্টারনেট/CORS/chrome চেক করে আবার "রিফ্রেশ ডেটা" চাপুন।', 'err');
+        setStatus('appFormStatus', t('app_local_fail') + (e.message || 'Error') + t('cloud_hint'), 'err');
       }
     };
 
@@ -1630,24 +1912,24 @@
       const date = dateInput || new Date().toISOString().slice(0, 10);
 
       if (!title || !content || !link) {
-        setStatus('postFormStatus', 'টাইটেল, কনটেন্ট এবং মূল পোস্ট লিংক আবশ্যক।', 'err'); return;
+        setStatus('postFormStatus', t('post_req'), 'err'); return;
       }
-      if (!safeUrl(link)) { setStatus('postFormStatus', 'সঠিক পোস্ট URL দিন (https://...)।', 'err'); return; }
-      if (image && !safeUrl(image)) { setStatus('postFormStatus', 'সঠিক ইমেজ URL দিন।', 'err'); return; }
+      if (!safeUrl(link)) { setStatus('postFormStatus', t('post_bad_url'), 'err'); return; }
+      if (image && !safeUrl(image)) { setStatus('postFormStatus', t('post_bad_image'), 'err'); return; }
 
       const post = { id: uid('post'), platform, title, content, image: safeUrl(image), link: safeUrl(link), date, likes: 0, createdAt: new Date().toISOString() };
       store.posts.push(post);
       renderAll();
-      setStatus('postFormStatus', 'পোস্ট সেভ হচ্ছে...', 'info');
+      setStatus('postFormStatus', t('post_saving'), 'info');
       try {
         await saveStore();
-        setStatus('postFormStatus', 'পোস্ট সফলভাবে প্রকাশ হয়েছে!', 'ok');
+        setStatus('postFormStatus', t('post_saved'), 'ok');
         ['postTitle','postContent','postImage','postLink','postDate'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('postPlatformInput').value = 'telegram';
-        showToast('নতুন সোশ্যাল পোস্ট প্রকাশ হয়েছে।');
+        showToast(t('post_new'));
       } catch (e) {
         cacheSave(store);
-        setStatus('postFormStatus', 'লোকালি দেখানো হচ্ছে, কিন্তু cloud সেভ হয়নি: ' + (e.message || 'Error') + '।', 'err');
+        setStatus('postFormStatus', t('post_local_fail') + (e.message || 'Error') + t('dot'), 'err');
       }
     };
 
@@ -1655,22 +1937,22 @@
       if (!ensureAdmin()) return;
       const app = store.apps.find(a => a.id === appId);
       if (!app) return;
-      if (!confirm('"' + (app.name || 'এই অ্যাপ') + '" মুছে ফেলবেন?')) return;
+      if (!confirm('"' + (app.name || t('del_this_app')) + '"' + t('del_app_q'))) return;
       store.apps = store.apps.filter(a => a.id !== appId);
       renderAll();
-      try { await saveStore(); showToast('অ্যাপ মুছে ফেলা হয়েছে।'); }
-      catch (e) { cacheSave(store); showToast('লোকালি মুছেছে, cloud সেভ হয়নি: ' + (e.message || '')); }
+      try { await saveStore(); showToast(t('del_app_ok')); }
+      catch (e) { cacheSave(store); showToast(t('del_local') + (e.message || '')); }
     };
 
     window.deletePost = async function (postId) {
       if (!ensureAdmin()) return;
       const post = store.posts.find(p => p.id === postId);
       if (!post) return;
-      if (!confirm('"' + (post.title || 'এই পোস্ট') + '" মুছে ফেলবেন?')) return;
+      if (!confirm('"' + (post.title || t('del_this_post')) + '"' + t('del_app_q'))) return;
       store.posts = store.posts.filter(p => p.id !== postId);
       renderAll();
-      try { await saveStore(); showToast('পোস্ট মুছে ফেলা হয়েছে।'); }
-      catch (e) { cacheSave(store); showToast('লোকালি মুছেছে, cloud সেভ হয়নি: ' + (e.message || '')); }
+      try { await saveStore(); showToast(t('del_post_ok')); }
+      catch (e) { cacheSave(store); showToast(t('del_local') + (e.message || '')); }
     };
 
     function renderAdminLists() {
@@ -1679,7 +1961,7 @@
       if (!appsList || !postsList) return;
 
       if (!store.apps.length) {
-        appsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>কোনো অ্যাপ নেই।</p></div>';
+        appsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>' + t('empty_apps_admin') + '</p></div>';
       } else {
         appsList.innerHTML = store.apps.slice().sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).map(app =>
           '<div class="admin-item">' +
@@ -1687,13 +1969,13 @@
               '<p class="admin-item-title">' + esc(app.name) + '</p>' +
               '<div class="admin-item-sub">' + esc(categoryLabel(app.category)) + ' • ' + esc(app.version || '') + '</div>' +
             '</div>' +
-            '<button class="btn btn-danger btn-sm" onclick="deleteApp(\'' + esc(app.id) + '\')">মুছুন</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="deleteApp(\'' + esc(app.id) + '\')">' + t('admin_delete') + '</button>' +
           '</div>'
         ).join('');
       }
 
       if (!store.posts.length) {
-        postsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>কোনো পোস্ট নেই।</p></div>';
+        postsList.innerHTML = '<div class="empty-state" style="padding:18px"><p>' + t('empty_posts_admin') + '</p></div>';
       } else {
         postsList.innerHTML = store.posts.slice().sort((a,b)=>new Date(b.date||b.createdAt||0)-new Date(a.date||a.createdAt||0)).map(post =>
           '<div class="admin-item">' +
@@ -1701,7 +1983,7 @@
               '<p class="admin-item-title">' + esc(post.title) + '</p>' +
               '<div class="admin-item-sub">' + esc(platformLabel(post.platform)) + ' • ' + esc(formatDate(post.date || post.createdAt)) + ' • ❤️ ' + Number(post.likes||0) + '</div>' +
             '</div>' +
-            '<button class="btn btn-danger btn-sm" onclick="deletePost(\'' + esc(post.id) + '\')">মুছুন</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="deletePost(\'' + esc(post.id) + '\')">' + t('admin_delete') + '</button>' +
           '</div>'
         ).join('');
       }
@@ -1790,16 +2072,17 @@
     // REFRESH
     // ==========================
     window.refreshData = async function (manual) {
-      if (manual) showToast('ডেটা রিফ্রেশ হচ্ছে...');
+      if (manual) showToast(t('refresh'));
       const ok = await loadStore();
       renderAll();
-      if (manual) showToast(ok ? 'ডেটা আপডেট হয়েছে।' : 'Cloud থেকে লোড হয়নি, ক্যাশ/ডিফল্ট দেখানো হচ্ছে।');
+      if (manual) showToast(ok ? t('refreshed') : t('refresh_fail'));
     };
 
     // ==========================
     // INIT
     // ==========================
     async function init() {
+      applyLanguage();
       document.getElementById('year').textContent = String(new Date().getFullYear());
       document.getElementById('postDate').value = new Date().toISOString().slice(0, 10);
       bindFilters();

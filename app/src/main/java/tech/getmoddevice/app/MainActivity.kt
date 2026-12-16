@@ -4,8 +4,10 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DownloadManager
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -13,6 +15,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -24,6 +27,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import java.io.OutputStream
 import java.net.URL
 
@@ -33,6 +37,9 @@ class MainActivity : AppCompatActivity() {
     private val targetUrl = "https://getmoddevice.github.io/getmoddevice-site/"
     private val allowedHost = "getmoddevice.github.io"
     private val releaseApkUrl = "https://github.com/getmoddevice/getmoddevice-site/releases/latest/download/GETMODDEVICE.apk"
+
+    private var currentLang: String = "bn"
+    private var currentTheme: String = "dark"
 
     private data class PendingDownload(
         val url: String,
@@ -45,16 +52,50 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQUEST_WRITE_STORAGE = 1001
+        private const val PREFS_NAME = "gmd_prefs"
+        private const val KEY_LANG = "lang"
+        private const val KEY_THEME = "theme"
+    }
+
+    private inner class AndroidBridge {
+        @JavascriptInterface
+        fun getLang(): String = currentLang
+
+        @JavascriptInterface
+        fun getTheme(): String = currentTheme
+
+        @JavascriptInterface
+        fun onPrefsChanged(lang: String?, theme: String?) {
+            val nextLang = if (lang == "en" || lang == "bn") lang else currentLang
+            val nextTheme = if (theme == "light" || theme == "dark") theme else currentTheme
+            val themeChanged = nextTheme != currentTheme
+
+            currentLang = nextLang
+            currentTheme = nextTheme
+
+            getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_LANG, currentLang)
+                .putString(KEY_THEME, currentTheme)
+                .apply()
+
+            if (themeChanged) {
+                runOnUiThread { applyNativeTheme(currentTheme) }
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#060b14"))
-        }
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        currentLang = prefs.getString(KEY_LANG, "bn").let { if (it == "en" || it == "bn") it else "bn" }
+        currentTheme = prefs.getString(KEY_THEME, "dark").let { if (it == "light" || it == "dark") it else "dark" }
+
+        webView = WebView(this)
         setContentView(webView)
+        applyNativeTheme(currentTheme)
 
         val cookieManager = CookieManager.getInstance()
         cookieManager.setAcceptCookie(true)
@@ -73,6 +114,15 @@ class MainActivity : AppCompatActivity() {
             builtInZoomControls = false
             displayZoomControls = false
             mediaPlaybackRequiresUserGesture = false
+
+            // Let the website's own Light/Dark toggle control rendering without
+            // Android system dark mode overriding or inverting the page palette.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                isAlgorithmicDarkeningAllowed = false
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                @Suppress("DEPRECATION")
+                forceDark = WebSettings.FORCE_DARK_OFF
+            }
         }
 
         // Identify this WebView to the site so the official APK download UI
@@ -80,13 +130,20 @@ class MainActivity : AppCompatActivity() {
         webView.settings.userAgentString =
             (webView.settings.userAgentString.orEmpty() + " GetModDeviceApp").trim()
 
+        webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         webView.webChromeClient = WebChromeClient()
 
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
-                // Safe in-app flag (in addition to the User-Agent token).
-                view?.evaluateJavascript("window.__IS_GETMODDEVICE_APK__ = true;", null)
+                val safeLang = if (currentLang == "en") "en" else "bn"
+                val safeTheme = if (currentTheme == "light") "light" else "dark"
+                view?.evaluateJavascript(
+                    "window.__IS_GETMODDEVICE_APK__ = true;" +
+                        "window.__GMD_NATIVE_LANG__ = '$safeLang';" +
+                        "window.__GMD_NATIVE_THEME__ = '$safeTheme';",
+                    null
+                )
             }
 
             override fun shouldOverrideUrlLoading(
@@ -144,6 +201,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun applyNativeTheme(theme: String) {
+        val isLight = theme == "light"
+        val bgColor = Color.parseColor(if (isLight) "#f3f7fd" else "#060b14")
+        if (::webView.isInitialized) {
+            webView.setBackgroundColor(bgColor)
+        }
+        window.decorView.setBackgroundColor(bgColor)
+        window.statusBarColor = bgColor
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            window.navigationBarColor = bgColor
+        }
+        val insets = WindowCompat.getInsetsController(window, window.decorView)
+        insets.isAppearanceLightStatusBars = isLight
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            insets.isAppearanceLightNavigationBars = isLight
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyNativeTheme(currentTheme)
+    }
+
+    private fun msg(bn: String, en: String): String = if (currentLang == "en") en else bn
+
     private fun isReleaseApkUrl(uri: Uri): Boolean {
         val host = uri.host.orEmpty()
         val path = uri.path.orEmpty()
@@ -174,7 +257,11 @@ class MainActivity : AppCompatActivity() {
                 arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
                 REQUEST_WRITE_STORAGE
             )
-            Toast.makeText(this, "ডাউনলোডের জন্য স্টোরেজ অনুমতি চেয়ে নিচ্ছি...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                msg("ডাউনলোডের জন্য স্টোরেজ অনুমতি চেয়ে নিচ্ছি...", "Requesting storage permission for download..."),
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
         enqueueDownload(url, userAgent, contentDisposition, mimeType)
@@ -193,7 +280,11 @@ class MainActivity : AppCompatActivity() {
         if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             enqueueDownload(pending.url, pending.userAgent, pending.contentDisposition, pending.mimeType)
         } else {
-            Toast.makeText(this, "অনুমতি না দেওয়ায় ব্রাউজারে খোলা হচ্ছে...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                msg("অনুমতি না দেওয়ায় ব্রাউজারে খোলা হচ্ছে...", "Permission denied, opening in browser..."),
+                Toast.LENGTH_SHORT
+            ).show()
             openInBrowser(pending.url)
         }
     }
@@ -219,7 +310,7 @@ class MainActivity : AppCompatActivity() {
                 setMimeType(mimeType ?: "application/vnd.android.package-archive")
                 if (!userAgent.isNullOrBlank()) addRequestHeader("User-Agent", userAgent)
                 setTitle(fileName)
-                setDescription("Downloading via GETMODDEVICE")
+                setDescription(msg("GETMODDEVICE দিয়ে ডাউনলোড হচ্ছে", "Downloading via GETMODDEVICE"))
                 setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 // Android 10+ (scoped storage): DownloadManager writes to the
                 // public Downloads collection without WRITE_EXTERNAL_STORAGE.
@@ -227,7 +318,11 @@ class MainActivity : AppCompatActivity() {
             }
             val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
             dm.enqueue(request)
-            Toast.makeText(this, "ডাউনলোড শুরু হয়েছে...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                msg("ডাউনলোড শুরু হয়েছে...", "Download started..."),
+                Toast.LENGTH_SHORT
+            ).show()
         } catch (_: Exception) {
             // MediaStore fallback for Android 10+; browser fallback below.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && url.equals(releaseApkUrl, ignoreCase = true)) {
@@ -255,11 +350,19 @@ class MainActivity : AppCompatActivity() {
                 val done = ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }
                 resolver.update(uri, done, null, null)
                 runOnUiThread {
-                    Toast.makeText(this, "ডাউনলোড সম্পন্ন — Downloads ফোল্ডারে সংরক্ষিত।", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        msg("ডাউনলোড সম্পন্ন — Downloads ফোল্ডারে সংরক্ষিত।", "Download complete — saved to Downloads folder."),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             } catch (_: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "ডাউনলোড ব্যর্থ, ব্রাউজারে খোলা হচ্ছে...", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        msg("ডাউনলোড ব্যর্থ, ব্রাউজারে খোলা হচ্ছে...", "Download failed, opening in browser..."),
+                        Toast.LENGTH_SHORT
+                    ).show()
                     openInBrowser(url)
                 }
             }
@@ -270,7 +373,11 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (_: Exception) {
-            Toast.makeText(this, "ডাউনলোড লিংক খোলা যায়নি", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                msg("ডাউনলোড লিংক খোলা যায়নি", "Could not open download link"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
