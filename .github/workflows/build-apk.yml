@@ -5,6 +5,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,9 +51,27 @@ jobs:
           echo "APK path: $APK"
           ls -lh "$APK"
           stat -c 'APK size: %s bytes' "$APK"
+          cp "$APK" app/build/outputs/apk/debug/GETMODDEVICE.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: getmoddevice-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish GitHub Release with direct APK asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0"
+          APK="app/build/outputs/apk/debug/GETMODDEVICE.apk"
+          TITLE="GETMODDEVICE v1.0"
+          NOTES="GETMODDEVICE অফিসিয়াল অ্যাপ — সরাসরি APK ডাউনলোড। লাইভ সাইট: https://getmoddevice.github.io/getmoddevice-site/"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$APK" --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
+          gh release view "$TAG" --json tagName,name,assets,url

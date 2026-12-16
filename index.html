@@ -204,6 +204,31 @@
     .dev-credit-handle{margin-top:8px; color:#7ee8ff; font-size:1rem; font-weight:500;}
     .dev-credit-bio{margin:18px 0 0; color:var(--muted); line-height:1.95; max-width:720px; font-size:.98rem;}
     .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;}
+    /* Official APK download */
+    .official-app-card{
+      display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+      margin-bottom:20px; padding:18px 22px; border-radius:22px;
+      background:linear-gradient(135deg, rgba(0,210,255,.12), rgba(0,114,255,.08)), var(--card);
+      border:1px solid rgba(0,210,255,.28); box-shadow:0 14px 40px rgba(0,114,255,.12);
+    }
+    .official-app-main{display:flex; align-items:center; gap:16px; min-width:0}
+    .official-app-card .app-icon{width:56px;height:56px;border-radius:16px;font-size:1.8rem;flex:0 0 auto}
+    .official-app-card h3{margin:0 0 6px; font-size:1.12rem}
+    .official-app-card p{margin:0; color:var(--muted); font-size:.9rem; line-height:1.7}
+    .dl-icon{
+      width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font-size:2.4rem;
+      margin:0 auto 16px; background:linear-gradient(145deg, rgba(0,210,255,.2), rgba(0,114,255,.12));
+      border:1px solid rgba(0,210,255,.24);
+    }
+    .dl-title{margin:0 0 8px; text-align:center; font-size:1.35rem}
+    .dl-desc{margin:0 0 18px; color:var(--muted); text-align:center; line-height:1.85; font-size:.92rem}
+    .dl-info{margin:0 0 20px; border:1px solid rgba(255,255,255,.09); border-radius:16px; overflow:hidden}
+    .dl-info div{display:flex; justify-content:space-between; gap:16px; padding:11px 16px; font-size:.9rem}
+    .dl-info div + div{border-top:1px solid rgba(255,255,255,.07)}
+    .dl-info dt{color:var(--muted)}
+    .dl-info dd{margin:0; color:var(--text); font-weight:600; text-align:right}
+    .dl-actions{display:flex; gap:10px; flex-wrap:wrap}
+    .dl-actions .btn{flex:1; justify-content:center}
     /* Sections */
     .section{padding:34px 0}
     .section-head{
@@ -459,6 +484,7 @@
       .admin-bar{align-items:flex-start}
       .btn{width:100%; justify-content:center}
       .hero-actions .btn{width:auto}
+      .official-app-card .btn{width:auto}
       .card-actions{flex-direction:column}
       .post-footer .icon-btn{flex:1; justify-content:center}
       .dev-credit-body{padding:22px 18px;}
@@ -466,6 +492,7 @@
     }
     @media (max-width: 420px){
       .hero-actions .btn{width:100%}
+      .official-app-card .btn{width:100%}
       .stat{min-width:calc(50% - 8px); flex:1}
       .brand-sub{display:none}
     }
@@ -530,6 +557,10 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
             যোগাযোগ করুন
           </a>
+          <button class="btn btn-primary" type="button" onclick="openDownloadPermission()" aria-label="GETMODDEVICE অফিসিয়াল অ্যাপ APK ডাউনলোড">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)
+          </button>
         </div>
         <div class="hero-stats">
           <div class="stat">
@@ -591,6 +622,20 @@
           <p class="section-desc">GETMODDEVICE থেকে প্রকাশিত অ্যাপগুলো এখান থেকে খুঁজুন, বিস্তারিত দেখুন এবং সরাসরি APK ডাউনলোড করুন।</p>
         </div>
         <div id="appsCountLabel" style="color:var(--muted); font-size:.9rem"></div>
+      </div>
+
+      <div class="official-app-card">
+        <div class="official-app-main">
+          <div class="app-icon">📱</div>
+          <div>
+            <h3>GETMODDEVICE অফিসিয়াল অ্যাপ</h3>
+            <p>v1.0 • আনুমানিক 3.4 MB • সোর্স: GitHub Releases — সরাসরি WebView অ্যাপ হিসেবে সাইটটি ব্যবহার করুন।</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" onclick="openDownloadPermission()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          APK ডাউনলোড
+        </button>
       </div>
 
       <div class="panel">
@@ -793,6 +838,31 @@
     </div>
   </div>
 
+  <!-- DOWNLOAD PERMISSION MODAL -->
+  <div class="modal" id="downloadModal" aria-hidden="true" role="dialog" aria-label="ডাউনলোডের অনুমতি">
+    <div class="modal-card" style="width:min(520px,100%)">
+      <div class="modal-head">
+        <h3>ডাউনলোডের অনুমতি</h3>
+        <button class="close-btn" onclick="closeDownloadPermission()" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="dl-icon">📱</div>
+        <h4 class="dl-title">GETMODDEVICE</h4>
+        <p class="dl-desc">আপনি GETMODDEVICE অফিসিয়াল অ্যাপের APK ফাইল ডাউনলোড করতে যাচ্ছেন। নিচের তথ্য যাচাই করে অনুমতি দিন।</p>
+        <dl class="dl-info">
+          <div><dt>অ্যাপ</dt><dd>GETMODDEVICE</dd></div>
+          <div><dt>ভার্সন</dt><dd>v1.0</dd></div>
+          <div><dt>আনুমানিক সাইজ</dt><dd>~3.4 MB</dd></div>
+          <div><dt>সোর্স</dt><dd>GitHub Releases</dd></div>
+        </dl>
+        <div class="dl-actions">
+          <button class="btn btn-primary" type="button" onclick="confirmOfficialDownload()">ডাউনলোডের অনুমতি দিন (Allow &amp; Download)</button>
+          <button class="btn btn-ghost" type="button" onclick="closeDownloadPermission()">বাতিল করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ADMIN MODAL -->
   <div class="modal" id="adminModal" aria-hidden="true" role="dialog" aria-label="অ্যাডমিন প্যানেল">
     <div class="modal-card" style="width:min(1080px,100%)">
@@ -937,12 +1007,26 @@
     const ADMIN_HASH = 'c56dc903b395372c413b0f05d06c98b90c91e7057f2336d861688bb82cf48652'; // sha256 of admin pass
     const ADMIN_SESSION_KEY = 'gmd_admin_session_v1';
     const LIKE_KEY = 'gmd_likes_v1';
+    const RELEASE_APK_URL = 'https://github.com/getmoddevice/getmoddevice-site/releases/latest/download/GETMODDEVICE.apk';
+    const OFFICIAL_APP = {
+      id: 'getmoddevice-official',
+      name: 'GETMODDEVICE',
+      category: 'utility',
+      version: 'v1.0',
+      size: '~3.4 MB',
+      icon: '',
+      download: RELEASE_APK_URL,
+      official: true,
+      desc: 'GETMODDEVICE অফিসিয়াল WebView অ্যাপ — সাইটের সব ফিচার (অ্যাপ শোকেস, সোশ্যাল হাব, অ্যাডমিন প্যানেল) সরাসরি অ্যান্ড্রয়েড অ্যাপের ভেতরে। GitHub Releases থেকে সরাসরি APK।',
+      createdAt: '2026-12-16T00:00:00.000Z'
+    };
 
     // ==========================
     // DEFAULT SEED (shown if cloud is empty/unavailable)
     // ==========================
     const DEFAULT_DATA = {
       apps: [
+        { ...OFFICIAL_APP },
         {
           id: 'seed-app-1',
           name: 'Bondhu AI',
@@ -1117,19 +1201,24 @@
     }
     function normalizeStore(data) {
       const d = data && typeof data === 'object' ? data : {};
+      const apps = Array.isArray(d.apps) ? d.apps.slice() : [];
+      // The official GETMODDEVICE app is always present in the public list.
+      if (!apps.some(a => a && a.id === OFFICIAL_APP.id)) apps.unshift({ ...OFFICIAL_APP });
       return {
-        apps: Array.isArray(d.apps) ? d.apps : [],
+        apps: apps,
         posts: Array.isArray(d.posts) ? d.posts : [],
         meta: (d.meta && typeof d.meta === 'object') ? d.meta : { owner: 'techjubair', updatedAt: '' }
       };
     }
     function mergedData(remote) {
-      const r = normalizeStore(remote);
       // If remote has data, use it. If remote is empty, seed defaults.
-      if (r.apps.length === 0 && r.posts.length === 0) {
+      // Check raw arrays: normalizeStore always injects the official app.
+      const rawApps = remote && Array.isArray(remote.apps) ? remote.apps : [];
+      const rawPosts = remote && Array.isArray(remote.posts) ? remote.posts : [];
+      if (rawApps.length === 0 && rawPosts.length === 0) {
         return normalizeStore(DEFAULT_DATA);
       }
-      return r;
+      return normalizeStore(remote);
     }
     // ==========================
     // DATA LAYER
@@ -1234,9 +1323,11 @@
           '</div>' +
           '<div class="card-actions">' +
             '<button class="btn btn-outline btn-sm" onclick="openAppDetail(\'' + esc(app.id) + '\')">বিস্তারিত দেখুন</button>' +
-            (download
-              ? '<a class="btn btn-primary btn-sm" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>ডাউনলোড APK</a>'
-              : '<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
+            (app.official || download === RELEASE_APK_URL
+              ? '<button class="btn btn-primary btn-sm" type="button" onclick="openDownloadPermission()">ডাউনলোড APK</button>'
+              : download
+                ? '<a class="btn btn-primary btn-sm" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>ডাউনলোড APK</a>'
+                : '<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
           '</div>' +
         '</article>';
       }).join('');
@@ -1330,11 +1421,15 @@
             '</div>' +
             '<p class="detail-desc">' + esc(app.desc || 'কোনো বিবরণ নেই।') + '</p>' +
             '<div class="detail-actions">' +
-              (download
-                ? '<a class="btn btn-primary" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>' +
+              (app.official || download === RELEASE_APK_URL
+                ? '<button class="btn btn-primary" type="button" onclick="openDownloadPermission()">' +
                     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
-                    'ডাউনলোড APK</a>'
-                : '<button class="btn btn-primary" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
+                    'ডাউনলোড APK</button>'
+                : download
+                  ? '<a class="btn btn-primary" href="' + esc(download) + '" target="_blank" rel="noopener noreferrer" download>' +
+                      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>' +
+                      'ডাউনলোড APK</a>'
+                  : '<button class="btn btn-primary" disabled style="opacity:.55;cursor:not-allowed">ডাউনলোড লিংক নেই</button>') +
               '<button class="btn btn-ghost" onclick="shareApp(\'' + esc(app.id) + '\')">শেয়ার করুন</button>' +
             '</div>' +
           '</div>' +
@@ -1343,6 +1438,27 @@
     };
 
     window.closeAppModal = function () { closeModal('appModal'); };
+
+    // ==========================
+    // OFFICIAL APK DOWNLOAD PERMISSION
+    // ==========================
+    window.openDownloadPermission = function () { openModal('downloadModal'); };
+    window.closeDownloadPermission = function () { closeModal('downloadModal'); };
+    window.confirmOfficialDownload = function () {
+      closeModal('downloadModal');
+      showToast('ডাউনলোড শুরু হয়েছে...');
+      try {
+        const a = document.createElement('a');
+        a.href = RELEASE_APK_URL;
+        a.download = 'GETMODDEVICE.apk';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) {
+        window.location.href = RELEASE_APK_URL;
+      }
+    };
 
     window.shareApp = async function (appId) {
       const app = store.apps.find(a => a.id === appId);
