@@ -75,9 +75,20 @@ class MainActivity : AppCompatActivity() {
             mediaPlaybackRequiresUserGesture = false
         }
 
+        // Identify this WebView to the site so the official APK download UI
+        // can be hidden for users who already run the native app.
+        webView.settings.userAgentString =
+            (webView.settings.userAgentString.orEmpty() + " GetModDeviceApp").trim()
+
         webView.webChromeClient = WebChromeClient()
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                // Safe in-app flag (in addition to the User-Agent token).
+                view?.evaluateJavascript("window.__IS_GETMODDEVICE_APK__ = true;", null)
+            }
+
             override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?
