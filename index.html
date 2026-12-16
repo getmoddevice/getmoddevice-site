@@ -1601,8 +1601,16 @@
       const ok = await loadStore();
       renderAll();
 
-      if (usingFallback && !ok) {
-        // Quiet fallback: show small console note; UI still works
+      // If cloud is empty (first run) but reachable, seed it with defaults so admin/persistence works.
+      if (ok && usingFallback) {
+        try {
+          await saveStore();
+          usingFallback = false;
+          console.info('GETMODDEVICE: default content seeded to cloud store.');
+        } catch (e) {
+          console.info('GETMODDEVICE: cloud seed skipped (will use local/default):', e && e.message ? e.message : e);
+        }
+      } else if (!ok) {
         console.info('GETMODDEVICE: cloud store unavailable, showing cached/default content.');
       }
     }
