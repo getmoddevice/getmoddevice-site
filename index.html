@@ -669,7 +669,7 @@
   <nav class="nav">
     <div class="nav-inner">
       <a class="brand" href="#home" aria-label="GETMODDEVICE হোম" data-i18n-aria="brand_home">
-        <div class="brand-mark"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো"></div>
+        <div class="brand-mark"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো" data-i18n-alt="brand_logo_alt"></div>
         <div style="min-width:0">
           <div class="brand-name"><span>GETMOD</span>DEVICE</div>
           <div class="brand-sub">Md Jubair (@techjubair)</div>
@@ -684,7 +684,7 @@
       </div>
       <div class="nav-links" aria-label="প্রধান নেভিগেশন" data-i18n-aria="nav_aria">
         <a href="#apps" data-i18n="nav_apps">অ্যাপস</a>
-        <a href="#projects">প্রজেক্ট</a>
+        <a href="#projects" data-i18n="nav_projects">প্রকল্প</a>
         <a href="#posts" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
         <a href="#contact" data-i18n="nav_contact">যোগাযোগ</a>
         <button class="btn-admin" id="adminNavBtn" onclick="openAdmin()" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
@@ -695,7 +695,7 @@
     </div>
     <div class="container mobile-menu" id="mobileMenu">
       <a href="#apps" onclick="closeMobileMenu()" data-i18n="nav_apps">অ্যাপস</a>
-      <a href="#projects" onclick="closeMobileMenu()">প্রজেক্ট</a>
+      <a href="#projects" onclick="closeMobileMenu()" data-i18n="nav_projects">প্রকল্প</a>
       <a href="#posts" onclick="closeMobileMenu()" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
       <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">যোগাযোগ</a>
       <button class="btn-admin" onclick="closeMobileMenu(); openAdmin();" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
@@ -749,7 +749,7 @@
       <aside class="profile-card" aria-label="প্রোফাইল কার্ড" data-i18n-aria="profile_aria">
         <div class="avatar-wrap">
           <div class="avatar">
-            <img src="assets/md-jubair.png" alt="Md Jubair (@techjubair) — Developer Credit" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='MJ';" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
+            <img src="assets/md-jubair.png" alt="Md Jubair (@techjubair) — Developer Credit" data-i18n-alt="dev_photo_alt" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='MJ';" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
           </div>
           <div>
             <p class="profile-name">Md Jubair</p>
@@ -1220,8 +1220,8 @@
     const THEME_KEY = 'gmd_theme_v1';
     const I18N = {
       bn: {
-        meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) এর অফিসিয়াল পোর্টফোলিও। Android ও AI ডেভেলপমেন্ট, অ্যাপ ডাউনলোড এবং সোশ্যাল আপডেট।',
-        nav_apps:'অ্যাপস', nav_posts:'সোশ্যাল পোস্ট', nav_contact:'যোগাযোগ', nav_admin:'অ্যাডমিন প্যানেল', nav_aria:'প্রধান নেভিগেশন', nav_menu:'মেনু খুলুন', brand_home:'GETMODDEVICE হোম',
+        meta_title:'GETMODDEVICE — Md Jubair (@techjubair)', meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) এর অফিসিয়াল পোর্টফোলিও। Android অ্যাপ, সফটওয়্যার ও প্রকল্পের খবর।',
+        nav_apps:'অ্যাপস', nav_projects:'প্রকল্প', nav_posts:'সোশ্যাল পোস্ট', nav_contact:'যোগাযোগ', nav_admin:'অ্যাডমিন প্যানেল', nav_aria:'প্রধান নেভিগেশন', nav_menu:'মেনু খুলুন', brand_home:'GETMODDEVICE হোম',
         hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'হ্যালো, আমি ', hero_line:'আমি বানাই স্মার্ট Android ও AI সল্যুশন।',
         hero_desc:'GETMODDEVICE হলো আমার অফিসিয়াল ডেভেলপার স্পেস। এখানে আমি আমার তৈরি অ্যাপ, টুলস, প্রজেক্ট আপডেট এবং সোশ্যাল মিডিয়া পোস্ট শেয়ার করি। Kotlin, Jetpack Compose এবং AI টেকনোলজি দিয়ে আমি এমন প্রোডাক্ট বানাতে চাই যা দ্রুত, কাজের এবং ব্যবহার করা সহজ।',
         hero_view_apps:'অ্যাপস দেখুন', hero_contact:'যোগাযোগ করুন', hero_download:'GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)',
@@ -1240,8 +1240,8 @@
         modal_detail_aria:'অ্যাপের বিস্তারিত', modal_detail_title:'অ্যাপের বিস্তারিত', modal_close:'বন্ধ করুন',
         dl_aria:'ডাউনলোডের অনুমতি', dl_title:'ডাউনলোডের অনুমতি', dl_desc:'আপনি GETMODDEVICE অফিসিয়াল অ্যাপের APK ফাইল ডাউনলোড করতে যাচ্ছেন। নিচের তথ্য যাচাই করে অনুমতি দিন।', dl_app:'অ্যাপ', dl_version:'ভার্সন', dl_size:'আনুমানিক সাইজ', dl_source:'সোর্স', dl_allow:'ডাউনলোডের অনুমতি দিন (Allow & Download)', dl_cancel:'বাতিল করুন', toast_download:'ডাউনলোড শুরু হয়েছে...',
         admin_aria:'অ্যাডমিন প্যানেল', admin_title:'অ্যাডমিন প্যানেল', admin_login_title:'অ্যাডমিন লগইন', admin_login_desc:'শুধুমাত্র Md Jubair (GETMODDEVICE) এই প্যানেল থেকে অ্যাপ ও সোশ্যাল পোস্ট প্রকাশ/মুছতে পারবেন।', admin_pass:'অ্যাডমিন পাসওয়ার্ড', admin_pass_ph:'পাসওয়ার্ড লিখুন', admin_login_btn:'লগইন করুন', admin_note:'নোট:', admin_note_desc:'এটি একটি স্ট্যাটিক সাইটের ক্লায়েন্ট-সাইড অ্যাডমিন গেট। পাবলিক কন্টেন্ট cloud store-এ সংরক্ষিত হয়।', admin_ok:'লগইন সফল', admin_ok_desc:'আপনি এখন অ্যাপ ও সোশ্যাল পোস্ট ম্যানেজ করতে পারবেন।', admin_refresh:'রিফ্রেশ ডেটা', admin_logout:'লগআউট',
-        admin_add_app:'নতুন অ্যাপ যোগ করুন', admin_add_app_desc:'অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।', f_name:'অ্যাপের নাম *', f_name_ph:'যেমন: Bondhu AI', f_cat:'ক্যাটাগরি *', f_version:'ভার্সন', f_version_ph:'যেমন: v1.0.0', f_size:'ফাইল সাইজ', f_size_ph:'যেমন: 12 MB', f_icon:'আইকন/ইমেজ URL (ঐচ্ছিক)', f_download:'APK ডাউনলোড লিংক *', f_desc:'অ্যাপের বিবরণ *', f_desc_ph:'অ্যাপটি কী করে, মূল ফিচার কী কী...', f_publish_app:'অ্যাপ প্রকাশ করুন', admin_published_apps:'পাবলিশ করা অ্যাপস',
-        admin_add_post:'নতুন সোশ্যাল পোস্ট যোগ করুন', admin_add_post_desc:'আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।', f_platform:'প্ল্যাটফর্ম *', f_date:'তারিখ', f_title:'পোস্ট টাইটেল *', f_title_ph:'পোস্টের শিরোনাম', f_content:'পোস্ট কনটেন্ট *', f_content_ph:'পোস্টের বিবরণ/ক্যাপশন...', f_image:'প্রিভিউ ইমেজ URL (ঐচ্ছিক)', f_link:'মূল পোস্ট লিংক *', f_publish_post:'পোস্ট প্রকাশ করুন', admin_published_posts:'পাবলিশ করা পোস্ট', admin_delete:'মুছুন',
+        admin_add_app:'নতুন অ্যাপ যোগ করুন', admin_add_app_desc:'অ্যাপের তথ্য দিলে সেটি GETMODDEVICE স্টোরে দেখাবে।', f_name:'অ্যাপের নাম *', f_name_ph:'যেমন: Bondhu AI', f_cat:'ক্যাটাগরি *', f_version:'ভার্সন', f_version_ph:'যেমন: v1.0.0', f_size:'ফাইল সাইজ', f_size_ph:'যেমন: 12 MB', f_icon:'আইকন/ইমেজ URL (ঐচ্ছিক)', f_download:'APK ডাউনলোড লিংক *', f_desc:'বাংলা বিবরণ *', f_desc_ph:'অ্যাপটি কী করে, মূল ফিচার কী কী...', f_desc_en:'ইংরেজি বিবরণ (ঐচ্ছিক)', f_desc_en_ph:'Describe the app in English...', f_publish_app:'অ্যাপ প্রকাশ করুন', admin_published_apps:'পাবলিশ করা অ্যাপস',
+        admin_add_post:'নতুন সোশ্যাল পোস্ট যোগ করুন', admin_add_post_desc:'আপনার Telegram/Facebook/YouTube/GitHub পোস্টের আপডেট এখানে দিন।', f_platform:'প্ল্যাটফর্ম *', f_date:'তারিখ', f_title:'বাংলা শিরোনাম *', f_title_ph:'পোস্টের শিরোনাম', f_title_en:'ইংরেজি শিরোনাম (ঐচ্ছিক)', f_title_en_ph:'Post title in English', f_content:'বাংলা বিবরণ *', f_content_ph:'পোস্টের বিবরণ/ক্যাপশন...', f_content_en:'ইংরেজি বিবরণ (ঐচ্ছিক)', f_content_en_ph:'Post details/caption in English...', f_image:'প্রিভিউ ইমেজ URL (ঐচ্ছিক)', f_link:'মূল পোস্ট লিংক *', f_publish_post:'পোস্ট প্রকাশ করুন', admin_published_posts:'পাবলিশ করা পোস্ট', admin_delete:'মুছুন',
         project_kicker:'প্রজেক্ট ডিরেক্টরি', project_title:'GETMODDEVICE-এর সব প্রজেক্ট', project_desc:'Android অ্যাপ, ওয়েবসাইট ও চলমান উন্নয়ন—প্রতিটি প্রকল্পের অবস্থা এবং কার্যকর লিংক এখানে দেওয়া হয়েছে।', project_search:'প্রকল্পের নাম বা বিবরণ লিখে খুঁজুন...', project_aria:'প্রকল্পের বিভাগ', project_all:'সব', project_android:'Android', project_web:'Web', project_studio:'Studio', project_nexus_desc:'Kotlin ও Android-এর নিজস্ব প্রযুক্তিতে তৈরি ভিডিও প্লেয়ার প্রকল্প।', project_devforge_desc:'২৬টির বেশি native tool-সহ ইন্টারনেট ছাড়াও ব্যবহারযোগ্য Android ডেভেলপার অ্যাপ।', project_gemini_desc:'PWA সুবিধাসহ Gemini chat web application।', project_nova_desc:'Puter.js-ভিত্তিক chat web application।', project_motion_desc:'ভিডিও ও ডিজিটাল কনটেন্ট তৈরির PWA এবং Native Android studio।', project_voice_desc:'Web ও Android-এর জন্য voice cloning এবং speech audio studio।', project_bondhu_desc:'বাংলা-কেন্দ্রিক chatbot; voice ও image analysis সুবিধা নিয়ে কাজ চলছে।', project_dynamic_desc:'Android-এর জন্য Dynamic Island-ধাঁচের interactive interface project।', project_omni_desc:'Offline ML Kit, floating translator, clipboard manager ও OCR-সহ Android অনুবাদ অ্যাপ।', project_omniweb_desc:'OmniTranslate ecosystem-এর web-based translation project।', project_devweaver_desc:'Web ও mobile app তৈরির developer platform।', project_site_desc:'GETMODDEVICE-এর portfolio, app store ও social hub website।', project_private:'ব্যক্তিগত প্রকল্প · উন্নয়নাধীন', project_live:'লাইভ ওয়েবসাইট', project_apk:'APK ডাউনলোড ↓', project_unavailable:'ডাউনলোড লিংক প্রস্তুত নয় · উন্নয়নাধীন', project_empty:'কোনো প্রকল্প পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।', project_count:'১২টি প্রকল্প',
         theme_light:'Light', theme_dark:'Dark', theme_to_light:'Light mode তে যান', theme_to_dark:'Dark mode এ যান', lang_changed:'ভাষা পরিবর্তন হয়েছে।',
         apps_count:'{n}টি অ্যাপ দেখানো হচ্ছে', posts_count:'{n}টি পোস্ট দেখানো হচ্ছে',
@@ -1257,8 +1257,8 @@
         official_card_desc:'GETMODDEVICE অফিসিয়াল WebView অ্যাপ — সাইটের সব ফিচার (অ্যাপ শোকেস, সোশ্যাল হাব, অ্যাডমিন প্যানেল) সরাসরি অ্যান্ড্রয়েড অ্যাপের ভেতরে। GitHub Releases থেকে সরাসরি APK।'
       },
       en: {
-        meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) official portfolio. Android & AI development, app downloads and social updates.',
-        nav_apps:'Apps', nav_posts:'Social Posts', nav_contact:'Contact', nav_admin:'Admin Panel', nav_aria:'Main navigation', nav_menu:'Open menu', brand_home:'GETMODDEVICE home',
+        meta_title:'GETMODDEVICE — Md Jubair (@techjubair)', meta_desc:'GETMODDEVICE — the official portfolio of Md Jubair (@techjubair), featuring Android apps, software and project updates.',
+        nav_apps:'Apps', nav_projects:'Projects', nav_posts:'Social Posts', nav_contact:'Contact', nav_admin:'Admin Panel', nav_aria:'Main navigation', nav_menu:'Open menu', brand_home:'GETMODDEVICE home',
         hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'Hello, I am ', hero_line:'I build smart Android & AI solutions.',
         hero_desc:'GETMODDEVICE is my official developer space. Here I share the apps, tools, project updates and social posts I create. I use Kotlin, Jetpack Compose and AI technologies to build products that are fast, useful and easy to use.',
         hero_view_apps:'Explore Apps', hero_contact:'Contact Me', hero_download:'GETMODDEVICE Official App (Download APK)',
@@ -1277,8 +1277,8 @@
         modal_detail_aria:'App details', modal_detail_title:'App Details', modal_close:'Close',
         dl_aria:'Download permission', dl_title:'Download Permission', dl_desc:'You are about to download the GETMODDEVICE official APK. Verify the details below and allow the download.', dl_app:'App', dl_version:'Version', dl_size:'Approx. size', dl_source:'Source', dl_allow:'Allow & Download', dl_cancel:'Cancel', toast_download:'Download started...',
         admin_aria:'Admin panel', admin_title:'Admin Panel', admin_login_title:'Admin Login', admin_login_desc:'Only Md Jubair (GETMODDEVICE) can publish or delete apps and social posts from this panel.', admin_pass:'Admin password', admin_pass_ph:'Enter password', admin_login_btn:'Log In', admin_note:'Note:', admin_note_desc:'This is a client-side admin gate for a static site. Public content is stored in the cloud store.', admin_ok:'Login successful', admin_ok_desc:'You can now manage apps and social posts.', admin_refresh:'Refresh Data', admin_logout:'Log Out',
-        admin_add_app:'Add a New App', admin_add_app_desc:'App details you enter will appear in the GETMODDEVICE store.', f_name:'App name *', f_name_ph:'e.g. Bondhu AI', f_cat:'Category *', f_version:'Version', f_version_ph:'e.g. v1.0.0', f_size:'File size', f_size_ph:'e.g. 12 MB', f_icon:'Icon/image URL (optional)', f_download:'APK download link *', f_desc:'App description *', f_desc_ph:'What does the app do, key features...', f_publish_app:'Publish App', admin_published_apps:'Published Apps',
-        admin_add_post:'Add a New Social Post', admin_add_post_desc:'Enter updates from your Telegram/Facebook/YouTube/GitHub posts.', f_platform:'Platform *', f_date:'Date', f_title:'Post title *', f_title_ph:'Post title', f_content:'Post content *', f_content_ph:'Post details/caption...', f_image:'Preview image URL (optional)', f_link:'Original post link *', f_publish_post:'Publish Post', admin_published_posts:'Published Posts', admin_delete:'Delete',
+        admin_add_app:'Add a New App', admin_add_app_desc:'App details you enter will appear in the GETMODDEVICE store.', f_name:'App name *', f_name_ph:'e.g. Bondhu AI', f_cat:'Category *', f_version:'Version', f_version_ph:'e.g. v1.0.0', f_size:'File size', f_size_ph:'e.g. 12 MB', f_icon:'Icon/image URL (optional)', f_download:'APK download link *', f_desc:'Bangla description *', f_desc_ph:'What does the app do, key features...', f_desc_en:'English description (optional)', f_desc_en_ph:'Describe the app in English...', f_publish_app:'Publish App', admin_published_apps:'Published Apps',
+        admin_add_post:'Add a New Social Post', admin_add_post_desc:'Enter updates from your Telegram/Facebook/YouTube/GitHub posts.', f_platform:'Platform *', f_date:'Date', f_title:'Bangla title *', f_title_ph:'Post title', f_title_en:'English title (optional)', f_title_en_ph:'Post title in English', f_content:'Bangla content *', f_content_ph:'Post details/caption...', f_content_en:'English content (optional)', f_content_en_ph:'Post details/caption in English...', f_image:'Preview image URL (optional)', f_link:'Original post link *', f_publish_post:'Publish Post', admin_published_posts:'Published Posts', admin_delete:'Delete',
         project_kicker:'Project Directory', project_title:'All GETMODDEVICE Projects', project_desc:'Android apps, websites and work in progress—with each project status and available link clearly listed.', project_search:'Search by project name or description...', project_aria:'Project categories', project_all:'All', project_android:'Android', project_web:'Web', project_studio:'Studio', project_nexus_desc:'A video player built with Kotlin and native Android technologies.', project_devforge_desc:'An Android developer app with more than 26 native tools, designed to work offline.', project_gemini_desc:'A Gemini chat web application with PWA support.', project_nova_desc:'A chat web application built with Puter.js.', project_motion_desc:'A PWA and native Android studio for video and digital content creation.', project_voice_desc:'A voice cloning and speech audio studio for web and Android.', project_bondhu_desc:'A Bangla-focused chatbot with voice and image analysis features in development.', project_dynamic_desc:'An interactive Dynamic Island-style interface project for Android.', project_omni_desc:'An Android translation app with offline ML Kit, floating translation, clipboard tools and OCR.', project_omniweb_desc:'A web-based translation project in the OmniTranslate ecosystem.', project_devweaver_desc:'A developer platform for building web and mobile apps.', project_site_desc:'The GETMODDEVICE portfolio, app store and social hub website.', project_private:'Private project · In development', project_live:'Live website', project_apk:'Download APK ↓', project_unavailable:'Download link not ready · In development', project_empty:'No projects found. Try another search term.', project_count:'12 projects',
         theme_light:'Light', theme_dark:'Dark', theme_to_light:'Switch to Light mode', theme_to_dark:'Switch to Dark mode', lang_changed:'Language updated.',
         apps_count:'Showing {n} apps', posts_count:'Showing {n} posts',
