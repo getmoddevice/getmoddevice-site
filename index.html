@@ -794,7 +794,7 @@
 
       <div class="official-app-card" data-apk-only>
         <div class="official-app-main">
-          <div class="app-icon"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো"></div>
+          <div class="app-icon"><img src="assets/getmoddevice-logo.svg" alt="GETMODDEVICE লোগো" data-i18n-alt="brand_logo_alt"></div>
           <div>
             <h3 data-i18n="official_title">GETMODDEVICE অফিসিয়াল অ্যাপ</h3>
             <p data-i18n="official_desc">v1.0 • আনুমানিক 3.4 MB • সোর্স: GitHub Releases — সরাসরি WebView অ্যাপ হিসেবে সাইটটি ব্যবহার করুন।</p>
@@ -1137,7 +1137,11 @@
                 </div>
                 <div class="field full">
                   <label for="appDesc" data-i18n="f_desc">অ্যাপের বিবরণ *</label>
-                  <textarea id="appDesc" placeholder="অ্যাপটি কী করে, মূল ফিচার কী কী..." data-i18n-placeholder="f_desc_ph"></textarea>
+                  <textarea id="appDesc" placeholder="অ্যাপটির বাংলা বিবরণ লিখুন..." data-i18n-placeholder="f_desc_ph"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="appDescEn" data-i18n="f_desc_en">ইংরেজি বিবরণ (ঐচ্ছিক)</label>
+                  <textarea id="appDescEn" placeholder="Describe the app in English..." data-i18n-placeholder="f_desc_en_ph"></textarea>
                 </div>
               </div>
               <button class="btn btn-primary" onclick="publishApp()" style="width:100%; justify-content:center" data-i18n="f_publish_app">অ্যাপ প্রকাশ করুন</button>
@@ -1169,11 +1173,19 @@
                 </div>
                 <div class="field full">
                   <label for="postTitle" data-i18n="f_title">পোস্ট টাইটেল *</label>
-                  <input id="postTitle" type="text" placeholder="পোস্টের শিরোনাম" data-i18n-placeholder="f_title_ph">
+                  <input id="postTitle" type="text" placeholder="বাংলা শিরোনাম" data-i18n-placeholder="f_title_ph">
                 </div>
                 <div class="field full">
                   <label for="postContent" data-i18n="f_content">পোস্ট কনটেন্ট *</label>
-                  <textarea id="postContent" placeholder="পোস্টের বিবরণ/ক্যাপশন..." data-i18n-placeholder="f_content_ph"></textarea>
+                  <textarea id="postContent" placeholder="বাংলা বিবরণ/ক্যাপশন..." data-i18n-placeholder="f_content_ph"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="postTitleEn" data-i18n="f_title_en">ইংরেজি শিরোনাম (ঐচ্ছিক)</label>
+                  <input id="postTitleEn" type="text" placeholder="Post title in English" data-i18n-placeholder="f_title_en_ph">
+                </div>
+                <div class="field full">
+                  <label for="postContentEn" data-i18n="f_content_en">ইংরেজি বিবরণ (ঐচ্ছিক)</label>
+                  <textarea id="postContentEn" placeholder="Post details/caption in English..." data-i18n-placeholder="f_content_en_ph"></textarea>
                 </div>
                 <div class="field full">
                   <label for="postImage" data-i18n="f_image">প্রিভিউ ইমেজ URL (ঐচ্ছিক)</label>
@@ -1221,7 +1233,7 @@
     const I18N = {
       bn: {
         meta_title:'GETMODDEVICE — Md Jubair (@techjubair)', meta_desc:'GETMODDEVICE — Md Jubair (@techjubair) এর অফিসিয়াল পোর্টফোলিও। Android অ্যাপ, সফটওয়্যার ও প্রকল্পের খবর।',
-        nav_apps:'অ্যাপস', nav_projects:'প্রকল্প', nav_posts:'সোশ্যাল পোস্ট', nav_contact:'যোগাযোগ', nav_admin:'অ্যাডমিন প্যানেল', nav_aria:'প্রধান নেভিগেশন', nav_menu:'মেনু খুলুন', brand_home:'GETMODDEVICE হোম',
+        nav_apps:'অ্যাপস', nav_projects:'প্রকল্প', nav_posts:'সোশ্যাল পোস্ট', nav_contact:'যোগাযোগ', nav_admin:'অ্যাডমিন প্যানেল', nav_aria:'প্রধান নেভিগেশন', nav_menu:'মেনু খুলুন', brand_home:'GETMODDEVICE হোম', brand_logo_alt:'GETMODDEVICE লোগো', dev_photo_alt:'Md Jubair-এর ছবি',
         hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'হ্যালো, আমি ', hero_line:'আমি বানাই স্মার্ট Android ও AI সল্যুশন।',
         hero_desc:'GETMODDEVICE হলো আমার অফিসিয়াল ডেভেলপার স্পেস। এখানে আমি আমার তৈরি অ্যাপ, টুলস, প্রজেক্ট আপডেট এবং সোশ্যাল মিডিয়া পোস্ট শেয়ার করি। Kotlin, Jetpack Compose এবং AI টেকনোলজি দিয়ে আমি এমন প্রোডাক্ট বানাতে চাই যা দ্রুত, কাজের এবং ব্যবহার করা সহজ।',
         hero_view_apps:'অ্যাপস দেখুন', hero_contact:'যোগাযোগ করুন', hero_download:'GETMODDEVICE অফিসিয়াল অ্যাপ (APK ডাউনলোড)',
@@ -1258,7 +1270,7 @@
       },
       en: {
         meta_title:'GETMODDEVICE — Md Jubair (@techjubair)', meta_desc:'GETMODDEVICE — the official portfolio of Md Jubair (@techjubair), featuring Android apps, software and project updates.',
-        nav_apps:'Apps', nav_projects:'Projects', nav_posts:'Social Posts', nav_contact:'Contact', nav_admin:'Admin Panel', nav_aria:'Main navigation', nav_menu:'Open menu', brand_home:'GETMODDEVICE home',
+        nav_apps:'Apps', nav_projects:'Projects', nav_posts:'Social Posts', nav_contact:'Contact', nav_admin:'Admin Panel', nav_aria:'Main navigation', nav_menu:'Open menu', brand_home:'GETMODDEVICE home', brand_logo_alt:'GETMODDEVICE logo', dev_photo_alt:'Photo of Md Jubair',
         hero_eyebrow:'Android & AI Developer • Bangladesh', hero_hi:'Hello, I am ', hero_line:'I build smart Android & AI solutions.',
         hero_desc:'GETMODDEVICE is my official developer space. Here I share the apps, tools, project updates and social posts I create. I use Kotlin, Jetpack Compose and AI technologies to build products that are fast, useful and easy to use.',
         hero_view_apps:'Explore Apps', hero_contact:'Contact Me', hero_download:'GETMODDEVICE Official App (Download APK)',
@@ -1351,6 +1363,11 @@
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
       document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+      document.title = t('meta_title');
+      const ogTitle = document.querySelector('meta[property="og:title"]'); if (ogTitle) ogTitle.setAttribute('content', t('meta_title'));
+      const ogDescription = document.querySelector('meta[property="og:description"]'); if (ogDescription) ogDescription.setAttribute('content', t('meta_desc'));
       document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
       if (typeof window.applyProjectDirectoryFilters === 'function') window.applyProjectDirectoryFilters();
       const md = document.querySelector('meta[name="description"]');
