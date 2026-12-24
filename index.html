@@ -1833,7 +1833,7 @@
               '<span>' + t('version') + '<strong>' + esc(app.version || 'v1.0') + '</strong></span>' +
               '<span>' + t('size') + '<strong>' + esc(app.size || 'N/A') + '</strong></span>' +
             '</div>' +
-            '<p class="detail-desc">' + esc(app.official ? t('official_card_desc') : (app.desc || t('no_desc'))) + '</p>' +
+            '<p class="detail-desc">' + esc(app.official ? t('official_card_desc') : localizedAppDescription(app)) + '</p>' +
             '<div class="detail-actions">' +
               (app.official || download === RELEASE_APK_URL
                 ? '<button class="btn btn-primary" type="button" data-apk-only onclick="openDownloadPermission()">' +
