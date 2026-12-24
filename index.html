@@ -303,6 +303,32 @@
     .meta-row svg{width:14px;height:14px;color:#6fdfff}
     .card-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:auto}
     .card-actions .btn{flex:1 1 auto; justify-content:center}
+    /* Project directory */
+    .project-directory{padding-top:12px}
+    .project-directory-panel{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .project-directory-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .project-directory-search{flex:1 1 260px;min-width:0;padding:13px 15px;border-radius:14px;background:rgba(3,8,18,.55);border:1px solid rgba(255,255,255,.1);color:var(--text);outline:none}
+    .project-directory-search:focus{border-color:rgba(0,210,255,.55);box-shadow:0 0 0 4px rgba(0,210,255,.08)}
+    .project-directory-filters{display:flex;gap:8px;flex-wrap:wrap}
+    .project-filter{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--muted);font-size:.84rem;font-weight:600;transition:.2s}
+    .project-filter:hover,.project-filter.active{color:#9eeeff;border-color:rgba(0,210,255,.42);background:var(--grad-soft)}
+    .project-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .project-directory-card{min-width:0;display:flex;flex-direction:column;padding:20px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(16,25,46,.88),rgba(10,17,32,.94));transition:transform .2s,border-color .2s,box-shadow .2s}
+    .project-directory-card:hover{transform:translateY(-3px);border-color:rgba(0,210,255,.34);box-shadow:0 16px 34px rgba(0,0,0,.24)}
+    .project-directory-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .project-directory-logo{width:54px;height:54px;flex:0 0 54px;padding:5px;border-radius:15px;object-fit:contain;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .project-directory-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:rgba(0,210,255,.09);border:1px solid rgba(0,210,255,.16);color:#9eeeff;font-size:.72rem;font-weight:700;text-align:right}
+    .project-directory-status.private{background:rgba(255,196,87,.08);border-color:rgba(255,196,87,.18);color:#ffe3a3}
+    .project-directory-card h3{margin:0 0 7px;font-size:1.06rem;line-height:1.4}
+    .project-directory-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.75;flex:1}
+    .project-directory-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+    .project-directory-tags span{padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#9ab0ca;font-size:.72rem}
+    .project-directory-action{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:5px;color:#9eeeff;font-size:.86rem;font-weight:700}
+    .project-directory-action:hover{text-decoration:underline}
+    .project-directory-unavailable{color:var(--muted);font-size:.82rem;font-weight:600;margin-top:auto;padding-top:5px}
+    .project-directory-empty{display:none;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+    @media(max-width:1020px){.project-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:720px){.project-directory-panel{padding:15px}.project-directory-grid{grid-template-columns:1fr}.project-directory-tools{align-items:stretch}.project-directory-search{flex-basis:100%}}
     /* Posts */
     .posts-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
     .post-card{
@@ -658,6 +684,7 @@
       </div>
       <div class="nav-links" aria-label="প্রধান নেভিগেশন" data-i18n-aria="nav_aria">
         <a href="#apps" data-i18n="nav_apps">অ্যাপস</a>
+        <a href="#projects">প্রজেক্ট</a>
         <a href="#posts" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
         <a href="#contact" data-i18n="nav_contact">যোগাযোগ</a>
         <button class="btn-admin" id="adminNavBtn" onclick="openAdmin()" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
@@ -668,6 +695,7 @@
     </div>
     <div class="container mobile-menu" id="mobileMenu">
       <a href="#apps" onclick="closeMobileMenu()" data-i18n="nav_apps">অ্যাপস</a>
+      <a href="#projects" onclick="closeMobileMenu()">প্রজেক্ট</a>
       <a href="#posts" onclick="closeMobileMenu()" data-i18n="nav_posts">সোশ্যাল পোস্ট</a>
       <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">যোগাযোগ</a>
       <button class="btn-admin" onclick="closeMobileMenu(); openAdmin();" data-i18n="nav_admin">অ্যাডমিন প্যানেল</button>
@@ -804,6 +832,42 @@
             <h3 data-i18n="apps_loading">অ্যাপ লোড হচ্ছে...</h3>
             <p data-i18n="loading_desc">অনুগ্রহ করে একটু অপেক্ষা করুন।</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT DIRECTORY -->
+  <section class="section project-directory" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="section-kicker">প্রজেক্ট ডিরেক্টরি</div><h2 class="section-title">GETMODDEVICE-এর সব প্রজেক্ট</h2><p class="section-desc">Android অ্যাপ, ওয়েবসাইট ও চলমান ডেভেলপমেন্ট—প্রতিটি প্রজেক্টের অবস্থা এবং ব্যবহারযোগ্য লিংক এখানে দেওয়া হয়েছে।</p></div>
+        <div id="projectCount" style="color:var(--muted);font-size:.9rem">১২টি প্রজেক্ট</div>
+      </div>
+      <div class="project-directory-panel">
+        <div class="project-directory-tools">
+          <input class="project-directory-search" id="projectSearch" type="search" placeholder="প্রজেক্টের নাম বা বিবরণ লিখে খুঁজুন..." aria-label="প্রজেক্ট খুঁজুন">
+          <div class="project-directory-filters" role="group" aria-label="প্রজেক্ট ক্যাটাগরি">
+            <button class="project-filter active" type="button" data-project-filter="all" aria-pressed="true">সব</button>
+            <button class="project-filter" type="button" data-project-filter="android" aria-pressed="false">Android</button>
+            <button class="project-filter" type="button" data-project-filter="web" aria-pressed="false">Web</button>
+            <button class="project-filter" type="button" data-project-filter="studio" aria-pressed="false">Studio</button>
+          </div>
+        </div>
+        <div class="project-directory-grid" id="projectGrid" aria-live="polite">
+          <article class="project-directory-card" data-project-card data-category="android" data-search="nexus video android native video player kotlin media3"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevicehelp/nexus-video/main/app/src/main/res/drawable/ic_nexus_logo.png" alt="NEXUS VIDEO logo" loading="lazy" decoding="async"><span class="project-directory-status">Android App</span></div><h3>NEXUS VIDEO</h3><p>Kotlin ও Android Native প্রযুক্তিতে তৈরি ভিডিও প্লেয়ার প্রজেক্ট।</p><div class="project-directory-tags"><span>Kotlin</span><span>Android</span><span>Media3</span></div><span class="project-directory-unavailable">ডাউনলোড লিংক প্রস্তুত নয় · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="android" data-search="devforge offline first android developer super app tools"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/DevForge/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="DevForge logo" loading="lazy" decoding="async"><span class="project-directory-status">Android App</span></div><h3>DevForge</h3><p>২৬টির বেশি native tool-সহ offline-first Android developer super-app।</p><div class="project-directory-tags"><span>Android</span><span>Developer Tools</span><span>Offline-first</span></div><a class="project-directory-action" href="https://github.com/getmoddevice/DevForge/releases/download/v2.0.0/app-release.apk" target="_blank" rel="noopener noreferrer">APK ডাউনলোড ↓</a></article>
+          <article class="project-directory-card" data-project-card data-category="web" data-search="gemini web client chat pwa web application"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/ahmedshehjad/gemini-web-client/main/icons/icon.svg" alt="Gemini Web Client logo" loading="lazy" decoding="async"><span class="project-directory-status">Live Website</span></div><h3>Gemini Web Client</h3><p>PWA support-সহ Gemini chat web application।</p><div class="project-directory-tags"><span>Web</span><span>PWA</span><span>Chat</span></div><a class="project-directory-action" href="https://ahmedshehjad.github.io/gemini-web-client/" target="_blank" rel="noopener noreferrer">লাইভ ওয়েবসাইট ↗</a></article>
+          <article class="project-directory-card" data-project-card data-category="web" data-search="nova puter ai chat web application puter js"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/ahmedshehjad/nova-puter-ai-chat/main/icons/icon.svg" alt="Nova Puter AI Chat logo" loading="lazy" decoding="async"><span class="project-directory-status">Live Website</span></div><h3>Nova Puter AI Chat</h3><p>Puter.js-ভিত্তিক chat web application।</p><div class="project-directory-tags"><span>Web</span><span>Chat</span><span>Puter.js</span></div><a class="project-directory-action" href="https://ahmedshehjad.github.io/nova-puter-ai-chat/" target="_blank" rel="noopener noreferrer">লাইভ ওয়েবসাইট ↗</a></article>
+          <article class="project-directory-card" data-project-card data-category="studio" data-search="motion studio pro video timeline content creation pwa android"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice.github.io/main/assets/project-logos/motion-studio-pro.svg" alt="Motion Studio Pro logo" loading="lazy" decoding="async"><span class="project-directory-status private">Private · In Development</span></div><h3>Motion Studio Pro</h3><p>ভিডিও ও ডিজিটাল কনটেন্ট তৈরির জন্য PWA এবং Native Android studio।</p><div class="project-directory-tags"><span>Video</span><span>Web</span><span>Android</span></div><span class="project-directory-unavailable">ব্যক্তিগত প্রজেক্ট · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="studio" data-search="voice clone ultra voice cloning speech audio studio"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice.github.io/main/assets/project-logos/voice-clone-ultra.jpg" alt="Voice Clone Ultra logo" loading="lazy" decoding="async"><span class="project-directory-status private">Private · In Development</span></div><h3>Voice Clone Ultra</h3><p>Web ও Android-এর জন্য voice cloning এবং speech audio studio।</p><div class="project-directory-tags"><span>Voice</span><span>Audio</span><span>Android</span></div><span class="project-directory-unavailable">ব্যক্তিগত প্রজেক্ট · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="studio" data-search="bondhu chatbot bangla assistant voice image"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice.github.io/main/assets/project-logos/bondhu-chatbot.png" alt="Bondhu Chatbot logo" loading="lazy" decoding="async"><span class="project-directory-status private">Private · In Development</span></div><h3>Bondhu Chatbot</h3><p>বাংলা-কেন্দ্রিক chatbot; voice ও image analysis অভিজ্ঞতা নিয়ে কাজ চলছে।</p><div class="project-directory-tags"><span>Chatbot</span><span>Bangla</span><span>Voice</span></div><span class="project-directory-unavailable">ব্যক্তিগত প্রজেক্ট · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="android" data-search="dynamic island pro android notification island utility"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice.github.io/main/assets/project-logos/dynamic-island-pro.svg" alt="Dynamic Island Pro logo" loading="lazy" decoding="async"><span class="project-directory-status private">Private · In Development</span></div><h3>Dynamic Island Pro</h3><p>Android-এর জন্য Dynamic Island-ধাঁচের interactive interface project।</p><div class="project-directory-tags"><span>Android</span><span>Interface</span><span>Utility</span></div><span class="project-directory-unavailable">ব্যক্তিগত প্রজেক্ট · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="android" data-search="omnitranslate android floating screen bubble translator offline ml kit clipboard ocr"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice.github.io/main/assets/project-logos/omnitranslate.svg" alt="OmniTranslate logo" loading="lazy" decoding="async"><span class="project-directory-status private">Private · In Development</span></div><h3>OmniTranslate</h3><p>Offline ML Kit, floating translator, clipboard manager ও OCR-সহ Android translation utility।</p><div class="project-directory-tags"><span>Android</span><span>Translation</span><span>OCR</span></div><span class="project-directory-unavailable">ব্যক্তিগত প্রজেক্ট · উন্নয়নাধীন</span></article>
+          <article class="project-directory-card" data-project-card data-category="web" data-search="omnitranslate web translation website"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/ahmedshehjad/OmniTranslate-Web/main/icons/icon-512.png" alt="OmniTranslate Web logo" loading="lazy" decoding="async"><span class="project-directory-status">Live Website</span></div><h3>OmniTranslate Web</h3><p>OmniTranslate ecosystem-এর web-based translation project।</p><div class="project-directory-tags"><span>Web</span><span>Translation</span></div><a class="project-directory-action" href="https://ahmedshehjad.github.io/OmniTranslate-Web/" target="_blank" rel="noopener noreferrer">লাইভ ওয়েবসাইট ↗</a></article>
+          <article class="project-directory-card" data-project-card data-category="web" data-search="devweaver ai full stack web mobile app builder"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/devweaver-ai/main/icons/logo.svg" alt="DevWeaver AI logo" loading="lazy" decoding="async"><span class="project-directory-status">Live Website</span></div><h3>DevWeaver AI</h3><p>Web ও mobile app তৈরির জন্য developer builder platform।</p><div class="project-directory-tags"><span>Web</span><span>Full-stack</span><span>Mobile</span></div><a class="project-directory-action" href="https://devweaver-ai.getmoddevice.workers.dev/" target="_blank" rel="noopener noreferrer">লাইভ ওয়েবসাইট ↗</a></article>
+          <article class="project-directory-card" data-project-card data-category="web" data-search="getmoddevice site portfolio app store social hub"><div class="project-directory-top"><img class="project-directory-logo" src="https://raw.githubusercontent.com/getmoddevice/getmoddevice-site/main/assets/getmoddevice-logo.svg" alt="GETMODDEVICE Site logo" loading="lazy" decoding="async"><span class="project-directory-status">Live Website</span></div><h3>GETMODDEVICE Site</h3><p>GETMODDEVICE-এর portfolio, app store ও social hub website।</p><div class="project-directory-tags"><span>Website</span><span>Portfolio</span><span>App Store</span></div><a class="project-directory-action" href="https://getmoddevice.github.io/" target="_blank" rel="noopener noreferrer">মূল ওয়েবসাইট ↗</a></article>
+          <div class="project-directory-empty" id="projectEmpty">কোনো প্রজেক্ট পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>
         </div>
       </div>
     </div>
@@ -2118,5 +2182,41 @@
 
   })();
   </script>
+  <script>
+    (function () {
+      const search = document.getElementById('projectSearch');
+      const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+      const filters = Array.from(document.querySelectorAll('[data-project-filter]'));
+      const empty = document.getElementById('projectEmpty');
+      const count = document.getElementById('projectCount');
+      if (!search || cards.length !== 12 || filters.length !== 4 || !empty || !count) return;
+      let category = 'all';
+      function applyProjectFilters() {
+        const query = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const matchesText = !query || (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase().includes(query);
+          const matchesCategory = category === 'all' || card.dataset.category === category;
+          const show = matchesText && matchesCategory;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+        count.textContent = visible + ' / ' + cards.length + 'টি প্রজেক্ট';
+      }
+      search.addEventListener('input', applyProjectFilters);
+      filters.forEach(button => button.addEventListener('click', () => {
+        category = button.dataset.projectFilter;
+        filters.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyProjectFilters();
+      }));
+      applyProjectFilters();
+    })();
+  </script>
+
 </body>
 </html>
