@@ -1541,10 +1541,13 @@
       if (lang !== 'en') return post.content || '';
       const known = {
         'seed-post-1': 'Join our Telegram channel to receive new app releases, updates, tips and announcements first.',
+        'GETMODDEVICE অফিশিয়াল চ্যানেলে যুক্ত হন': 'Join our Telegram channel to receive new app releases, updates, tips and announcements first.',
         'seed-post-2': 'DevForge is now on GitHub. Explore an offline-first Android developer app with more than 26 native tools and developer utilities.',
-        'seed-post-3': 'Subscribe to the YouTube channel for Android development, software tools, app reviews and tutorials.'
+        'DevForge — Android Developer Super-App': 'DevForge is now on GitHub. Explore an offline-first Android developer app with more than 26 native tools and developer utilities.',
+        'seed-post-3': 'Subscribe to the YouTube channel for Android development, software tools, app reviews and tutorials.',
+        'Tech Jubair YouTube চ্যানেল': 'Subscribe to the YouTube channel for Android development, software tools, app reviews and tutorials.'
       };
-      return post.contentEn || known[post.id] || post.content || '';
+      return post.contentEn || known[post.id] || known[post.title] || post.content || '';
     }
 
     function categoryLabel(cat) {
